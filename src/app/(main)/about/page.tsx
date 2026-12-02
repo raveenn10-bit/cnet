@@ -5,6 +5,7 @@ import { ArrowUpRight, Mail, Phone, Target, Eye } from "lucide-react";
 import { COMPANY } from "@/config/company";
 import { BUSINESS_DIVISIONS, getBusinessHref } from "@/config/businesses";
 import { PageHero } from "@/components/PageHero";
+import { Journey3D } from "@/components/Journey3D";
 import { Eyebrow, ImageReveal, Parallax, Reveal, SplitText, Stagger, StaggerItem } from "@/components/motion";
 
 export const metadata: Metadata = {
@@ -15,10 +16,10 @@ export const metadata: Metadata = {
 };
 
 const JOURNEY = [
-  { k: "Dream", t: "A vision for connected opportunity", d: "A group founded on the belief that education, wellbeing, travel and infrastructure grow stronger together." },
-  { k: "Learn", t: "Building specialist divisions", d: "Each business is developed around dedicated expertise and international quality benchmarks." },
-  { k: "Explore", t: "Reaching across borders", d: "Partnerships spanning Sri Lanka, the United Kingdom, the UAE and Canada." },
-  { k: "Grow", t: "A better tomorrow", d: "Long-term value for clients, students, travellers, partners and the communities we serve." },
+  { k: "Dream", t: "A vision for connected opportunity", d: "A group founded on the belief that education, wellbeing, travel and infrastructure grow stronger together.", img: "/images/journey-dream.webp", alt: "Modern office terrace overlooking a city skyline at sunset" },
+  { k: "Learn", t: "Building specialist divisions", d: "Each business is developed around dedicated expertise and international quality benchmarks.", img: "/images/journey-learn.webp", alt: "Students collaborating in a university library" },
+  { k: "Explore", t: "Reaching across borders", d: "Partnerships spanning Sri Lanka, the United Kingdom, the UAE and Canada.", img: "/images/journey-explore.webp", alt: "Aircraft flying above a tropical coastline at sunset" },
+  { k: "Grow", t: "A better tomorrow", d: "Long-term value for clients, students, travellers, partners and the communities we serve.", img: "/images/journey-grow.webp", alt: "Green, sustainable city with modern buildings and construction" },
 ];
 
 export default function AboutPage() {
@@ -76,25 +77,13 @@ export default function AboutPage() {
       </section>
 
       {/* JOURNEY */}
-      <section className="bg-navy-dark py-28 text-white">
+      <section className="relative bg-navy-dark pt-28 text-white">
         <div className="container-x">
           <Eyebrow>Our Philosophy</Eyebrow>
           <SplitText as="h2" className="display mt-6 max-w-3xl text-5xl sm:text-6xl" text="Dream. Learn. Explore. Grow." />
-          <div className="relative mt-16">
-            <div className="absolute left-5 top-0 h-full w-px bg-gradient-to-b from-gold via-gold/30 to-transparent lg:left-0 lg:top-5 lg:h-px lg:w-full lg:bg-gradient-to-r" />
-            <Stagger className="grid grid-cols-1 gap-10 lg:grid-cols-4">
-              {JOURNEY.map((j, i) => (
-                <StaggerItem key={j.k} className="relative pl-14 lg:pl-0 lg:pt-14">
-                  <span className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full border border-gold bg-navy-dark font-heading text-lg text-gold">
-                    {i + 1}
-                  </span>
-                  <p className="font-heading text-4xl italic text-gold">{j.k}</p>
-                  <h3 className="mt-3 text-lg font-semibold">{j.t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/65">{j.d}</p>
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
+        </div>
+        <div className="mt-6">
+          <Journey3D steps={JOURNEY} />
         </div>
       </section>
 
