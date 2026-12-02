@@ -1,0 +1,297 @@
+export type BusinessSlug =
+  | "charleston-british-campus"
+  | "future-mind-life-centre"
+  | "travel-lanka-tours"
+  | "engineering-construction";
+
+export interface BusinessDivision {
+  id: string;
+  number: string;
+  slug: BusinessSlug;
+  name: string;
+  industry: string;
+  shortDescription: string;
+  overview: string;
+  internalPath: `/businesses/${BusinessSlug}`;
+  proposedSubdomain: string;
+  externalUrl: string;
+  accentHex: string;
+  accentSecondaryHex: string;
+  /** Bright tone readable on the dark accent background */
+  highlightHex: string;
+  /** Text colour on top of highlightHex */
+  onHighlightHex: string;
+  surfaceTint: string;
+  iconName: "GraduationCap" | "HeartHandshake" | "Compass" | "HardHat";
+  heroImage: string;
+  logoPath: string;
+  logoBg: string;
+  coverImage: string;
+  coverAlt: string;
+  gallery: { src: string; alt: string; caption: string }[];
+  services: string[];
+  complianceNote: string;
+  whatsappMessage: string;
+}
+
+const USE_SUBDOMAINS =
+  process.env.NEXT_PUBLIC_USE_DIVISION_SUBDOMAINS === "true";
+
+export const BUSINESS_DIVISIONS: BusinessDivision[] = [
+  {
+    id: "campus",
+    number: "01",
+    slug: "charleston-british-campus",
+    name: "Charleston British Campus",
+    industry: "Education & Professional Development",
+    shortDescription:
+      "Academic pathways, international school tuition, language mastery, exam preparation, and overseas education consultations.",
+    overview:
+      "Charleston British Campus connects learners with structured academic and professional development programmes, combining international curriculum tuition, flexible online schooling, and foreign education guidance.",
+    internalPath: "/businesses/charleston-british-campus",
+    proposedSubdomain: "campus.cnet-holdings.com",
+    externalUrl: "https://campus.cnet-holdings.com",
+    accentHex: "#071B35",
+    highlightHex: "#D4AF37",
+    onHighlightHex: "#071B35",
+    accentSecondaryHex: "#D4AF37",
+    surfaceTint: "#F5F3EC",
+    iconName: "GraduationCap",
+    heroImage: "/images/campus-hero-wide.webp",
+    logoPath: "/brand/charleston-crest.png",
+    logoBg: "#111827",
+    coverImage: "/images/campus-cover.webp",
+    coverAlt: "Illustrative British-inspired university campus courtyard with international students",
+    gallery: [
+      {
+        src: "/images/campus-1.webp",
+        alt: "Illustrative modern seminar classroom with international students and lecturer",
+        caption: "Interactive Seminar & Academic Learning",
+      },
+      {
+        src: "/images/campus-2.webp",
+        alt: "Illustrative university graduation celebration outdoors",
+        caption: "Higher Education Progression Pathways",
+      },
+      {
+        src: "/images/campus-3.webp",
+        alt: "Illustrative modern library lounge supporting online schooling and exam preparation",
+        caption: "Online Schooling & Exam Readiness",
+      },
+      {
+        src: "/images/campus-4.webp",
+        alt: "Illustrative foreign education and visa consultation office",
+        caption: "Foreign Education & Visa Consultations",
+      },
+    ],
+    services: [
+      "Academic and professional programmes",
+      "Diploma, Degree, PGD and PhD programmes",
+      "International school and language education",
+      "Edexcel and Cambridge tuition",
+      "National syllabus tuition",
+      "Online schooling",
+      "IELTS and SAT preparation",
+      "Foreign education and visa consultations",
+      "Workshops and seminars",
+      "Teacher training",
+      "Child and age care training",
+    ],
+    complianceNote:
+      "Programme availability, awarding-body partnerships, and accreditation details are subject to confirmation by Charleston British Campus prior to public enrolment.",
+    whatsappMessage:
+      "Hello C.NET Holdings, I would like to enquire about programmes at Charleston British Campus.",
+  },
+  {
+    id: "wellness",
+    number: "02",
+    slug: "future-mind-life-centre",
+    name: "Future Mind Life Centre",
+    industry: "Healthcare, Psychology & Wellness",
+    shortDescription:
+      "Compassionate mental health, counselling, life coaching, meditation, yoga, and holistic family support services.",
+    overview:
+      "Future Mind Life Centre offers a calm, confidential environment dedicated to emotional wellbeing, psychological counselling, personal development, and supportive complementary wellness practices.",
+    internalPath: "/businesses/future-mind-life-centre",
+    proposedSubdomain: "www.futuremindlife.com",
+    externalUrl: "https://health.cnet-holdings.com",
+    accentHex: "#0F766E",
+    highlightHex: "#7DD3FC",
+    onHighlightHex: "#053B37",
+    accentSecondaryHex: "#38BDF8",
+    surfaceTint: "#F0F9F8",
+    iconName: "HeartHandshake",
+    heroImage: "/images/wellness-hero-wide.webp",
+    logoPath: "/brand/future-mind-logo.png",
+    logoBg: "#050B2E",
+    coverImage: "/images/wellness-cover.webp",
+    coverAlt: "Illustrative serene holistic psychology and wellness centre interior",
+    gallery: [
+      {
+        src: "/images/wellness-1.webp",
+        alt: "Illustrative private psychology counselling room with soft natural daylight",
+        caption: "Private Counselling & Therapy Suites",
+      },
+      {
+        src: "/images/wellness-2.webp",
+        alt: "Illustrative sunlit meditation and yoga wellness studio",
+        caption: "Meditation, Yoga & Relaxation Spaces",
+      },
+      {
+        src: "/images/wellness-3.webp",
+        alt: "Illustrative compassionate couple and family wellness consultation",
+        caption: "Individual, Couple & Family Support",
+      },
+      {
+        src: "/images/wellness-4.webp",
+        alt: "Illustrative calm child and family supportive therapy space",
+        caption: "Child & Family Supportive Care Space",
+      },
+    ],
+    services: [
+      "Mental health and psychiatric services",
+      "Psychology counselling",
+      "Motivation and life coaching",
+      "Child, couple and family counselling",
+      "Meditation and relaxation",
+      "Yoga and sports therapy",
+      "NLP services",
+      "Business and financial advising",
+      "Complementary therapy services",
+      "Support for children with special needs",
+    ],
+    complianceNote:
+      "Clinical qualifications, practitioner registrations, and service scope will be verified prior to public launch. Future Mind Life Centre does not guarantee medical outcomes; please do not submit sensitive medical records through general website forms.",
+    whatsappMessage:
+      "Hello C.NET Holdings, I would like to enquire about consultation scheduling at Future Mind Life Centre.",
+  },
+  {
+    id: "travel",
+    number: "03",
+    slug: "travel-lanka-tours",
+    name: "Travel Lanka Tours",
+    industry: "Travel, Tourism & Hospitality",
+    shortDescription:
+      "Curated inbound and outbound tours, airfare enquiries, hotel reservations, event management, and outdoor adventures.",
+    overview:
+      "Travel Lanka Tours crafts seamless Sri Lankan and international travel experiences—from cultural heritage journeys and coastal escapes to curated adventure tourism, transport logistics, and event coordination.",
+    internalPath: "/businesses/travel-lanka-tours",
+    proposedSubdomain: "travel.cnet-holdings.com",
+    externalUrl: "https://travel.cnet-holdings.com",
+    accentHex: "#0369A1",
+    highlightHex: "#6EE7B7",
+    onHighlightHex: "#063B5C",
+    accentSecondaryHex: "#059669",
+    surfaceTint: "#F0F7FA",
+    iconName: "Compass",
+    heroImage: "/images/travel-hero-wide.webp",
+    logoPath: "/brand/logo-travel.png",
+    logoBg: "#FFFFFF",
+    coverImage: "/images/travel-cover.webp",
+    coverAlt: "Illustrative aerial sunrise view of Sigiriya Lion Rock and Sri Lankan rainforest",
+    gallery: [
+      {
+        src: "/images/travel-1.webp",
+        alt: "Illustrative view of Nine Arch Bridge in Ella, Sri Lanka at sunrise",
+        caption: "Hill Country & Heritage Expeditions",
+      },
+      {
+        src: "/images/travel-2.webp",
+        alt: "Illustrative tropical Sri Lankan golden beach and turquoise ocean at sunset",
+        caption: "Coastal Escapes & Surfing Destinations",
+      },
+      {
+        src: "/images/travel-3.webp",
+        alt: "Illustrative Sri Lankan wildlife safari with wild elephants near a tranquil lake",
+        caption: "Wildlife Safaris & Outdoor Adventure",
+      },
+      {
+        src: "/images/travel-4.webp",
+        alt: "Illustrative southern Sri Lanka coastal surfing bay at sunset",
+        caption: "Coastal Surfing & Tropical Adventure",
+      },
+    ],
+    services: [
+      "Inbound and outbound tours",
+      "Travel and transport",
+      "Airfare enquiries",
+      "Hotel reservations",
+      "Event management",
+      "Adventure tourism",
+      "Camping and hiking",
+      "Surfing",
+    ],
+    complianceNote:
+      "Destination photography is illustrative of Sri Lankan and international travel experiences and does not represent company-owned resorts or properties.",
+    whatsappMessage:
+      "Hello C.NET Holdings, I would like to plan a trip or enquire with Travel Lanka Tours.",
+  },
+  {
+    id: "engineering",
+    number: "04",
+    slug: "engineering-construction",
+    name: "C.NET Engineering & Construction",
+    industry: "Engineering & Infrastructure",
+    shortDescription:
+      "Industrial and residential construction, electrical infrastructure, and precision engine, generator, and motor repairs.",
+    overview:
+      "C.NET Engineering & Construction delivers dependable technical engineering, electromechanical maintenance, electrical services, and structural construction for industrial and residential developments.",
+    internalPath: "/businesses/engineering-construction",
+    proposedSubdomain: "engineering.cnet-holdings.com",
+    externalUrl: "https://engineering.cnet-holdings.com",
+    accentHex: "#1E3A5F",
+    highlightHex: "#D4AF37",
+    onHighlightHex: "#0F1F33",
+    accentSecondaryHex: "#D4AF37",
+    surfaceTint: "#F3F5F8",
+    iconName: "HardHat",
+    heroImage: "/images/engineering-hero-wide.webp",
+    logoPath: "/brand/logo-engineering.png",
+    logoBg: "#FFFFFF",
+    coverImage: "/images/engineering-cover.webp",
+    coverAlt: "Illustrative modern steel-frame commercial building under twilight construction",
+    gallery: [
+      {
+        src: "/images/engineering-1.webp",
+        alt: "Illustrative engineers reviewing architectural blueprints on a modern construction site",
+        caption: "Engineering Supervision & Site Delivery",
+      },
+      {
+        src: "/images/engineering-2.webp",
+        alt: "Illustrative industrial power generator and electrical switchgear hall",
+        caption: "Power Generators, Motors & Electrical Systems",
+      },
+      {
+        src: "/images/engineering-3.webp",
+        alt: "Illustrative contemporary commercial and residential building facade at dusk",
+        caption: "Industrial & Residential Construction",
+      },
+      {
+        src: "/images/engineering-4.webp",
+        alt: "Illustrative heavy engine and electric motor engineering workshop",
+        caption: "Heavy Engine & Electric Motor Maintenance",
+      },
+    ],
+    services: [
+      "Engine repairs",
+      "Generator repairs",
+      "Motor repairs",
+      "Electrical services",
+      "Engineering services",
+      "Industrial building construction",
+      "Residential construction",
+    ],
+    complianceNote:
+      "Engineering and architectural imagery is illustrative of sector capabilities and does not depict completed C.NET Engineering & Construction portfolio projects.",
+    whatsappMessage:
+      "Hello C.NET Holdings, I would like to request a technical consultation from C.NET Engineering & Construction.",
+  },
+];
+
+export function getBusinessHref(division: BusinessDivision): string {
+  return USE_SUBDOMAINS ? division.externalUrl : division.internalPath;
+}
+
+export function getBusinessBySlug(slug: string): BusinessDivision | undefined {
+  return BUSINESS_DIVISIONS.find((b) => b.slug === slug);
+}

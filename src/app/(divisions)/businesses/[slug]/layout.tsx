@@ -1,0 +1,52 @@
+import { notFound } from "next/navigation";
+import { BUSINESS_DIVISIONS, getBusinessBySlug } from "@/config/businesses";
+import { DIVISION_CONTENT } from "@/config/divisionContent";
+import { DivisionNav } from "@/components/division/DivisionNav";
+import { DivisionFooter } from "@/components/division/DivisionFooter";
+import { ScrollProgress } from "@/components/motion";
+
+export function generateStaticParams() {
+  return BUSINESS_DIVISIONS.map((b) => ({ slug: b.slug }));
+}
+
+export const dynamicParams = false;
+
+export default async function DivisionLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const d = getBusinessBySlug(slug);
+  if (!d) notFound();
+  const c = DIVISION_CONTENT[d.slug];
+  return (
+    <div
+      style={
+        {
+          "--accent": d.accentHex,
+          "--accent2": d.highlightHex,
+          "--tint": d.surfaceTint,
+          "--eyebrow": d.accentHex,
+          backgroundColor: d.surfaceTint,
+        } as React.CSSProperties
+      }
+    >
+      <ScrollProgress color={d.highlightHex} />
+      <DivisionNav
+        base={d.internalPath}
+        name={d.name}
+        logo={d.logoPath}
+        logoBg={d.logoBg}
+        accent={d.accentHex}
+        accent2={d.highlightHex}
+        onAccent2={d.onHighlightHex}
+        ctaLabel={c.ctaLabel}
+      />
+      <main>{children}</main>
+      <DivisionFooter d={d} />
+    </div>
+  );
+}

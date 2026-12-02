@@ -1,0 +1,156 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { BUSINESS_DIVISIONS, getBusinessHref } from "@/config/businesses";
+import { COMPANY } from "@/config/company";
+import { BrandLogo } from "./BrandLogo";
+import { MAIN_NAV } from "@/config/nav";
+
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export function Navbar() {
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 30);
+      setHidden(y > 400 && y > last + 4);
+      if (y < last - 4) setHidden(false);
+      last = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  return (
+    <>
+      <motion.header
+        initial={{ y: -100 }}
+        animate={{ y: hidden && !open ? -110 : 0 }}
+        transition={{ duration: 0.5, ease: EASE }}
+        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
+      >
+        <div
+          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:px-6 ${
+            scrolled || pathname.startsWith("/privacy") || pathname.startsWith("/terms") ? "glass-nav border border-white/10 shadow-glass" : "border border-transparent"
+          }`}
+        >
+          <Link href="/" aria-label="C.NET Holdings Home" className="cursor-pointer">
+            <BrandLogo variant="light" />
+          </Link>
+
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            {MAIN_NAV.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                className="relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium text-white/85 transition-colors hover:text-white"
+              >
+                {isActive(l.href) && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-white/15"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span className="relative">{l.label}</span>
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
+            <Link href="/contact" className="btn-gold hidden !min-h-[42px] !px-5 sm:inline-flex">
+              Enquire <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white lg:hidden"
+            >
+              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="fixed inset-0 z-40 overflow-y-auto bg-navy-dark/98 px-6 pb-10 pt-28 text-white backdrop-blur-xl lg:hidden"
+            initial={{ clipPath: "circle(0% at 92% 4%)" }}
+            animate={{ clipPath: "circle(150% at 92% 4%)" }}
+            exit={{ clipPath: "circle(0% at 92% 4%)" }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <nav className="flex flex-col" aria-label="Mobile">
+              {MAIN_NAV.map((l, i) => (
+                <motion.div
+                  key={l.href}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 + i * 0.07, duration: 0.6, ease: EASE }}
+                >
+                  <Link
+                    href={l.href}
+                    className={`flex items-baseline justify-between border-b border-white/10 py-4 font-heading text-4xl ${
+                      isActive(l.href) ? "text-gold" : "text-white"
+                    }`}
+                  >
+                    {l.label}
+                    <span className="font-sans text-xs text-white/40">0{i + 1}</span>
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="mt-10 grid grid-cols-2 gap-3"
+            >
+              {BUSINESS_DIVISIONS.map((b) => (
+                <Link
+                  key={b.slug}
+                  href={getBusinessHref(b)}
+                  className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 p-3 text-xs"
+                >
+                  <Image
+                    src={b.logoPath}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="h-7 w-7 rounded-md object-contain p-0.5"
+                    style={{ backgroundColor: b.logoBg }}
+                  />
+                  {b.name}
+                </Link>
+              ))}
+            </motion.div>
+            <p className="mt-10 text-xs text-white/50">{COMPANY.tagline}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
