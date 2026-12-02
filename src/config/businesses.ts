@@ -28,7 +28,9 @@ export interface BusinessDivision {
   logoBg: string;
   coverImage: string;
   coverAlt: string;
-  gallery: { src: string; alt: string; caption: string }[];
+  /** Mixkit video id for the cover (looping background video) */
+  coverVideo?: number;
+  gallery: { src: string; alt: string; caption: string; video?: number }[];
   services: string[];
   complianceNote: string;
   whatsappMessage: string;
@@ -61,25 +63,30 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     logoPath: "/brand/charleston-crest.png",
     logoBg: "#111827",
     coverImage: "/images/campus-cover.webp",
+    coverVideo: 4519,
     coverAlt: "Illustrative British-inspired university campus courtyard with international students",
     gallery: [
       {
         src: "/images/campus-1.webp",
+        video: 48165,
         alt: "Illustrative modern seminar classroom with international students and lecturer",
         caption: "Interactive Seminar & Academic Learning",
       },
       {
         src: "/images/campus-2.webp",
+        video: 12820,
         alt: "Illustrative university graduation celebration outdoors",
         caption: "Higher Education Progression Pathways",
       },
       {
         src: "/images/campus-3.webp",
+        video: 4531,
         alt: "Illustrative modern library lounge supporting online schooling and exam preparation",
         caption: "Online Schooling & Exam Readiness",
       },
       {
         src: "/images/campus-4.webp",
+        video: 4794,
         alt: "Illustrative foreign education and visa consultation office",
         caption: "Foreign Education & Visa Consultations",
       },
@@ -125,25 +132,30 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     logoPath: "/brand/future-mind-logo.png",
     logoBg: "#050B2E",
     coverImage: "/images/wellness-cover.webp",
+    coverVideo: 43798,
     coverAlt: "Illustrative serene holistic psychology and wellness centre interior",
     gallery: [
       {
         src: "/images/wellness-1.webp",
+        video: 6144,
         alt: "Illustrative private psychology counselling room with soft natural daylight",
         caption: "Private Counselling & Therapy Suites",
       },
       {
         src: "/images/wellness-2.webp",
+        video: 1053,
         alt: "Illustrative sunlit meditation and yoga wellness studio",
         caption: "Meditation, Yoga & Relaxation Spaces",
       },
       {
         src: "/images/wellness-3.webp",
+        video: 36162,
         alt: "Illustrative compassionate couple and family wellness consultation",
         caption: "Individual, Couple & Family Support",
       },
       {
         src: "/images/wellness-4.webp",
+        video: 4874,
         alt: "Illustrative calm child and family supportive therapy space",
         caption: "Child & Family Supportive Care Space",
       },
@@ -188,25 +200,30 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     logoPath: "/brand/logo-travel.png",
     logoBg: "#FFFFFF",
     coverImage: "/images/travel-cover.webp",
+    coverVideo: 5369,
     coverAlt: "Illustrative aerial sunrise view of Sigiriya Lion Rock and Sri Lankan rainforest",
     gallery: [
       {
         src: "/images/travel-1.webp",
+        video: 11193,
         alt: "Illustrative view of Nine Arch Bridge in Ella, Sri Lanka at sunrise",
         caption: "Hill Country & Heritage Expeditions",
       },
       {
         src: "/images/travel-2.webp",
+        video: 44498,
         alt: "Illustrative tropical Sri Lankan golden beach and turquoise ocean at sunset",
         caption: "Coastal Escapes & Surfing Destinations",
       },
       {
         src: "/images/travel-3.webp",
+        video: 10999,
         alt: "Illustrative Sri Lankan wildlife safari with wild elephants near a tranquil lake",
         caption: "Wildlife Safaris & Outdoor Adventure",
       },
       {
         src: "/images/travel-4.webp",
+        video: 38901,
         alt: "Illustrative southern Sri Lanka coastal surfing bay at sunset",
         caption: "Coastal Surfing & Tropical Adventure",
       },
@@ -249,25 +266,30 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     logoPath: "/brand/logo-engineering.png",
     logoBg: "#FFFFFF",
     coverImage: "/images/engineering-cover.webp",
+    coverVideo: 25480,
     coverAlt: "Illustrative modern steel-frame commercial building under twilight construction",
     gallery: [
       {
         src: "/images/engineering-1.webp",
+        video: 23170,
         alt: "Illustrative engineers reviewing architectural blueprints on a modern construction site",
         caption: "Engineering Supervision & Site Delivery",
       },
       {
         src: "/images/engineering-2.webp",
+        video: 23493,
         alt: "Illustrative industrial power generator and electrical switchgear hall",
         caption: "Power Generators, Motors & Electrical Systems",
       },
       {
         src: "/images/engineering-3.webp",
+        video: 31450,
         alt: "Illustrative contemporary commercial and residential building facade at dusk",
         caption: "Industrial & Residential Construction",
       },
       {
         src: "/images/engineering-4.webp",
+        video: 17675,
         alt: "Illustrative heavy engine and electric motor engineering workshop",
         caption: "Heavy Engine & Electric Motor Maintenance",
       },

@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Info } from "lucide-react";
 import { getBusinessBySlug } from "@/config/businesses";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
+import { LoopVideo } from "@/components/LoopVideo";
 import { HorizontalGallery } from "@/components/division/HorizontalGallery";
 import { Eyebrow, ImageReveal, Parallax, Reveal, SplitText } from "@/components/motion";
 
@@ -17,7 +18,11 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function DivisionGallery({ params }: P) {
   const { d } = await loadDivision(params);
-  const all = [{ src: d.coverImage, alt: d.coverAlt, caption: d.name }, ...d.gallery, { src: d.heroImage, alt: d.coverAlt, caption: d.industry }];
+  const all: { src: string; alt: string; caption: string; video?: number }[] = [
+    { src: d.coverImage, alt: d.coverAlt, caption: d.name, video: d.coverVideo },
+    ...d.gallery,
+    { src: d.heroImage, alt: d.coverAlt, caption: d.industry },
+  ];
   const spans = ["lg:col-span-7 lg:row-span-2", "lg:col-span-5", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
   return (
@@ -40,6 +45,7 @@ export default async function DivisionGallery({ params }: P) {
               <ImageReveal key={`${g.src}-${i}`} className={`group relative overflow-hidden rounded-[28px] ${spans[i] ?? "lg:col-span-4"}`}>
                 <Parallax className="absolute inset-0" speed={0.08}>
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.4s] group-hover:scale-110" />
+                  {g.video && <LoopVideo id={g.video} />}
                 </Parallax>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/0 to-transparent opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="absolute bottom-0 left-0 right-0 translate-y-3 p-6 text-white transition-transform duration-500 group-hover:translate-y-0">

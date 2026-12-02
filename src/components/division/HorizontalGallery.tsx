@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { LoopVideo } from "../LoopVideo";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 /** Pinned section whose image rail scrolls sideways as the user scrolls down. */
@@ -10,7 +11,7 @@ export function HorizontalGallery({
   accent,
   title,
 }: {
-  images: { src: string; alt: string; caption: string }[];
+  images: { src: string; alt: string; caption: string; video?: number }[];
   accent: string;
   title: string;
 }) {
@@ -38,6 +39,7 @@ export function HorizontalGallery({
           {images.map((g, i) => (
             <figure key={g.src} className="group relative h-[52vh] w-[78vw] shrink-0 overflow-hidden rounded-[28px] sm:w-[46vw] lg:w-[34vw]">
               <Image src={g.src} alt={g.alt} fill sizes="(min-width:1024px) 34vw, 78vw" className="object-cover transition-transform duration-[1.4s] group-hover:scale-110" />
+              {g.video && <LoopVideo id={g.video} className="transition-transform duration-[1.4s] group-hover:scale-110" />}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <figcaption className="absolute bottom-6 left-6 right-6 text-white">
                 <span className="font-heading text-5xl text-white/40">0{i + 1}</span>

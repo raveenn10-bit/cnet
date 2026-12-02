@@ -146,7 +146,7 @@ export default async function DivisionHome({ params }: P) {
       <HorizontalGallery
         accent={d.accentHex}
         title="A glimpse inside."
-        images={[{ src: d.coverImage, alt: d.coverAlt, caption: d.name }, ...d.gallery]}
+        images={[{ src: d.coverImage, alt: d.coverAlt, caption: d.name, video: d.coverVideo }, ...d.gallery]}
       />
 
       {/* PROCESS */}
