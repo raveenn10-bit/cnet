@@ -15,7 +15,7 @@ export function WhatsAppWidget() {
           <div className="flex items-center justify-between bg-navy px-5 py-4 text-white">
             <div>
               <p className="font-heading text-sm font-semibold">WhatsApp Enquiries</p>
-              <p className="text-[11px] text-logo">{COMPANY.whatsappDisplay}</p>
+              <p className="text-[11px] text-gold">{COMPANY.whatsappDisplay}</p>
             </div>
             <button
               type="button"

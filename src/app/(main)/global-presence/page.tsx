@@ -32,11 +32,11 @@ export default function GlobalPresencePage() {
               <StaggerItem key={loc.id}>
                 <div className="group relative h-full overflow-hidden rounded-3xl border border-navy/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-editorial">
                   <span className="font-heading text-6xl text-navy/10 transition-colors group-hover:text-white/10">0{i + 1}</span>
-                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-logo-deep group-hover:text-[#FDC90F]">
+                  <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-muted group-hover:text-gold">
                     {loc.regionLabel}
                   </p>
                   <h3 className="mt-2 flex items-center gap-2 font-heading text-3xl font-semibold text-navy group-hover:text-white">
-                    <MapPin className="h-5 w-5 text-[#27AAE1]" /> {loc.city}
+                    <MapPin className="h-5 w-5 text-gold" /> {loc.city}
                   </h3>
                   <p className="text-xs font-medium text-slate-500 group-hover:text-white/60">{loc.country}</p>
                   <p className="mt-5 text-sm leading-relaxed text-slate-600 group-hover:text-white/75">{loc.note}</p>

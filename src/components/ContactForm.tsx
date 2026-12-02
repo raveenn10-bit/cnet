@@ -228,7 +228,7 @@ ${form.message}`)}`}
         disabled={status === "submitting"}
         className="inline-flex items-center gap-2.5 rounded-full border border-navy bg-navy px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-royal disabled:opacity-60"
       >
-        <Send className="h-4 w-4 text-[#27AAE1]" />
+        <Send className="h-4 w-4 text-gold" />
         {status === "submitting" ? "Validating Enquiry..." : "Submit Enquiry"}
       </button>
     </form>

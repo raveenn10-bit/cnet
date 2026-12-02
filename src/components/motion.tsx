@@ -159,14 +159,14 @@ export function SplitText({
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <Reveal direction="none" duration={0.6} className={className}>
-      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em]">
+      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--eyebrow,#B69123)]">
         <motion.span
-          className="eyebrow-line h-[2px] rounded-full"
+          className="h-px bg-current"
           initial={{ width: 0 }}
           whileInView={{ width: 36 }}
           transition={{ duration: 0.8, ease: EASE }}
         />
-        <span className="eyebrow-text">{children}</span>
+        {children}
       </span>
     </Reveal>
   );
@@ -253,13 +253,13 @@ export function Marquee({ items, className = "" }: { items: string[]; className?
   );
 }
 
-export function ScrollProgress({ color }: { color?: string }) {
+export function ScrollProgress({ color = "#D4AF37" }: { color?: string }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
   return (
     <motion.div
-      className={`fixed inset-x-0 top-0 z-[70] h-[3px] origin-left ${color ? "" : "bg-logo"}`}
-      style={color ? { scaleX, backgroundColor: color } : { scaleX }}
+      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left"
+      style={{ scaleX, backgroundColor: color }}
     />
   );
 }

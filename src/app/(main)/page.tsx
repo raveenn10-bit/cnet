@@ -45,12 +45,12 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-t from-navy-dark via-navy-dark/70 to-navy/30" />
           <div className="absolute inset-0 bg-gradient-to-r from-navy-dark/80 to-transparent" />
         </div>
-        <div className="logo-aurora pointer-events-none absolute -right-[10%] top-[8%] h-[80vmin] w-[80vmin] rounded-full mix-blend-screen" />
+        <div className="orb pointer-events-none absolute right-[10%] top-[20%] h-72 w-72 rounded-full bg-gold/20" />
 
         <div className="container-x relative">
           <FadeIn>
-            <span className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-logo backdrop-blur-md">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-logo" />
+            <span className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-gold backdrop-blur-md">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold" />
               {COMPANY.legalName}
             </span>
           </FadeIn>
@@ -80,7 +80,7 @@ export default function HomePage() {
             <FadeIn delay={1} className="hidden lg:block">
               <div className="flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-white/60">
                 <span className="relative h-14 w-px overflow-hidden bg-white/20">
-                  <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-logo" />
+                  <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-gold" />
                 </span>
                 Scroll to discover
                 <ArrowDown className="h-4 w-4" />
@@ -91,7 +91,7 @@ export default function HomePage() {
       </section>
 
       {/* MARQUEE */}
-      <section className="border-y border-navy/10 bg-logo-deep py-5 font-heading text-2xl italic text-white sm:text-3xl">
+      <section className="border-y border-navy/10 bg-gold py-5 font-heading text-2xl italic text-navy sm:text-3xl">
         <Marquee
           items={[
             "Education & Professional Development",
@@ -132,7 +132,7 @@ export default function HomePage() {
               </Parallax>
             </ImageReveal>
             <Reveal delay={0.4} direction="left" className="absolute -bottom-10 -left-4 w-56 rounded-3xl bg-navy p-6 text-white shadow-editorial sm:-left-10">
-              <p className="font-heading text-6xl text-logo">
+              <p className="font-heading text-6xl text-gold">
                 <Counter to={4} />
               </p>
               <p className="mt-1 text-xs uppercase tracking-[0.2em] text-white/70">Countries of presence</p>
@@ -142,9 +142,7 @@ export default function HomePage() {
       </section>
 
       {/* STATS */}
-      <section className="relative bg-navy py-20 text-white">
-        <div className="bg-logo absolute inset-x-0 top-0 h-[3px]" />
-        <div className="bg-logo absolute inset-x-0 bottom-0 h-[3px]" />
+      <section className="bg-navy py-20 text-white">
         <Stagger className="container-x grid grid-cols-2 gap-y-12 lg:grid-cols-4">
           {[
             { n: 4, s: "", l: "Business divisions" },
@@ -153,7 +151,7 @@ export default function HomePage() {
             { n: 5, s: "", l: "Core values" },
           ].map((x) => (
             <StaggerItem key={x.l} className="border-l border-white/15 pl-6">
-              <p className="font-heading text-6xl text-logo sm:text-7xl">
+              <p className="font-heading text-6xl text-gold sm:text-7xl">
                 <Counter to={x.n} suffix={x.s} />
               </p>
               <p className="mt-2 text-xs uppercase tracking-[0.22em] text-white/60">{x.l}</p>
@@ -200,8 +198,8 @@ export default function HomePage() {
               const Icon = VALUE_ICONS[i % VALUE_ICONS.length];
               return (
                 <StaggerItem key={v.title}>
-                  <div className="group h-full cursor-default rounded-3xl border border-navy/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-[#27AAE1]/60 hover:shadow-editorial">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-logo-deep text-white shadow-lg transition-transform duration-500 group-hover:rotate-[10deg] group-hover:scale-110">
+                  <div className="group h-full cursor-default rounded-3xl border border-navy/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:border-gold/50 hover:shadow-editorial">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy text-gold transition-transform duration-500 group-hover:rotate-[10deg] group-hover:scale-110">
                       <Icon className="h-5 w-5" />
                     </span>
                     <h3 className="mt-6 font-heading text-2xl font-semibold text-navy">{v.title}</h3>
@@ -215,8 +213,8 @@ export default function HomePage() {
       </section>
 
       {/* LEADERSHIP QUOTE */}
-      <section className="grain on-dark relative overflow-hidden bg-navy-dark py-28 text-white">
-        <div className="orb pointer-events-none absolute -right-20 top-10 h-96 w-96 rounded-full bg-[#27AAE1]/30" />
+      <section className="grain relative overflow-hidden bg-navy-dark py-28 text-white">
+        <div className="orb pointer-events-none absolute -right-20 top-10 h-96 w-96 rounded-full bg-royal/40" />
         <div className="container-x relative grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
           <ImageReveal className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[28px] lg:col-span-4">
             <Image src={COMPANY.ceo.portraitPath} alt={`${COMPANY.ceo.name}, ${COMPANY.ceo.title}`} fill sizes="400px" className="object-cover object-top" />
@@ -230,11 +228,11 @@ export default function HomePage() {
               text="Our mission: to be your trusted partner for a better tomorrow — connecting people with opportunity across four sectors and four countries."
             />
             <Reveal delay={0.3} className="mt-10 flex items-center gap-4">
-              <span className="h-px w-12 bg-logo" />
+              <span className="h-px w-12 bg-gold" />
               <div>
                 <p className="text-xs uppercase tracking-[0.22em] text-white/50">Led by</p>
                 <p className="font-semibold">{COMPANY.ceo.name}</p>
-                <p className="text-xs uppercase tracking-[0.22em] text-logo">{COMPANY.ceo.title}</p>
+                <p className="text-xs uppercase tracking-[0.22em] text-gold">{COMPANY.ceo.title}</p>
               </div>
             </Reveal>
           </div>
@@ -257,7 +255,7 @@ export default function HomePage() {
               {COMPANY.locations.map((l) => (
                 <StaggerItem key={l.id}>
                   <div className="rounded-2xl border border-navy/10 bg-white p-5">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-logo-deep">{l.regionLabel}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted">{l.regionLabel}</p>
                     <p className="mt-1 font-heading text-2xl font-semibold text-navy">{l.city}</p>
                     <p className="text-xs text-slate-500">{l.country}</p>
                   </div>

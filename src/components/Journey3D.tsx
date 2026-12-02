@@ -69,9 +69,9 @@ function Card({
       >
         <Image src={step.img} alt={step.alt} fill sizes="(min-width:1024px) 50vw, 90vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-        <div className="absolute inset-0 rounded-[28px] ring-1 ring-inset ring-white/20" />
+        <div className="absolute inset-0 rounded-[28px] ring-1 ring-inset ring-gold/30" />
         <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between text-white sm:bottom-7 sm:left-8 sm:right-8">
-          <p className="font-heading text-3xl italic text-logo sm:text-5xl">{step.k}</p>
+          <p className="font-heading text-3xl italic text-gold sm:text-5xl">{step.k}</p>
           <span className="font-heading text-5xl text-white/30 sm:text-7xl">0{i + 1}</span>
         </div>
         {/* sheen */}
@@ -112,7 +112,7 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
               <Image src={s.img} alt={s.alt} fill sizes="50vw" className="object-cover" />
             </div>
             <div className="p-6">
-              <p className="font-heading text-3xl italic text-logo">{`0${i + 1} · ${s.k}`}</p>
+              <p className="font-heading text-3xl italic text-gold">{`0${i + 1} · ${s.k}`}</p>
               <h3 className="mt-2 text-lg font-semibold">{s.t}</h3>
               <p className="mt-2 text-sm text-white/65">{s.d}</p>
             </div>
@@ -150,12 +150,12 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
                 <span key={st.k} className="flex items-center gap-3">
                   <span
                     className={`flex h-9 w-9 items-center justify-center rounded-full border font-heading text-base transition-all duration-500 ${
-                      i === active ? "scale-110 border-transparent bg-logo text-white" : i < active ? "border-[#27AAE1]/70 text-[#27AAE1]" : "border-white/20 text-white/40"
+                      i === active ? "scale-110 border-gold bg-gold text-navy" : i < active ? "border-gold/60 text-gold" : "border-white/20 text-white/40"
                     }`}
                   >
                     {i + 1}
                   </span>
-                  {i < steps.length - 1 && <span className={`h-px w-6 sm:w-10 ${i < active ? "bg-logo" : "bg-white/15"}`} />}
+                  {i < steps.length - 1 && <span className={`h-px w-6 sm:w-10 ${i < active ? "bg-gold" : "bg-white/15"}`} />}
                 </span>
               ))}
             </div>
@@ -173,7 +173,7 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
                   }}
                 >
                   {[
-                    <p key="k" className="font-heading text-6xl italic text-logo sm:text-7xl lg:text-8xl">{s.k}</p>,
+                    <p key="k" className="font-heading text-6xl italic text-gold sm:text-7xl lg:text-8xl">{s.k}</p>,
                     <h3 key="t" className="mt-3 text-xl font-semibold sm:text-2xl">{s.t}</h3>,
                     <p key="d" className="mt-4 max-w-md text-sm leading-relaxed text-white/65 sm:text-base">{s.d}</p>,
                   ].map((el, i) => (
@@ -194,7 +194,7 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
               </AnimatePresence>
             </div>
             <div className="mt-6 h-[2px] w-full max-w-md overflow-hidden rounded-full bg-white/10">
-              <motion.div className="h-full bg-logo" style={{ width: bar }} />
+              <motion.div className="h-full bg-gold" style={{ width: bar }} />
             </div>
           </div>
 
@@ -214,7 +214,7 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
               >
                 {/* glow floor */}
                 <div
-                  className="absolute -bottom-[18%] left-[10%] right-[10%] h-[30%] rounded-[50%] bg-logo opacity-40 blur-3xl"
+                  className="absolute -bottom-[18%] left-[10%] right-[10%] h-[30%] rounded-[50%] bg-gold/25 blur-3xl"
                   style={{ transform: "translateZ(-260px) rotateX(80deg)" }}
                 />
                 {steps.map((st, i) => (
@@ -224,7 +224,7 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
                 {[...Array(6)].map((_, i) => (
                   <span
                     key={i}
-                    className="absolute h-2 w-2 animate-pulse rounded-full bg-logo shadow-[0_0_14px_rgba(247,147,30,0.9)]"
+                    className="absolute h-2 w-2 animate-pulse rounded-full bg-gold shadow-[0_0_12px_rgba(212,175,55,0.9)]"
                     style={{
                       left: `${8 + i * 16}%`,
                       top: `${(i * 37) % 100}%`,
