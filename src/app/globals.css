@@ -15,11 +15,11 @@
     scroll-behavior: auto !important;
   }
   ::selection {
-    background: #D4AF37;
+    background: #F7931E;
     color: #071B35;
   }
   :focus-visible {
-    outline: 2px solid #D4AF37;
+    outline: 2px solid #27AAE1;
     outline-offset: 3px;
   }
 
@@ -40,10 +40,14 @@
     @apply font-heading font-semibold leading-[0.98] tracking-[-0.02em];
   }
   .btn-gold {
-    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(212,175,55,0.65)];
+    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full px-7 text-xs font-bold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(229,37,42,0.55)];
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(100deg, #C81E24, #E0560B, #2E9B3E, #1479B8, #1C5FA8, #C81E24);
+    background-size: 300% 100%;
+    animation: logo-flow 8s linear infinite;
   }
   .btn-ghost {
-    @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all duration-300 hover:border-gold hover:bg-white/10 hover:text-gold;
+    @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all duration-300 hover:border-white hover:bg-white/10;
   }
   .btn-dark {
     @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full bg-navy px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-navy-light hover:shadow-editorial;
@@ -60,18 +64,6 @@
   background: linear-gradient(90deg, #D4AF37 0%, rgba(212, 175, 55, 0.15) 100%);
 }
 
-.text-gold-gradient {
-  background: linear-gradient(100deg, #b69123 0%, #f3dd8c 45%, #d4af37 60%, #b69123 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 6s linear infinite;
-}
-
-@keyframes shine {
-  to { background-position: 200% center; }
-}
 
 .marquee {
   animation: marquee 38s linear infinite;
@@ -113,4 +105,101 @@
 @keyframes cue {
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
+}
+
+/* ============ C.NET LOGO PALETTE — vibrant animated gradients ============ */
+:root {
+  --logo-red: #E5252A;
+  --logo-orange: #F7931E;
+  --logo-yellow: #FDC90F;
+  --logo-green: #39B54A;
+  --logo-cyan: #27AAE1;
+  --logo-blue: #1C75BC;
+  --logo-grad: linear-gradient(100deg, #E5252A, #F7931E, #FDC90F, #39B54A, #27AAE1, #1C75BC, #E5252A);
+  /* deeper tones for text on light backgrounds */
+  --logo-grad-deep: linear-gradient(100deg, #C81E24, #D9620A, #2E9B3E, #1479B8, #1C5FA8, #C81E24);
+}
+
+@keyframes logo-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.text-logo,
+.text-gold-gradient {
+  background: var(--logo-grad);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: logo-flow 9s linear infinite;
+}
+.text-logo-deep {
+  background: var(--logo-grad-deep);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: logo-flow 10s linear infinite;
+}
+.bg-logo {
+  background: var(--logo-grad);
+  background-size: 300% 100%;
+  animation: logo-flow 9s linear infinite;
+}
+.bg-logo-deep {
+  background: linear-gradient(100deg, #C81E24, #E0560B, #2E9B3E, #1479B8, #1C5FA8, #C81E24);
+  background-size: 300% 100%;
+  animation: logo-flow 8s linear infinite;
+}
+
+/* Animated gradient ring around any rounded element */
+.ring-logo {
+  position: relative;
+  isolation: isolate;
+}
+.ring-logo::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--logo-grad);
+  background-size: 300% 100%;
+  animation: logo-flow 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Rotating conic glow for hero / section backdrops */
+.logo-aurora {
+  background: conic-gradient(from 0deg, #E5252A, #F7931E, #FDC90F, #39B54A, #27AAE1, #1C75BC, #E5252A);
+  filter: blur(90px);
+  opacity: 0.28;
+  animation: aurora-spin 26s linear infinite;
+}
+@keyframes aurora-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Eyebrow: solid colour when --eyebrow is set (division sites), logo gradient otherwise */
+.eyebrow-text {
+  color: var(--eyebrow, transparent);
+  background: var(--logo-grad-deep);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: logo-flow 10s linear infinite;
+}
+.eyebrow-line {
+  background: var(--eyebrow, var(--logo-grad));
+  background-size: 300% 100%;
+  animation: logo-flow 6s linear infinite;
+}
+.on-dark .eyebrow-text {
+  background: var(--logo-grad);
+  background-size: 300% 100%;
 }

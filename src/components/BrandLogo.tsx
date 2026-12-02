@@ -25,7 +25,7 @@ export function BrandLogo({ variant = "light", className = "" }: BrandLogoProps)
         <span className={`font-heading text-lg font-bold tracking-[0.14em] ${textPrimary}`}>
           C.NET
         </span>
-        <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-gold">
+        <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-logo">
           HOLDINGS (PVT) LTD.
         </span>
       </span>

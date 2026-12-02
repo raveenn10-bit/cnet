@@ -114,7 +114,7 @@ export function Navbar() {
                   <Link
                     href={l.href}
                     className={`flex items-baseline justify-between border-b border-white/10 py-4 font-heading text-4xl ${
-                      isActive(l.href) ? "text-gold" : "text-white"
+                      isActive(l.href) ? "text-logo" : "text-white"
                     }`}
                   >
                     {l.label}

@@ -7,7 +7,7 @@ export function PageHero({
   lines,
   intro,
   image,
-  accent = "#D4AF37",
+  accent,
   overlay = "from-navy-dark/95 via-navy/80 to-navy/40",
 }: {
   eyebrow: string;
@@ -25,14 +25,12 @@ export function PageHero({
         <div className={`absolute inset-0 bg-gradient-to-tr ${overlay}`} />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/40 to-transparent" />
       </div>
+      <div className="logo-aurora pointer-events-none absolute -right-[15%] top-[10%] h-[70vmin] w-[70vmin] rounded-full mix-blend-screen" />
       <div className="container-x relative">
         <FadeIn>
-          <span
-            className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em]"
-            style={{ color: accent }}
-          >
-            <span className="h-px w-10" style={{ backgroundColor: accent }} />
-            {eyebrow}
+          <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em]">
+            <span className="bg-logo h-[2px] w-10 rounded-full" style={accent ? { background: accent } : undefined} />
+            <span className={accent ? "" : "text-logo"} style={accent ? { color: accent } : undefined}>{eyebrow}</span>
           </span>
         </FadeIn>
         <HeroLines

@@ -8,6 +8,9 @@ import worldAtlas from "world-atlas/countries-110m.json";
 import { Globe2, ArrowRight } from "lucide-react";
 import { COMPANY, GlobalLocation } from "@/config/company";
 
+const MARKER = ["#E5252A", "#F7931E", "#39B54A", "#27AAE1"];
+const ai = (id: string) => Math.max(0, COMPANY.locations.findIndex((l) => l.id === id)) % MARKER.length;
+
 export function GlobalPresenceMap() {
   const [selected, setSelected] = useState<GlobalLocation>(COMPANY.locations[0]);
   const [mounted, setMounted] = useState(false);
@@ -48,8 +51,8 @@ export function GlobalPresenceMap() {
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <div className="mb-4 flex items-center gap-3">
-              <span className="h-[1px] w-8 bg-gold" />
-              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-gold">
+              <span className="h-[1px] w-8 bg-logo" />
+              <span className="text-xs font-semibold uppercase tracking-[0.24em] text-logo">
                 Global Presence
               </span>
             </div>
@@ -59,7 +62,7 @@ export function GlobalPresenceMap() {
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-gold bg-gold px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-navy transition-colors hover:bg-gold-light lg:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-transparent bg-logo-deep px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:brightness-110 lg:self-auto"
           >
             International Enquiries
             <ArrowRight className="h-4 w-4" />
@@ -88,13 +91,22 @@ export function GlobalPresenceMap() {
               </g>
 
               {/* Connection Arcs */}
+              <defs>
+                <linearGradient id="logoArc" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stopColor="#E5252A" />
+                  <stop offset="25%" stopColor="#F7931E" />
+                  <stop offset="50%" stopColor="#FDC90F" />
+                  <stop offset="75%" stopColor="#39B54A" />
+                  <stop offset="100%" stopColor="#27AAE1" />
+                </linearGradient>
+              </defs>
               <g fill="none">
-                {arcs.map((arc) => (
+                {arcs.map((arc, ai) => (
                   <path
                     key={arc.id}
                     d={arc.d}
-                    stroke="#D4AF37"
-                    strokeWidth="1.4"
+                    stroke="url(#logoArc)"
+                    strokeWidth="1.8"
                     strokeDasharray="5 5"
                     opacity="0.7"
                   />
@@ -114,12 +126,12 @@ export function GlobalPresenceMap() {
                     >
                       <circle
                         r={isActive ? 14 : 9}
-                        fill="#D4AF37"
-                        opacity={isActive ? 0.28 : 0.16}
+                        fill={MARKER[ai(loc.id)]}
+                        opacity={isActive ? 0.35 : 0.2}
                       />
                       <circle
                         r={isActive ? 6 : 4.5}
-                        fill="#D4AF37"
+                        fill={MARKER[ai(loc.id)]}
                         stroke="#071B35"
                         strokeWidth="1.5"
                       />
@@ -150,7 +162,7 @@ export function GlobalPresenceMap() {
                     onClick={() => setSelected(loc)}
                     className={`w-full rounded-2xl border p-5 text-left transition-all ${
                       isActive
-                        ? "border-gold bg-white/10"
+                        ? "border-[#27AAE1] bg-white/10"
                         : "border-white/10 bg-white/[0.03] hover:border-white/30"
                     }`}
                   >
@@ -158,7 +170,7 @@ export function GlobalPresenceMap() {
                       <span className="font-heading text-lg font-semibold text-white">
                         {loc.city}
                       </span>
-                      <span className="text-[11px] uppercase tracking-wider text-gold">
+                      <span className="text-[11px] uppercase tracking-wider text-logo">
                         {loc.country}
                       </span>
                     </div>
@@ -173,7 +185,7 @@ export function GlobalPresenceMap() {
               })}
             </div>
             <div className="flex items-center gap-3 border border-white/10 bg-white/[0.03] p-4 text-xs text-white/70">
-              <Globe2 className="h-5 w-5 shrink-0 text-gold" />
+              <Globe2 className="h-5 w-5 shrink-0 text-[#27AAE1]" />
               <span>
                 Exact regional office addresses will be published once confirmed by C.NET Holdings.
               </span>

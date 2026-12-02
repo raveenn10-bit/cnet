@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 pb-24 pt-36 sm:px-6 lg:px-8">
-      <span className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-muted">
+      <span className="text-xs font-semibold uppercase tracking-[0.22em] text-logo-deep">
         Legal Draft for Client Review
       </span>
       <h1 className="mt-3 font-heading text-4xl font-semibold text-navy">Terms & Conditions</h1>

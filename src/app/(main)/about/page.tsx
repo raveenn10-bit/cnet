@@ -53,7 +53,7 @@ export default function AboutPage() {
             <Stagger className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <StaggerItem>
                 <div className="h-full rounded-3xl bg-navy p-7 text-white">
-                  <Eye className="h-6 w-6 text-gold" />
+                  <Eye className="h-6 w-6 text-[#27AAE1]" />
                   <h3 className="mt-5 font-heading text-2xl">Vision</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/70">
                     To serve as a trusted international partner connecting people, learning, wellbeing, travel and
@@ -63,7 +63,7 @@ export default function AboutPage() {
               </StaggerItem>
               <StaggerItem>
                 <div className="h-full rounded-3xl border border-navy/10 bg-white p-7">
-                  <Target className="h-6 w-6 text-gold-muted" />
+                  <Target className="h-6 w-6 text-[#1C75BC]" />
                   <h3 className="mt-5 font-heading text-2xl text-navy">Mission</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
                     To deliver dependable, ethical and forward-looking services across every division while
@@ -77,7 +77,7 @@ export default function AboutPage() {
       </section>
 
       {/* JOURNEY */}
-      <section className="relative bg-navy-dark pt-28 text-white">
+      <section className="on-dark relative bg-navy-dark pt-28 text-white">
         <div className="container-x">
           <Eyebrow>Our Philosophy</Eyebrow>
           <SplitText as="h2" className="display mt-6 max-w-3xl text-5xl sm:text-6xl" text="Dream. Learn. Explore. Grow." />
@@ -94,13 +94,13 @@ export default function AboutPage() {
             <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-[28px] shadow-editorial">
               <Image src={COMPANY.ceo.portraitPath} alt={`${COMPANY.ceo.name}, ${COMPANY.ceo.title}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-top" />
             </ImageReveal>
-            <div className="absolute -right-3 -top-3 -z-0 h-full w-full rounded-[28px] border border-gold/50" aria-hidden />
+            <div className="absolute -right-3 -top-3 -z-0 h-full w-full rounded-[28px] ring-logo" aria-hidden />
           </div>
           <div className="lg:col-span-7">
             <Eyebrow>Executive Leadership</Eyebrow>
             <SplitText as="h2" className="display mt-6 text-5xl text-navy sm:text-6xl" text={COMPANY.ceo.name} />
             <Reveal delay={0.2}>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold-muted">
+              <p className="mt-3 text-xs font-semibold uppercase tracking-[0.26em] text-logo-deep">
                 {COMPANY.ceo.title} · {COMPANY.legalName}
               </p>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600">
@@ -109,11 +109,11 @@ export default function AboutPage() {
                 group&apos;s growth across Sri Lanka, the United Kingdom, the UAE and Canada.
               </p>
               <div className="mt-8 flex flex-wrap gap-6 text-sm text-navy">
-                <a href={`mailto:${COMPANY.email}`} className="inline-flex items-center gap-2 hover:text-gold-muted">
-                  <Mail className="h-4 w-4 text-gold-muted" /> {COMPANY.email}
+                <a href={`mailto:${COMPANY.email}`} className="inline-flex items-center gap-2 hover:text-[#E5252A]">
+                  <Mail className="h-4 w-4 text-[#1C75BC]" /> {COMPANY.email}
                 </a>
-                <a href={COMPANY.phones[0].href} className="inline-flex items-center gap-2 hover:text-gold-muted">
-                  <Phone className="h-4 w-4 text-gold-muted" /> {COMPANY.phones[0].display}
+                <a href={COMPANY.phones[0].href} className="inline-flex items-center gap-2 hover:text-[#E5252A]">
+                  <Phone className="h-4 w-4 text-[#1C75BC]" /> {COMPANY.phones[0].display}
                 </a>
               </div>
             </Reveal>
@@ -131,13 +131,13 @@ export default function AboutPage() {
               <StaggerItem key={d.id}>
                 <Link
                   href={getBusinessHref(d)}
-                  className="group relative flex h-full cursor-pointer items-center gap-6 overflow-hidden rounded-3xl border border-navy/10 bg-offwhite p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/60 hover:shadow-editorial"
+                  className="group relative flex h-full cursor-pointer items-center gap-6 overflow-hidden rounded-3xl border border-navy/10 bg-offwhite p-6 transition-all duration-500 hover:-translate-y-1 hover:border-[#F7931E]/60 hover:shadow-editorial"
                 >
                   <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl">
                     <Image src={d.coverImage} alt="" fill sizes="96px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   </span>
                   <span className="flex-1">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-logo-deep">
                       {d.number} · {d.industry}
                     </span>
                     <span className="mt-1 block font-heading text-2xl font-semibold text-navy">{d.name}</span>
