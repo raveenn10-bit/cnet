@@ -17,20 +17,21 @@ export default function BusinessesPage() {
   return (
     <>
       <PageHero
+        index="03"
         eyebrow="Our Portfolio"
         lines={["Four divisions.", <span key="b" className="italic text-gold-gradient">Endless possibility.</span>]}
         intro="Education, wellness, travel and engineering — each with its own dedicated website, team and expertise. Choose a division to explore."
         image="/images/engineering-hero-wide.webp"
       />
 
-      <section className="bg-offwhite py-24">
+      <section className="bg-ivory py-24">
         <div className="container-x space-y-32">
           {BUSINESS_DIVISIONS.map((b, i) => {
             const flip = i % 2 === 1;
             return (
               <article key={b.slug} className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                 <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-                  <ImageReveal className="relative aspect-[16/11] overflow-hidden rounded-[28px] shadow-editorial">
+                  <ImageReveal radius={0} className="relative aspect-[16/11] overflow-hidden rounded-none shadow-editorial">
                     <Parallax className="absolute inset-0" speed={0.12}>
                       <Image src={b.coverImage} alt={b.coverAlt} fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />
                     </Parallax>
@@ -41,14 +42,14 @@ export default function BusinessesPage() {
                 </div>
                 <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
                   <Reveal>
-                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl p-2 shadow-md" style={{ backgroundColor: b.logoBg }}>
+                    <span className="flex h-16 w-16 items-center justify-center rounded-sm p-2 shadow-md" style={{ backgroundColor: b.logoBg }}>
                       <Image src={b.logoPath} alt={`${b.name} logo`} width={56} height={56} className="h-full w-full object-contain" />
                     </span>
                   </Reveal>
                   <div className="mt-6">
                     <Eyebrow>{b.industry}</Eyebrow>
                   </div>
-                  <SplitText as="h2" className="display mt-4 text-4xl text-navy sm:text-5xl" text={b.name} />
+                  <SplitText as="h2" className="mt-4 font-heading font-medium leading-[1] text-4xl text-navy sm:text-5xl" text={b.name} />
                   <Reveal delay={0.15}>
                     <p className="mt-5 text-base leading-relaxed text-slate-600">{b.overview}</p>
                   </Reveal>

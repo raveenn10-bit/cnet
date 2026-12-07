@@ -31,7 +31,7 @@ export const COMPANY = {
   ceo: {
     name: "Dr. Chaan Wickramasinghe",
     title: "CEO / Managing Director",
-    portraitPath: "/brand/ceo-portrait.webp",
+    portraitPath: "/brand/ceo-portrait-dr-chaan.webp",
   },
   developerCredit: {
     label: "Designed & Developed by Harsh Apex Digital Solutions",

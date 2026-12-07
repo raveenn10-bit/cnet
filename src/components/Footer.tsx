@@ -10,19 +10,20 @@ import { Reveal, SplitText } from "./motion";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative overflow-hidden bg-navy-dark text-white">
-      <div className="orb pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-royal/30" />
-      <div className="orb pointer-events-none absolute -right-20 bottom-20 h-80 w-80 rounded-full bg-gold/15" />
+    <footer className="relative overflow-hidden bg-ink text-white">
+      <div className="bg-shine absolute inset-x-0 top-0 h-[2px]" />
+      <div className="orb pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-azure/25" />
+      <div className="orb pointer-events-none absolute -right-20 bottom-20 h-80 w-80 rounded-full bg-champagne/15" />
 
       <div className="container-x relative border-b border-white/10 py-20">
         <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
           <SplitText
             as="h2"
             text="Let's build a better tomorrow, together."
-            className="display max-w-3xl text-5xl sm:text-6xl lg:text-7xl"
+            className="max-w-3xl font-heading text-5xl font-medium leading-[1] sm:text-6xl lg:text-7xl"
           />
           <Reveal delay={0.3}>
-            <Link href="/contact" className="btn-gold">
+            <Link href="/contact" className="cta-primary">
               Start a Conversation <ArrowUpRight className="h-4 w-4" />
             </Link>
           </Reveal>
@@ -95,6 +96,11 @@ export function Footer() {
             {COMPANY.developerCredit.label}
           </a>
         </div>
+      </div>
+      <div className="relative overflow-hidden border-t border-white/5" aria-hidden>
+        <p className="container-x select-none whitespace-nowrap py-6 text-center font-heading text-[15vw] font-semibold leading-none tracking-[-0.03em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)] lg:text-[11.5vw]">
+          C.NET HOLDINGS
+        </p>
       </div>
     </footer>
   );

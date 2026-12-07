@@ -93,7 +93,7 @@ export function GlobalPresenceMap() {
                   <path
                     key={arc.id}
                     d={arc.d}
-                    stroke="#D4AF37"
+                    stroke="#F7931E"
                     strokeWidth="1.4"
                     strokeDasharray="5 5"
                     opacity="0.7"
@@ -114,12 +114,12 @@ export function GlobalPresenceMap() {
                     >
                       <circle
                         r={isActive ? 14 : 9}
-                        fill="#D4AF37"
+                        fill="#F7931E"
                         opacity={isActive ? 0.28 : 0.16}
                       />
                       <circle
                         r={isActive ? 6 : 4.5}
-                        fill="#D4AF37"
+                        fill="#F7931E"
                         stroke="#071B35"
                         strokeWidth="1.5"
                       />

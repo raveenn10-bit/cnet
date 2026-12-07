@@ -15,6 +15,7 @@ export default function GlobalPresencePage() {
   return (
     <>
       <PageHero
+        index="04"
         eyebrow="Global Presence"
         lines={["From Colombo", <span key="g" className="italic text-gold-gradient">to the world.</span>]}
         intro="Four international hubs connecting students, clients, travellers and partners across South Asia, Europe, the Middle East and North America."
@@ -23,14 +24,14 @@ export default function GlobalPresencePage() {
 
       <GlobalPresenceMap />
 
-      <section className="bg-offwhite py-28">
+      <section className="bg-ivory py-28">
         <div className="container-x">
           <Eyebrow>International Hubs</Eyebrow>
-          <SplitText as="h2" className="display mt-6 text-5xl text-navy sm:text-6xl" text="Where you'll find us." />
+          <SplitText as="h2" className="mt-6 font-heading font-medium leading-[1] text-5xl text-navy sm:text-6xl" text="Where you'll find us." />
           <Stagger className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {COMPANY.locations.map((loc, i) => (
               <StaggerItem key={loc.id}>
-                <div className="group relative h-full overflow-hidden rounded-3xl border border-navy/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-editorial">
+                <div className="group relative h-full overflow-hidden rounded-sm border border-navy/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-editorial">
                   <span className="font-heading text-6xl text-navy/10 transition-colors group-hover:text-white/10">0{i + 1}</span>
                   <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-muted group-hover:text-gold">
                     {loc.regionLabel}

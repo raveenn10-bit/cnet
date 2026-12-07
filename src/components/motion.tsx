@@ -159,7 +159,7 @@ export function SplitText({
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <Reveal direction="none" duration={0.6} className={className}>
-      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--eyebrow,#B69123)]">
+      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--eyebrow,#D9620A)]">
         <motion.span
           className="h-px bg-current"
           initial={{ width: 0 }}
@@ -196,14 +196,14 @@ export function Parallax({
 }
 
 /** Image that unveils with a clip-path wipe on scroll. */
-export function ImageReveal({ children, className }: { children: React.ReactNode; className?: string }) {
+export function ImageReveal({ children, className, radius = 28 }: { children: React.ReactNode; className?: string; radius?: number }) {
   const reduce = useReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
-      initial={{ clipPath: "inset(18% 18% 18% 18% round 28px)", opacity: 0.4 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 28px)", opacity: 1 }}
+      initial={{ clipPath: `inset(18% 18% 18% 18% round ${radius}px)`, opacity: 0.4 }}
+      whileInView={{ clipPath: `inset(0% 0% 0% 0% round ${radius}px)`, opacity: 1 }}
       viewport={{ amount: 0.3 }}
       transition={{ duration: 1.2, ease: EASE }}
     >
@@ -253,13 +253,13 @@ export function Marquee({ items, className = "" }: { items: string[]; className?
   );
 }
 
-export function ScrollProgress({ color = "#D4AF37" }: { color?: string }) {
+export function ScrollProgress({ color }: { color?: string }) {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
   return (
     <motion.div
-      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left"
-      style={{ scaleX, backgroundColor: color }}
+      className={`fixed inset-x-0 top-0 z-[70] h-[3px] origin-left ${color ? "" : "bg-shine"}`}
+      style={color ? { scaleX, backgroundColor: color } : { scaleX }}
     />
   );
 }

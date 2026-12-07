@@ -15,11 +15,11 @@
     scroll-behavior: auto !important;
   }
   ::selection {
-    background: #D4AF37;
-    color: #071B35;
+    background: #F7931E;
+    color: #040B1D;
   }
   :focus-visible {
-    outline: 2px solid #D4AF37;
+    outline: 2px solid #2E8BEA;
     outline-offset: 3px;
   }
 
@@ -40,7 +40,7 @@
     @apply font-heading font-semibold leading-[0.98] tracking-[-0.02em];
   }
   .btn-gold {
-    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(212,175,55,0.65)];
+    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(247,147,30,0.65)];
   }
   .btn-ghost {
     @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all duration-300 hover:border-gold hover:bg-white/10 hover:text-gold;
@@ -57,17 +57,9 @@
 }
 
 .gold-hairline {
-  background: linear-gradient(90deg, #D4AF37 0%, rgba(212, 175, 55, 0.15) 100%);
+  background: linear-gradient(90deg, #F7931E 0%, #1565C0 100%);
 }
 
-.text-gold-gradient {
-  background: linear-gradient(100deg, #b69123 0%, #f3dd8c 45%, #d4af37 60%, #b69123 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shine 6s linear infinite;
-}
 
 @keyframes shine {
   to { background-position: 200% center; }
@@ -114,3 +106,78 @@
   0% { transform: translateY(-100%); }
   100% { transform: translateY(200%); }
 }
+
+/* ============ Holding-company cinematic system ============ */
+.cta-primary {
+  display: inline-flex; align-items: center; gap: 0.9rem; min-height: 54px;
+  padding: 0 1.75rem; background: #F7931E; color: #050C18;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+  transition: background 0.4s, gap 0.4s, transform 0.4s; cursor: pointer;
+}
+.cta-primary:hover { background: #FFB347; gap: 1.4rem; }
+.cta-outline {
+  display: inline-flex; align-items: center; gap: 0.9rem; min-height: 54px;
+  padding: 0 1.75rem; border: 1px solid rgba(255,255,255,0.35); color: #fff;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  transition: border-color 0.4s, background 0.4s, gap 0.4s; cursor: pointer;
+}
+.cta-outline:hover { border-color: #F7931E; background: rgba(247,147,30,0.08); gap: 1.4rem; }
+.cta-outline-dark { color: #050C18; border-color: rgba(5,12,24,0.3); }
+.cta-outline-dark:hover { border-color: #D9620A; background: rgba(247,147,30,0.1); }
+
+.label-idx {
+  font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600;
+}
+.hairline { height: 1px; background: currentColor; opacity: 0.15; }
+.vignette {
+  background: radial-gradient(120% 90% at 50% 40%, transparent 30%, rgba(5,12,24,0.75) 100%);
+}
+
+/* ============ Blue × Orange shine palette ============ */
+:root {
+  --bo-grad: linear-gradient(110deg, #1565C0 0%, #2E8BEA 22%, #7EC8FF 34%, #FF8A1F 52%, #F7931E 66%, #FFB347 76%, #2E8BEA 90%, #1565C0 100%);
+}
+@keyframes bo-flow { to { background-position: 250% 50%; } }
+@keyframes bo-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
+
+.text-gold-gradient,
+.text-shine {
+  background: var(--bo-grad);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: bo-flow 6s linear infinite;
+}
+.bg-shine {
+  background: var(--bo-grad);
+  background-size: 250% 100%;
+  animation: bo-flow 7s linear infinite;
+}
+/* glossy light sweep over any element */
+.shine-sweep { position: relative; overflow: hidden; isolation: isolate; }
+.shine-sweep::after {
+  content: ""; position: absolute; inset: 0; width: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+  animation: bo-sweep 3.6s ease-in-out infinite;
+}
+.border-shine { position: relative; }
+.border-shine::before {
+  content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: var(--bo-grad); background-size: 250% 100%; animation: bo-flow 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.cta-primary {
+  background: linear-gradient(110deg, #F7931E, #FF6A00 40%, #FFB347 60%, #F7931E) !important;
+  background-size: 250% 100% !important;
+  animation: bo-flow 5s linear infinite;
+  color: #040B1D;
+}
+.btn-gold {
+  background: linear-gradient(110deg, #F7931E, #FF6A00 40%, #FFB347 60%, #F7931E) !important;
+  background-size: 250% 100% !important;
+  animation: bo-flow 5s linear infinite;
+}
+.glow-blue { box-shadow: 0 30px 80px -30px rgba(21,101,192,0.7); }
+.glow-orange { box-shadow: 0 30px 80px -30px rgba(247,147,30,0.6); }

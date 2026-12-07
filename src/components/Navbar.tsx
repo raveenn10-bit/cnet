@@ -47,11 +47,11 @@ export function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: hidden && !open ? -110 : 0 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
+        className="fixed inset-x-0 top-0 z-50"
       >
         <div
-          className={`mx-auto flex max-w-7xl items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:px-6 ${
-            scrolled || pathname.startsWith("/privacy") || pathname.startsWith("/terms") ? "glass-nav border border-white/10 shadow-glass" : "border border-transparent"
+          className={`flex items-center justify-between px-5 py-3.5 transition-all duration-500 sm:px-8 lg:px-12 ${
+            scrolled || pathname.startsWith("/privacy") || pathname.startsWith("/terms") ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl" : "border-b border-transparent"
           }`}
         >
           <Link href="/" aria-label="C.NET Holdings Home" className="cursor-pointer">
@@ -63,22 +63,20 @@ export function Navbar() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium text-white/85 transition-colors hover:text-white"
+                className="group relative cursor-pointer px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-white"
               >
-                {isActive(l.href) && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-white/12 ring-1 ring-white/15"
-                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                  />
-                )}
                 <span className="relative">{l.label}</span>
+                {isActive(l.href) ? (
+                  <motion.span layoutId="nav-line" className="bg-shine absolute inset-x-4 -bottom-0.5 h-[2px]" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                ) : (
+                  <span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-white/60 transition-transform duration-500 group-hover:scale-x-100" />
+                )}
               </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link href="/contact" className="btn-gold hidden !min-h-[42px] !px-5 sm:inline-flex">
+            <Link href="/contact" className="cta-primary hidden !min-h-[44px] !px-5 sm:inline-flex">
               Enquire <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
             <button
@@ -86,7 +84,7 @@ export function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white lg:hidden"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center border border-white/20 text-white lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -97,7 +95,7 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 overflow-y-auto bg-navy-dark px-6 pb-10 pt-28 text-white lg:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-ink px-6 pb-10 pt-28 text-white lg:hidden"
             initial={{ clipPath: "circle(0% at 92% 4%)" }}
             animate={{ clipPath: "circle(150% at 92% 4%)" }}
             exit={{ clipPath: "circle(0% at 92% 4%)" }}
