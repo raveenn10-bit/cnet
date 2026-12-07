@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
-import { getBusinessBySlug } from "@/config/businesses";
+import { Mail, Phone, MapPin, MessageCircle, Facebook } from "lucide-react";
+import { getBusinessBySlug, getDivisionContact } from "@/config/businesses";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
 import { ContactForm } from "@/components/ContactForm";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
 
 export default async function DivisionContact({ params }: P) {
   const { d, c } = await loadDivision(params);
+  const ct = getDivisionContact(d);
   return (
     <>
       <DivisionHero
@@ -50,14 +51,19 @@ export default async function DivisionContact({ params }: P) {
             </StaggerItem>
             <StaggerItem>
               <div className="space-y-4 rounded-3xl bg-white p-6 text-sm shadow-editorial">
-                <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-3 break-all text-slate-700 hover:underline">
-                  <Mail className="mt-0.5 h-4 w-4 shrink-0" style={{ color: d.accentHex }} /> {COMPANY.email}
+                <a href={`mailto:${ct.email}`} className="flex items-start gap-3 break-all text-slate-700 hover:underline">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0" style={{ color: d.accentHex }} /> {ct.email}
                 </a>
-                {COMPANY.phones.map((p) => (
+                {ct.phones.map((p) => (
                   <a key={p.href} href={p.href} className="flex items-center gap-3 text-slate-700 hover:underline">
                     <Phone className="h-4 w-4 shrink-0" style={{ color: d.accentHex }} /> {p.display}
                   </a>
                 ))}
+                {ct.facebookUrl && (
+                  <a href={ct.facebookUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-slate-700 hover:underline">
+                    <Facebook className="h-4 w-4 shrink-0" style={{ color: d.accentHex }} /> Follow us on Facebook
+                  </a>
+                )}
                 {COMPANY.offices.map((o) => (
                   <p key={o} className="flex items-start gap-3 text-slate-700">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0" style={{ color: d.accentHex }} /> {o}

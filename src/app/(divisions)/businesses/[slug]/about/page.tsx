@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Info } from "lucide-react";
 import { getBusinessBySlug } from "@/config/businesses";
 import { COMPANY } from "@/config/company";
+import { BenefitsSection, BooksSection, FounderSection, VisionMission } from "@/components/division/extras";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
 import { Eyebrow, ImageReveal, Parallax, Reveal, SplitText, Stagger, StaggerItem } from "@/components/motion";
 
@@ -54,6 +55,9 @@ export default async function DivisionAbout({ params }: P) {
         </div>
       </section>
 
+      <VisionMission d={d} c={c} />
+      <FounderSection d={d} c={c} />
+
       <section className="py-24 text-white" style={{ backgroundColor: d.accentHex }}>
         <div className="container-x">
           <div style={{ ["--eyebrow" as string]: d.highlightHex }}>
@@ -99,7 +103,7 @@ export default async function DivisionAbout({ params }: P) {
         <div className="container-x">
           <Reveal>
             <div className="flex flex-col gap-6 rounded-[28px] bg-white p-8 shadow-editorial sm:flex-row sm:items-center sm:p-10">
-              <Image src={COMPANY.logoPath} alt="C.NET Holdings logo" width={72} height={72} className="h-16 w-16 object-contain" />
+              <Image src={d.brandLogo} alt={`${d.name} logo`} width={240} height={160} className="h-24 w-auto rounded-xl bg-white object-contain" />
               <div className="flex-1">
                 <p className="font-heading text-2xl font-semibold" style={{ color: d.accentHex }}>Part of {COMPANY.legalName}</p>
                 <p className="mt-1 text-sm text-slate-600">

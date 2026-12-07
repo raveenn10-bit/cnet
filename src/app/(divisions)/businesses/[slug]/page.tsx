@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getBusinessBySlug } from "@/config/businesses";
 import { COMPANY } from "@/config/company";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
+import { BenefitsSection, BooksSection, FounderSection, VisionMission } from "@/components/division/extras";
 import { HorizontalGallery } from "@/components/division/HorizontalGallery";
 import {
   Counter,
@@ -84,6 +85,8 @@ export default async function DivisionHome({ params }: P) {
         </div>
       </section>
 
+      <FounderSection d={d} c={c} />
+
       {/* PILLARS */}
       <section className="py-24 text-white" style={{ backgroundColor: d.accentHex }}>
         <div className="container-x">
@@ -104,6 +107,8 @@ export default async function DivisionHome({ params }: P) {
           </Stagger>
         </div>
       </section>
+
+      <BenefitsSection d={d} c={c} />
 
       {/* SERVICES PREVIEW */}
       <section className="py-28">
@@ -148,6 +153,8 @@ export default async function DivisionHome({ params }: P) {
         title="A glimpse inside."
         images={[{ src: d.coverImage, alt: d.coverAlt, caption: d.name, video: d.coverVideo }, ...d.gallery]}
       />
+
+      <BooksSection d={d} c={c} />
 
       {/* PROCESS */}
       <section className="py-28">

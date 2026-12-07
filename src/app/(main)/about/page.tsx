@@ -106,7 +106,9 @@ export default function AboutPage() {
               <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600">
                 {COMPANY.ceo.name} leads {COMPANY.shortName} across its diversified portfolio in education,
                 psychology and wellness, travel and hospitality, and engineering and construction — guiding the
-                group&apos;s growth across Sri Lanka, the United Kingdom, the UAE and Canada.
+                group&apos;s growth across Sri Lanka, the United Kingdom, the UAE and Canada. A Consultant Psychiatrist &amp;
+                Counsellor, life coach, NLP trainer and healer, he also leads Future Mind Life Centre, serving clients
+                in Sri Lanka, the UK, Canada and Australia.
               </p>
               <div className="mt-8 flex flex-wrap gap-6 text-sm text-navy">
                 <a href={`mailto:${COMPANY.email}`} className="inline-flex items-center gap-2 hover:text-gold-muted">

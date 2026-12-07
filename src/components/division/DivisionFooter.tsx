@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Mail, Phone, MapPin } from "lucide-react";
+import { ArrowUpRight, Mail, Phone, MapPin, Facebook } from "lucide-react";
 import { COMPANY } from "@/config/company";
-import { BUSINESS_DIVISIONS, getBusinessHref, type BusinessDivision } from "@/config/businesses";
+import { BUSINESS_DIVISIONS, getBusinessHref, getDivisionContact, type BusinessDivision } from "@/config/businesses";
 import { DIVISION_CONTENT } from "@/config/divisionContent";
 import { Reveal, SplitText } from "../motion";
 
@@ -10,6 +10,7 @@ export function DivisionFooter({ d }: { d: BusinessDivision }) {
   const c = DIVISION_CONTENT[d.slug];
   const base = d.internalPath;
   const others = BUSINESS_DIVISIONS.filter((b) => b.slug !== d.slug);
+  const ct = getDivisionContact(d);
   return (
     <footer className="relative overflow-hidden text-white" style={{ backgroundColor: d.accentHex }}>
       <div className="orb pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full opacity-30" style={{ backgroundColor: d.highlightHex }} />
@@ -28,8 +29,8 @@ export function DivisionFooter({ d }: { d: BusinessDivision }) {
 
       <div className="container-x relative grid grid-cols-1 gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <span className="flex h-16 w-16 items-center justify-center rounded-2xl p-2" style={{ backgroundColor: d.logoBg }}>
-            <Image src={d.logoPath} alt={`${d.name} logo`} width={56} height={56} className="h-full w-full object-contain" />
+          <span className="block w-56 overflow-hidden rounded-2xl bg-white p-2">
+            <Image src={d.brandLogo} alt={`${d.name} logo`} width={448} height={299} className="h-auto w-full" />
           </span>
           <p className="mt-5 font-heading text-2xl">{d.name}</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/65">{d.shortDescription}</p>
@@ -60,8 +61,11 @@ export function DivisionFooter({ d }: { d: BusinessDivision }) {
         </div>
         <div className="space-y-3 text-sm text-white/70 lg:col-span-3">
           <h3 className="text-[11px] font-semibold uppercase tracking-[0.28em]" style={{ color: d.highlightHex }}>Contact</h3>
-          <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-3 break-all hover:text-white"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> {COMPANY.email}</a>
-          <a href={COMPANY.phones[0].href} className="flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 shrink-0" /> {COMPANY.phones[0].display}</a>
+          <a href={`mailto:${ct.email}`} className="flex items-start gap-3 break-all hover:text-white"><Mail className="mt-0.5 h-4 w-4 shrink-0" /> {ct.email}</a>
+          <a href={ct.phones[0].href} className="flex items-center gap-3 hover:text-white"><Phone className="h-4 w-4 shrink-0" /> {ct.phones[0].display}</a>
+          {ct.facebookUrl && (
+            <a href={ct.facebookUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-white"><Facebook className="h-4 w-4 shrink-0" /> Facebook</a>
+          )}
           <p className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0" /> {COMPANY.offices[0]}</p>
         </div>
       </div>

@@ -3,13 +3,14 @@
 import React, { useState } from "react";
 import { Send, AlertCircle, CheckCircle2, ShieldAlert } from "lucide-react";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
+import { getEmailForDivisionName } from "@/config/businesses";
 
 const DIVISIONS = [
   "C.NET Holdings",
   "Charleston British Campus",
   "Future Mind Life Centre",
   "Travel Lanka Tours",
-  "C.NET Engineering & Construction",
+  "C.NET Engineering & Construction Homes",
 ];
 
 export function ContactForm({ defaultDivision = "C.NET Holdings" }: { defaultDivision?: string }) {
@@ -196,7 +197,7 @@ export function ContactForm({ defaultDivision = "C.NET Holdings" }: { defaultDiv
           </div>
           <div className="flex flex-wrap gap-3 pl-8">
             <a
-              href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(`[${form.division}] ${form.subject}`)}&body=${encodeURIComponent(`Name: ${form.fullName}
+              href={`mailto:${getEmailForDivisionName(form.division)}?subject=${encodeURIComponent(`[${form.division}] ${form.subject}`)}&body=${encodeURIComponent(`Name: ${form.fullName}
 Phone: ${form.phone}
 
 ${form.message}`)}`}

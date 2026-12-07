@@ -1,3 +1,4 @@
+import { getEmailForDivisionName } from "@/config/businesses";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { Resend } from "resend";
@@ -11,7 +12,7 @@ const ContactSchema = z.object({
     "Charleston British Campus",
     "Future Mind Life Centre",
     "Travel Lanka Tours",
-    "C.NET Engineering & Construction",
+    "C.NET Engineering & Construction Homes",
   ]),
   subject: z.string().trim().min(3, "Please enter a subject.").max(180),
   message: z.string().trim().min(10, "Please provide at least 10 characters in your message.").max(4000),
@@ -66,7 +67,7 @@ export async function POST(req: Request) {
 
     await resend.emails.send({
       from: fromEmail,
-      to: toEmail,
+      to: Array.from(new Set([toEmail, getEmailForDivisionName(division)])),
       replyTo: email,
       subject: `[${division}] ${subject}`,
       text: `New Website Enquiry — C.NET HOLDINGS (PVT) LTD.

@@ -9,7 +9,7 @@ import { Eyebrow, ImageReveal, Parallax, Reveal, SplitText, Stagger, StaggerItem
 export const metadata: Metadata = {
   title: "Our Businesses",
   description:
-    "Explore the four divisions of C.NET Holdings — Charleston British Campus, Future Mind Life Centre, Travel Lanka Tours and C.NET Engineering & Construction.",
+    "Explore the four divisions of C.NET Holdings — Charleston British Campus, Future Mind Life Centre, Travel Lanka Tours and C.NET Engineering & Construction Homes.",
   alternates: { canonical: "/businesses" },
 };
 

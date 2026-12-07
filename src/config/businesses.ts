@@ -1,3 +1,4 @@
+import { COMPANY } from "./company";
 export type BusinessSlug =
   | "charleston-british-campus"
   | "future-mind-life-centre"
@@ -25,6 +26,8 @@ export interface BusinessDivision {
   iconName: "GraduationCap" | "HeartHandshake" | "Compass" | "HardHat";
   heroImage: string;
   logoPath: string;
+  /** Full horizontal logo (white background) */
+  brandLogo: string;
   logoBg: string;
   coverImage: string;
   coverAlt: string;
@@ -34,6 +37,10 @@ export interface BusinessDivision {
   services: string[];
   complianceNote: string;
   whatsappMessage: string;
+  /** Division-specific contact details (fall back to group details when absent) */
+  email?: string;
+  phone?: { display: string; href: string };
+  facebookUrl?: string;
 }
 
 const USE_SUBDOMAINS =
@@ -44,6 +51,8 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "campus",
     number: "01",
     slug: "charleston-british-campus",
+    email: "charlestonbritishcollege@gmail.com",
+    phone: { display: "+94 76 006 9669", href: "tel:+94760069669" },
     name: "Charleston British Campus",
     industry: "Education & Professional Development",
     shortDescription:
@@ -60,8 +69,9 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     surfaceTint: "#F5F3EC",
     iconName: "GraduationCap",
     heroImage: "/images/campus-hero-wide.webp",
-    logoPath: "/brand/charleston-crest.png",
-    logoBg: "#111827",
+    logoPath: "/brand/divisions/charleston-icon.webp",
+    brandLogo: "/brand/divisions/charleston-full.webp",
+    logoBg: "#0C1E6E",
     coverImage: "/images/campus-cover.webp",
     coverVideo: 4519,
     coverAlt: "Illustrative British-inspired university campus courtyard with international students",
@@ -113,12 +123,14 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "wellness",
     number: "02",
     slug: "future-mind-life-centre",
+    email: "chaanwickramasinghe@gmail.com",
+    phone: { display: "+94 71 266 9669", href: "tel:+94712669669" },
     name: "Future Mind Life Centre",
     industry: "Healthcare, Psychology & Wellness",
     shortDescription:
-      "Compassionate mental health, counselling, life coaching, meditation, yoga, and holistic family support services.",
+      "Psychology counselling, psychiatric care, life coaching, NLP, healing and meditation with Dr. Chaan Wickramasinghe — online worldwide and in person in Sri Lanka.",
     overview:
-      "Future Mind Life Centre offers a calm, confidential environment dedicated to emotional wellbeing, psychological counselling, personal development, and supportive complementary wellness practices.",
+      "Future Mind Life Centre offers a holistic approach for a balanced and meaningful life — combining modern psychiatric and psychological care with life coaching, healing and spiritual wisdom, in a safe and confidential space.",
     internalPath: "/businesses/future-mind-life-centre",
     proposedSubdomain: "www.futuremindlife.com",
     externalUrl: "https://health.cnet-holdings.com",
@@ -129,8 +141,9 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     surfaceTint: "#F0F9F8",
     iconName: "HeartHandshake",
     heroImage: "/images/wellness-hero-wide.webp",
-    logoPath: "/brand/future-mind-logo.png",
-    logoBg: "#050B2E",
+    logoPath: "/brand/divisions/futuremind-icon.webp",
+    brandLogo: "/brand/divisions/futuremind-full.webp",
+    logoBg: "#FFFFFF",
     coverImage: "/images/wellness-cover.webp",
     coverVideo: 43798,
     coverAlt: "Illustrative serene holistic psychology and wellness centre interior",
@@ -161,15 +174,17 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
       },
     ],
     services: [
-      "Mental health and psychiatric services",
       "Psychology counselling",
-      "Motivation and life coaching",
+      "Psychiatric and mental health care",
+      "Online counselling for Sri Lankans overseas",
+      "Life coaching",
+      "NLP training",
+      "Healing and energy work",
+      "Spiritual healing and mentorship",
+      "Holistic healing",
+      "Meditation and mindfulness",
       "Child, couple and family counselling",
-      "Meditation and relaxation",
       "Yoga and sports therapy",
-      "NLP services",
-      "Business and financial advising",
-      "Complementary therapy services",
       "Support for children with special needs",
     ],
     complianceNote:
@@ -181,6 +196,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "travel",
     number: "03",
     slug: "travel-lanka-tours",
+    facebookUrl: "https://www.facebook.com/travellankaholidays",
     name: "Travel Lanka Tours",
     industry: "Travel, Tourism & Hospitality",
     shortDescription:
@@ -197,7 +213,8 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     surfaceTint: "#F0F7FA",
     iconName: "Compass",
     heroImage: "/images/travel-hero-wide.webp",
-    logoPath: "/brand/logo-travel.png",
+    logoPath: "/brand/divisions/travel-icon.webp",
+    brandLogo: "/brand/divisions/travel-full.webp",
     logoBg: "#FFFFFF",
     coverImage: "/images/travel-cover.webp",
     coverVideo: 5369,
@@ -247,12 +264,12 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "engineering",
     number: "04",
     slug: "engineering-construction",
-    name: "C.NET Engineering & Construction",
+    name: "C.NET Engineering & Construction Homes",
     industry: "Engineering & Infrastructure",
     shortDescription:
-      "Industrial and residential construction, electrical infrastructure, and precision engine, generator, and motor repairs.",
+      "Durable, modern and affordable homes, commercial buildings and civil engineering — plus electrical services and engine, generator and motor repairs.",
     overview:
-      "C.NET Engineering & Construction delivers dependable technical engineering, electromechanical maintenance, electrical services, and structural construction for industrial and residential developments.",
+      "C.NET Engineering & Construction Homes is a subsidiary of C.NET Holdings (Pvt) Ltd., specialising in high-quality engineering, construction and housing solutions — building durable, modern and affordable homes that turn your dreams into reality.",
     internalPath: "/businesses/engineering-construction",
     proposedSubdomain: "engineering.cnet-holdings.com",
     externalUrl: "https://engineering.cnet-holdings.com",
@@ -263,7 +280,8 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     surfaceTint: "#F3F5F8",
     iconName: "HardHat",
     heroImage: "/images/engineering-hero-wide.webp",
-    logoPath: "/brand/logo-engineering.png",
+    logoPath: "/brand/divisions/engineering-icon.webp",
+    brandLogo: "/brand/divisions/engineering-full.webp",
     logoBg: "#FFFFFF",
     coverImage: "/images/engineering-cover.webp",
     coverVideo: 25480,
@@ -295,18 +313,21 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
       },
     ],
     services: [
+      "Residential homes (modern & luxury)",
+      "Commercial buildings",
+      "Construction and civil engineering",
+      "Renovation and remodelling",
+      "Industrial building construction",
+      "Electrical services",
+      "Engineering services",
       "Engine repairs",
       "Generator repairs",
       "Motor repairs",
-      "Electrical services",
-      "Engineering services",
-      "Industrial building construction",
-      "Residential construction",
     ],
     complianceNote:
       "Engineering and architectural imagery is illustrative of sector capabilities and does not depict completed C.NET Engineering & Construction portfolio projects.",
     whatsappMessage:
-      "Hello C.NET Holdings, I would like to request a technical consultation from C.NET Engineering & Construction.",
+      "Hello C.NET Holdings, I would like to request a technical consultation from C.NET Engineering & Construction Homes.",
   },
 ];
 
@@ -316,4 +337,17 @@ export function getBusinessHref(division: BusinessDivision): string {
 
 export function getBusinessBySlug(slug: string): BusinessDivision | undefined {
   return BUSINESS_DIVISIONS.find((b) => b.slug === slug);
+}
+
+/** Contact details for a division: its own email/phone first, then the group's. */
+export function getDivisionContact(d: BusinessDivision) {
+  const phones = d.phone
+    ? [d.phone, ...COMPANY.phones.filter((p) => p.href !== d.phone!.href)]
+    : COMPANY.phones;
+  return { email: d.email ?? COMPANY.email, phones, facebookUrl: d.facebookUrl };
+}
+
+/** Email that should receive enquiries for a division name (used by the contact form). */
+export function getEmailForDivisionName(name: string) {
+  return BUSINESS_DIVISIONS.find((b) => b.name === name)?.email ?? COMPANY.email;
 }

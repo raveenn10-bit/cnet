@@ -12,6 +12,25 @@ export interface DivisionContent {
   serviceDetails: Record<string, string>;
   ctaTitle: string;
   ctaLabel: string;
+  vision?: string;
+  mission?: string;
+  founder?: {
+    name: string;
+    roles: string[];
+    image: string;
+    bio: string[];
+    missionPoints: string[];
+    supportFor?: string[];
+    serving?: string;
+  };
+  benefits?: string[];
+  quote?: string;
+  books?: {
+    title: string;
+    subtitle?: string;
+    cover?: string;
+    price?: string;
+  }[];
 }
 
 export const DIVISION_CONTENT: Record<BusinessSlug, DivisionContent> = {
@@ -52,47 +71,80 @@ export const DIVISION_CONTENT: Record<BusinessSlug, DivisionContent> = {
       "Teacher training": "Professional development programmes for current and aspiring educators.",
       "Child and age care training": "Practical training for careers in child care and elder care.",
     },
+    books: [],
     ctaTitle: "Begin your academic journey.",
     ctaLabel: "Enquire about programmes",
   },
   "future-mind-life-centre": {
-    heroLines: ["A calmer mind.", "A fuller life."],
+    heroLines: ["Transform your mind.", "Heal your soul."],
     heroIntro:
-      "Compassionate counselling, life coaching, meditation and holistic family support — in a calm, confidential space designed around you.",
+      "A holistic approach for a balanced and meaningful life — psychology counselling, psychiatric care, life coaching and healing with Dr. Chaan Wickramasinghe. Online worldwide, in person in Sri Lanka.",
     shortName: "Future Mind",
-    marquee: ["Counselling", "Life Coaching", "Meditation", "Yoga", "Family Support", "NLP"],
-    statement:
-      "Wellbeing is not a destination — it is a practice. We walk beside you, one calm step at a time.",
+    marquee: ["Psychology Counselling", "Psychiatric Care", "Life Coaching", "NLP Training", "Spiritual Healing", "Meditation & Mindfulness", "Online Worldwide"],
+    statement: "Heal today. Thrive tomorrow. Small changes create big transformations.",
     story: [
-      "Future Mind Life Centre offers a calm, confidential environment dedicated to emotional wellbeing, psychological counselling, personal development and supportive complementary wellness practices.",
-      "We support individuals, couples, children and families with care that respects privacy, dignity and each person's pace of growth.",
+      "Future Mind Life Centre brings together modern psychiatric knowledge, psychological counselling, holistic healing and spiritual wisdom — a unique, integrated approach to help you overcome emotional, psychological and personal challenges.",
+      "Sessions are personal, one-on-one and confidential, available online for clients anywhere in the world — especially Sri Lankans living overseas — and in person in Sri Lanka.",
     ],
     pillars: [
-      { title: "Confidential Care", text: "Private consultation suites and respectful, discreet support." },
-      { title: "Whole-Person Approach", text: "Mind, body and lifestyle considered together through counselling and complementary practices." },
-      { title: "For Every Stage", text: "Support for children, couples, families and individuals." },
-      { title: "Growth-Focused", text: "Coaching and NLP to build motivation, clarity and resilience." },
+      { title: "Science + Spirituality", text: "A unique blend of evidence-based psychiatric care and holistic, spiritual healing." },
+      { title: "Personal & Confidential", text: "Personalised one-on-one sessions in a safe, secure and culturally sensitive space." },
+      { title: "Online Worldwide", text: "Connect from anywhere — online sessions for Sri Lankans in the UK, Canada, Australia and beyond." },
+      { title: "Lasting Change", text: "Proven transformation methods focused on confidence, wellbeing and positive life change." },
     ],
     process: [
-      { title: "Reach Out", text: "Contact us confidentially to share what kind of support you're looking for." },
-      { title: "First Session", text: "An unhurried initial consultation to understand your needs." },
-      { title: "Personal Plan", text: "A tailored plan combining counselling, coaching or wellness practices." },
-      { title: "Ongoing Support", text: "Regular sessions and check-ins as you move forward." },
+      { title: "Reach Out", text: "Call or WhatsApp +94 71 266 9669 to book your personal consultation." },
+      { title: "First Session", text: "An unhurried, confidential consultation — online or in person." },
+      { title: "Personal Plan", text: "A tailored mix of counselling, coaching, healing and mindfulness." },
+      { title: "Transform", text: "Ongoing support as you build a healthier mind and a happier life." },
     ],
     serviceDetails: {
-      "Mental health and psychiatric services": "Professional mental health support with referral to qualified practitioners where needed.",
-      "Psychology counselling": "One-to-one counselling sessions in a safe, confidential setting.",
-      "Motivation and life coaching": "Goal-setting and coaching to build direction, confidence and momentum.",
-      "Child, couple and family counselling": "Support for relationships and family dynamics at every stage.",
-      "Meditation and relaxation": "Guided practices to reduce stress and restore balance.",
+      "Psychology counselling": "Emotional support, stress management and mental wellness — overcome anxiety, stress and depression, and manage emotions and relationships.",
+      "Psychiatric and mental health care": "Professional assessment and evidence-based care for anxiety and stress, depression, emotional imbalance, trauma and life transitions.",
+      "Online counselling for Sri Lankans overseas": "Wherever you are in the world — convenient, confidential and culturally sensitive online sessions from someone who understands you.",
+      "Life coaching": "Goal setting and clarity, confidence building, career and personal growth, and mindset transformation.",
+      "NLP training": "Neuro-Linguistic Programming to reprogram limiting beliefs, improve communication, build success habits and achieve peak performance.",
+      "Healing and energy work": "Energy balancing, emotional release, inner peace restoration and trauma healing.",
+      "Spiritual healing and mentorship": "Reconnect with your inner peace — self-awareness, higher consciousness guidance and purpose discovery.",
+      "Holistic healing": "Body, mind and spirit in harmony — boost energy and vitality and promote natural healing.",
+      "Meditation and mindfulness": "Reduce stress and anxiety, achieve mental clarity, enhance focus and experience inner peace.",
+      "Child, couple and family counselling": "Support for relationship and family challenges at every stage of life.",
       "Yoga and sports therapy": "Movement-based therapy supporting physical and mental wellbeing.",
-      "NLP services": "Neuro-linguistic programming techniques for mindset and communication.",
-      "Business and financial advising": "Practical guidance that supports clarity and wellbeing at work.",
-      "Complementary therapy services": "Holistic therapies that complement conventional care.",
       "Support for children with special needs": "Gentle, structured support for children and their families.",
     },
-    ctaTitle: "Take the first calm step.",
+    ctaTitle: "Take the first step towards a better you today.",
     ctaLabel: "Book a consultation",
+    founder: {
+      name: "Dr. Chaan Wickramasinghe",
+      roles: ["Consultant Psychiatrist & Counsellor", "Life Coach", "NLP Trainer", "Healer", "Spiritual Mentor"],
+      image: "/images/dr-chaan-wellness.webp",
+      bio: [
+        "Dr. Chaan Wickramasinghe is a dedicated professional combining modern psychiatric knowledge with holistic healing and spiritual wisdom.",
+        "With years of experience guiding individuals through emotional, psychological and personal challenges, he offers a unique integrated approach that transforms lives at every level.",
+      ],
+      missionPoints: [
+        "Overcome mental and emotional barriers",
+        "Discover your true potential",
+        "Live a balanced and meaningful life",
+      ],
+      supportFor: [
+        "Stress, anxiety & depression",
+        "Mood & emotional difficulties",
+        "Relationship & family challenges",
+        "Trauma & PTSD",
+        "Sleep & behavioural problems",
+      ],
+      serving: "Online sessions worldwide · In-person sessions in Sri Lanka · Serving clients in Sri Lanka, UK, Canada & Australia",
+    },
+    benefits: [
+      "Less stress & anxiety",
+      "Greater self-awareness",
+      "Improved health & wellbeing",
+      "Inner peace & happiness",
+      "Greater confidence",
+      "Positive life changes",
+    ],
+    quote: "Small changes create big transformations.",
   },
   "travel-lanka-tours": {
     heroLines: ["Discover the", "island of wonder."],
@@ -132,39 +184,45 @@ export const DIVISION_CONTENT: Record<BusinessSlug, DivisionContent> = {
     ctaLabel: "Plan my trip",
   },
   "engineering-construction": {
-    heroLines: ["Engineered to", "endure."],
+    heroLines: ["Building dreams.", "Creating better lives."],
     heroIntro:
-      "Industrial and residential construction, electrical infrastructure and precision engine, generator and motor repairs — built on reliability.",
-    shortName: "Engineering",
-    marquee: ["Construction", "Electrical", "Generators", "Engines", "Motors", "Infrastructure"],
-    statement:
-      "From the foundation to the final switch, we deliver engineering that performs — safely, precisely and on time.",
+      "Durable, modern and affordable homes, commercial buildings and civil engineering — backed by electrical services and engine, generator and motor repairs.",
+    shortName: "C.NET Homes",
+    marquee: ["Residential Homes", "Commercial Buildings", "Civil Engineering", "Renovation", "Electrical", "Generators & Engines"],
+    statement: "Together, let's build a stronger, brighter future — from planning to completion.",
     story: [
-      "C.NET Engineering & Construction delivers dependable technical engineering, electromechanical maintenance, electrical services and structural construction for industrial and residential developments.",
-      "Our team combines site supervision, workshop capability and electrical expertise to keep projects moving and machines running.",
+      "C.NET Engineering & Construction Homes brings together a team of experienced engineers, skilled professionals and creative minds to design and construct superior homes and buildings.",
+      "As a proud subsidiary of C.NET Holdings (Pvt) Ltd., we uphold the highest standards in every project — quality construction, on-time delivery, cost-effective solutions and sustainable living.",
     ],
     pillars: [
-      { title: "Safety First", text: "Disciplined site practices and safety-conscious workmanship." },
-      { title: "Technical Depth", text: "Electrical, mechanical and structural capability under one team." },
-      { title: "Reliable Delivery", text: "Clear scheduling, supervision and communication at every stage." },
-      { title: "Lasting Quality", text: "Durable materials and precise workmanship built to endure." },
+      { title: "Expertise & Experience", text: "Experienced engineers and skilled professionals on every project." },
+      { title: "Superior Quality", text: "Durable materials and precise workmanship, built to last." },
+      { title: "Timely Completion", text: "Clear planning, transparent process and on-time delivery." },
+      { title: "Customer-Centric", text: "Innovative, cost-effective solutions designed around you." },
     ],
     process: [
-      { title: "Assess", text: "Site visit or equipment inspection to define the scope." },
-      { title: "Plan", text: "Transparent proposal, schedule and technical approach." },
-      { title: "Build & Repair", text: "Skilled execution with supervision and quality checks." },
-      { title: "Handover", text: "Testing, commissioning and after-service support." },
+      { title: "Consult", text: "Share your plans — a home, a building or a repair job." },
+      { title: "Design & Plan", text: "Transparent proposal, design, schedule and budget." },
+      { title: "Build", text: "Quality construction with supervision and safety at every stage." },
+      { title: "Handover", text: "Final checks, handover and after-service support." },
     ],
     serviceDetails: {
+      "Residential homes (modern & luxury)": "Contemporary, energy-efficient homes with high durability and comfortable living.",
+      "Commercial buildings": "Offices, shops and complexes designed and built to specification.",
+      "Construction and civil engineering": "Infrastructure projects and civil works delivered with engineering precision.",
+      "Renovation and remodelling": "Transform your space — upgrades, extensions and complete remodels.",
+      "Industrial building construction": "Factories, warehouses and industrial structures.",
+      "Electrical services": "Wiring, switchgear, installations and electrical maintenance.",
+      "Engineering services": "Technical engineering support, supervision and consultation.",
       "Engine repairs": "Diagnostics, overhauls and maintenance for heavy and light engines.",
       "Generator repairs": "Servicing, repair and maintenance of power generators.",
       "Motor repairs": "Rewinding, repair and maintenance of electric motors.",
-      "Electrical services": "Wiring, switchgear, installations and electrical maintenance.",
-      "Engineering services": "Technical engineering support, supervision and consultation.",
-      "Industrial building construction": "Factories, warehouses and commercial structures built to specification.",
-      "Residential construction": "Quality homes and residential developments from foundation to finish.",
     },
-    ctaTitle: "Let's build something that lasts.",
+    ctaTitle: "Let's build your dream home together.",
     ctaLabel: "Request a consultation",
+    vision:
+      "To be the most trusted and innovative engineering and construction company in Sri Lanka and beyond, creating sustainable communities for a better tomorrow.",
+    mission:
+      "To deliver exceptional construction and housing solutions through quality, safety, innovation and integrity, while enriching the lives of our clients and communities.",
   },
 };
