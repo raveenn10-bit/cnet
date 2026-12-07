@@ -15,11 +15,11 @@ export function DivisionFooter({ d }: { d: BusinessDivision }) {
     <footer className="relative overflow-hidden text-white" style={{ backgroundColor: d.accentHex }}>
       <div className="orb pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full opacity-30" style={{ backgroundColor: d.highlightHex }} />
       <div className="container-x relative flex flex-col justify-between gap-10 border-b border-white/15 py-20 lg:flex-row lg:items-end">
-        <SplitText as="h2" text={c.ctaTitle} className="display max-w-3xl text-5xl sm:text-6xl lg:text-7xl" />
+        <SplitText as="h2" text={c.ctaTitle} className="font-heading font-medium leading-[1] max-w-3xl text-5xl sm:text-6xl lg:text-7xl" />
         <Reveal delay={0.3}>
           <Link
             href={`${base}/contact`}
-            className="inline-flex min-h-[52px] cursor-pointer items-center gap-3 rounded-full px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-[52px] cursor-pointer items-center gap-3 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
             style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}
           >
             {c.ctaLabel} <ArrowUpRight className="h-4 w-4" />
@@ -72,6 +72,11 @@ export function DivisionFooter({ d }: { d: BusinessDivision }) {
       <div className="container-x relative flex flex-col gap-2 border-t border-white/15 py-6 text-xs text-white/50 md:flex-row md:justify-between">
         <p>© {new Date().getFullYear()} {d.name} · {COMPANY.legalName}</p>
         <a href={COMPANY.developerCredit.url} target="_blank" rel="noopener noreferrer" className="hover:text-white">{COMPANY.developerCredit.label}</a>
+      </div>
+      <div className="relative overflow-hidden border-t border-white/10" aria-hidden>
+        <p className="container-x select-none whitespace-nowrap py-5 text-center font-heading text-[9vw] font-semibold leading-none tracking-[-0.02em] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.12)]">
+          {c.shortName.toUpperCase()}
+        </p>
       </div>
     </footer>
   );

@@ -29,6 +29,7 @@ export default async function DivisionGallery({ params }: P) {
     <>
       <DivisionHero
         d={d}
+        index="04"
         eyebrow="Gallery"
         lines={["Moments", <Accent key="g" d={d}>worth sharing.</Accent>]}
         intro="A visual look at our spaces, services and experiences."
@@ -39,10 +40,10 @@ export default async function DivisionGallery({ params }: P) {
       <section className="py-28">
         <div className="container-x">
           <Eyebrow>Visual Stories</Eyebrow>
-          <SplitText as="h2" className="display mt-6 text-5xl sm:text-6xl" text="See it for yourself." />
+          <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-5xl sm:text-6xl" text="See it for yourself." />
           <div className="mt-14 grid auto-rows-[280px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
             {all.map((g, i) => (
-              <ImageReveal key={`${g.src}-${i}`} className={`group relative overflow-hidden rounded-[28px] ${spans[i] ?? "lg:col-span-4"}`}>
+              <ImageReveal key={`${g.src}-${i}`} className={`group relative overflow-hidden rounded-none ${spans[i] ?? "lg:col-span-4"}`}>
                 <Parallax className="absolute inset-0" speed={0.08}>
                   <Image src={g.src} alt={g.alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.4s] group-hover:scale-110" />
                   {g.video && <LoopVideo id={g.video} />}

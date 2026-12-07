@@ -26,6 +26,7 @@ export default async function DivisionServices({ params }: P) {
     <>
       <DivisionHero
         d={d}
+        index="03"
         eyebrow="Our Services"
         lines={["Everything you need,", <Accent key="s" d={d}>in one place.</Accent>]}
         intro={d.shortDescription}
@@ -36,11 +37,11 @@ export default async function DivisionServices({ params }: P) {
       <section className="py-28">
         <div className="container-x">
           <Eyebrow>{`${d.services.length} Specialist Services`}</Eyebrow>
-          <SplitText as="h2" className="display mt-6 max-w-3xl text-5xl sm:text-6xl" text="Explore what we offer." />
+          <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 max-w-3xl text-5xl sm:text-6xl" text="Explore what we offer." />
           <Stagger className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {d.services.map((s, i) => (
               <StaggerItem key={s}>
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl bg-white p-8 shadow-editorial transition-all duration-500 hover:-translate-y-2">
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-sm bg-white p-8 shadow-editorial transition-all duration-500 hover:-translate-y-2">
                   <span
                     className="absolute inset-x-0 bottom-0 h-0 transition-all duration-500 group-hover:h-full"
                     style={{ backgroundColor: d.accentHex }}
@@ -71,12 +72,12 @@ export default async function DivisionServices({ params }: P) {
       </section>
 
       <section className="pb-28">
-        <div className="container-x grid grid-cols-1 items-center gap-12 overflow-hidden rounded-[32px] text-white lg:grid-cols-2" style={{ backgroundColor: d.accentHex }}>
+        <div className="container-x grid grid-cols-1 items-center gap-12 overflow-hidden rounded-none text-white lg:grid-cols-2" style={{ backgroundColor: d.accentHex }}>
           <div className="p-10 sm:p-14">
             <div style={{ ["--eyebrow" as string]: d.highlightHex }}>
               <Eyebrow>Tailored For You</Eyebrow>
             </div>
-            <SplitText as="h2" className="display mt-6 text-4xl sm:text-5xl" text="Not sure which service fits?" />
+            <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-4xl sm:text-5xl" text="Not sure which service fits?" />
             <Reveal delay={0.2}>
               <p className="mt-5 text-white/75">Tell us what you need and our team will recommend the right solution.</p>
               <ul className="mt-6 space-y-3 text-sm">
@@ -88,14 +89,14 @@ export default async function DivisionServices({ params }: P) {
               </ul>
               <Link
                 href={`${d.internalPath}/contact`}
-                className="mt-8 inline-flex min-h-[50px] cursor-pointer items-center gap-2 rounded-full px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
+                className="mt-8 inline-flex min-h-[50px] cursor-pointer items-center gap-2 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}
               >
                 {c.ctaLabel} <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Reveal>
           </div>
-          <ImageReveal className="relative h-full min-h-[320px]">
+          <ImageReveal radius={0} className="relative h-full min-h-[320px]">
             <Image src={d.gallery[0].src} alt={d.gallery[0].alt} fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
           </ImageReveal>
         </div>

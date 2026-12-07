@@ -22,6 +22,7 @@ export default async function DivisionContact({ params }: P) {
     <>
       <DivisionHero
         d={d}
+        index="05"
         eyebrow="Contact"
         lines={["We'd love to", <Accent key="c" d={d}>hear from you.</Accent>]}
         intro={`Send an enquiry to ${d.name} and our team will respond personally.`}
@@ -37,7 +38,7 @@ export default async function DivisionContact({ params }: P) {
                 href={buildWhatsAppUrl(d.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex cursor-pointer items-center gap-4 rounded-3xl p-6 text-white shadow-editorial transition-transform hover:-translate-y-1"
+                className="flex cursor-pointer items-center gap-4 rounded-sm p-6 text-white shadow-editorial transition-transform hover:-translate-y-1"
                 style={{ backgroundColor: d.accentHex }}
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}>
@@ -50,7 +51,7 @@ export default async function DivisionContact({ params }: P) {
               </a>
             </StaggerItem>
             <StaggerItem>
-              <div className="space-y-4 rounded-3xl bg-white p-6 text-sm shadow-editorial">
+              <div className="space-y-4 rounded-sm bg-white p-6 text-sm shadow-editorial">
                 <a href={`mailto:${ct.email}`} className="flex items-start gap-3 break-all text-slate-700 hover:underline">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0" style={{ color: d.accentHex }} /> {ct.email}
                 </a>
@@ -72,7 +73,7 @@ export default async function DivisionContact({ params }: P) {
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="rounded-3xl p-6 text-sm" style={{ backgroundColor: `${d.accentHex}0D`, color: d.accentHex }}>
+              <div className="rounded-sm p-6 text-sm" style={{ backgroundColor: `${d.accentHex}0D`, color: d.accentHex }}>
                 <p className="font-heading text-xl font-semibold">{c.ctaTitle}</p>
                 <p className="mt-2 text-slate-600">Our team typically responds within one business day.</p>
               </div>

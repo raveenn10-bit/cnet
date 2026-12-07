@@ -14,7 +14,7 @@ export function FounderSection({ d, c }: { d: BusinessDivision; c: DivisionConte
     <section className="py-28">
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
-          <ImageReveal className="relative aspect-[7/8] overflow-hidden rounded-[28px] shadow-editorial">
+          <ImageReveal radius={0} className="relative aspect-[7/8] overflow-hidden rounded-none shadow-editorial">
             <Image src={f.image} alt={`${f.name}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-top" />
           </ImageReveal>
           <div className="absolute -bottom-6 -right-2 rounded-2xl px-5 py-3 text-white shadow-editorial sm:-right-6" style={{ backgroundColor: d.accentHex }}>
@@ -26,7 +26,7 @@ export function FounderSection({ d, c }: { d: BusinessDivision; c: DivisionConte
         </div>
         <div className="lg:col-span-7">
           <Eyebrow>Meet the Founder</Eyebrow>
-          <SplitText as="h2" className="display mt-6 text-5xl sm:text-6xl" text={f.name} />
+          <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-5xl sm:text-6xl" text={f.name} />
           <Reveal delay={0.1}>
             <div className="mt-5 flex flex-wrap gap-2">
               {f.roles.map((r) => (
@@ -111,7 +111,7 @@ export function VisionMission({ d, c }: { d: BusinessDivision; c: DivisionConten
       <Stagger className="container-x grid grid-cols-1 gap-5 md:grid-cols-2">
         {c.vision && (
           <StaggerItem>
-            <div className="h-full rounded-3xl p-9 text-white" style={{ backgroundColor: d.accentHex }}>
+            <div className="h-full rounded-sm p-9 text-white" style={{ backgroundColor: d.accentHex }}>
               <Eye className="h-7 w-7" style={{ color: d.highlightHex }} />
               <h3 className="mt-6 font-heading text-3xl font-semibold">Our Vision</h3>
               <p className="mt-3 leading-relaxed text-white/80">{c.vision}</p>
@@ -120,7 +120,7 @@ export function VisionMission({ d, c }: { d: BusinessDivision; c: DivisionConten
         )}
         {c.mission && (
           <StaggerItem>
-            <div className="h-full rounded-3xl bg-white p-9 shadow-editorial">
+            <div className="h-full rounded-sm bg-white p-9 shadow-editorial">
               <Target className="h-7 w-7" style={{ color: d.accentHex }} />
               <h3 className="mt-6 font-heading text-3xl font-semibold" style={{ color: d.accentHex }}>Our Mission</h3>
               <p className="mt-3 leading-relaxed text-slate-600">{c.mission}</p>
@@ -142,7 +142,7 @@ export function BooksSection({ d, c }: { d: BusinessDivision; c: DivisionContent
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <Eyebrow>Campus Bookshop</Eyebrow>
-            <SplitText as="h2" className="display mt-6 max-w-3xl text-5xl sm:text-6xl" text="Books by Dr. Chaan Wickramasinghe" />
+            <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 max-w-3xl text-5xl sm:text-6xl" text="Books by Dr. Chaan Wickramasinghe" />
           </div>
           <Reveal>
             <p className="max-w-sm text-sm leading-relaxed text-slate-600">
@@ -175,7 +175,7 @@ export function BooksSection({ d, c }: { d: BusinessDivision; c: DivisionContent
           </Stagger>
         ) : (
           <Reveal className="mt-14">
-            <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[32px] p-8 text-white sm:p-12 lg:grid-cols-12" style={{ backgroundColor: d.accentHex }}>
+            <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-none p-8 text-white sm:p-12 lg:grid-cols-12" style={{ backgroundColor: d.accentHex }}>
               <div className="flex justify-center gap-4 lg:col-span-5" aria-hidden>
                 {[0, 1, 2].map((i) => (
                   <div
@@ -203,12 +203,12 @@ export function BooksSection({ d, c }: { d: BusinessDivision; c: DivisionContent
                     href={buildWhatsAppUrl(msg)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[50px] items-center gap-2 rounded-full px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
+                    className="inline-flex min-h-[50px] items-center gap-2 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
                     style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}
                   >
                     <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
                   </a>
-                  <Link href={`${d.internalPath}/contact`} className="btn-ghost">
+                  <Link href={`${d.internalPath}/contact`} className="cta-outline">
                     Contact Campus <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>

@@ -22,6 +22,7 @@ export default async function DivisionAbout({ params }: P) {
     <>
       <DivisionHero
         d={d}
+        index="02"
         eyebrow="About Us"
         lines={["Our story,", <Accent key="a" d={d}>our promise.</Accent>]}
         intro={d.overview}
@@ -32,12 +33,12 @@ export default async function DivisionAbout({ params }: P) {
       <section className="py-28">
         <div className="container-x grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <div className="grid grid-cols-2 gap-4">
-            <ImageReveal className="relative mt-16 aspect-[3/4] overflow-hidden rounded-[28px]">
+            <ImageReveal radius={0} className="relative mt-16 aspect-[3/4] overflow-hidden rounded-none">
               <Parallax className="absolute inset-0" speed={0.15}>
                 <Image src={d.gallery[1].src} alt={d.gallery[1].alt} fill sizes="25vw" className="object-cover" />
               </Parallax>
             </ImageReveal>
-            <ImageReveal className="relative aspect-[3/4] overflow-hidden rounded-[28px]">
+            <ImageReveal radius={0} className="relative aspect-[3/4] overflow-hidden rounded-none">
               <Parallax className="absolute inset-0" speed={0.1}>
                 <Image src={d.gallery[2].src} alt={d.gallery[2].alt} fill sizes="25vw" className="object-cover" />
               </Parallax>
@@ -45,7 +46,7 @@ export default async function DivisionAbout({ params }: P) {
           </div>
           <div>
             <Eyebrow>Who We Are</Eyebrow>
-            <SplitText as="h2" className="display mt-6 text-4xl sm:text-5xl" text={c.statement} stagger={0.035} />
+            <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-4xl sm:text-5xl" text={c.statement} stagger={0.035} />
             {c.story.map((p, i) => (
               <Reveal key={i} delay={0.15 + i * 0.1}>
                 <p className="mt-6 text-base leading-relaxed text-slate-600">{p}</p>
@@ -63,7 +64,7 @@ export default async function DivisionAbout({ params }: P) {
           <div style={{ ["--eyebrow" as string]: d.highlightHex }}>
             <Eyebrow>Our Values</Eyebrow>
           </div>
-          <SplitText as="h2" className="display mt-6 text-5xl sm:text-6xl" text="What sets us apart." />
+          <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-5xl sm:text-6xl" text="What sets us apart." />
           <Stagger className="mt-14 grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
             {c.pillars.map((p, i) => (
               <StaggerItem key={p.title} className="flex gap-6 border-t border-white/15 pt-6">
@@ -81,7 +82,7 @@ export default async function DivisionAbout({ params }: P) {
       <section className="py-28">
         <div className="container-x">
           <Eyebrow>Our Approach</Eyebrow>
-          <SplitText as="h2" className="display mt-6 text-5xl sm:text-6xl" text="A clear path, every time." />
+          <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-5xl sm:text-6xl" text="A clear path, every time." />
           <div className="relative mt-16">
             <div className="absolute left-5 top-0 h-full w-px lg:left-0 lg:top-5 lg:h-px lg:w-full" style={{ backgroundColor: `${d.accentHex}33` }} />
             <Stagger className="grid grid-cols-1 gap-10 lg:grid-cols-4">
@@ -102,7 +103,7 @@ export default async function DivisionAbout({ params }: P) {
       <section className="pb-24">
         <div className="container-x">
           <Reveal>
-            <div className="flex flex-col gap-6 rounded-[28px] bg-white p-8 shadow-editorial sm:flex-row sm:items-center sm:p-10">
+            <div className="flex flex-col gap-6 rounded-none bg-white p-8 shadow-editorial sm:flex-row sm:items-center sm:p-10">
               <Image src={d.brandLogo} alt={`${d.name} logo`} width={240} height={160} className="h-24 w-auto rounded-xl bg-white object-contain" />
               <div className="flex-1">
                 <p className="font-heading text-2xl font-semibold" style={{ color: d.accentHex }}>Part of {COMPANY.legalName}</p>

@@ -65,12 +65,12 @@ export function DivisionNav({
         initial={{ y: -100 }}
         animate={{ y: hidden && !open ? -110 : 0 }}
         transition={{ duration: 0.5, ease: EASE }}
-        className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5"
+        className="fixed inset-x-0 top-0 z-50"
       >
         <div
-          className="mx-auto flex max-w-7xl items-center justify-between rounded-full border px-3 py-2 transition-all duration-500 sm:px-5"
+          className="flex items-center justify-between border-b px-5 py-3 transition-all duration-500 sm:px-8 lg:px-12"
           style={{
-            backgroundColor: scrolled ? `${accent}CC` : "transparent",
+            backgroundColor: scrolled ? `${accent}E6` : "transparent",
             borderColor: scrolled ? "rgba(255,255,255,0.12)" : "transparent",
             backdropFilter: scrolled ? "blur(18px) saturate(140%)" : undefined,
             WebkitBackdropFilter: scrolled ? "blur(18px) saturate(140%)" : undefined,
@@ -87,11 +87,13 @@ export function DivisionNav({
             {links.map((l) => {
               const active = l.href === base ? pathname === base : pathname.startsWith(l.href);
               return (
-                <Link key={l.href} href={l.href} className="relative cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium text-white/85 hover:text-white">
-                  {active && (
-                    <motion.span layoutId="div-pill" className="absolute inset-0 rounded-full bg-white/15 ring-1 ring-white/20" transition={{ type: "spring", stiffness: 380, damping: 32 }} />
-                  )}
+                <Link key={l.href} href={l.href} className="group relative cursor-pointer px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/80 hover:text-white">
                   <span className="relative">{l.label}</span>
+                  {active ? (
+                    <motion.span layoutId="div-line" className="absolute inset-x-4 -bottom-0.5 h-[2px]" style={{ backgroundColor: accent2 }} transition={{ type: "spring", stiffness: 380, damping: 32 }} />
+                  ) : (
+                    <span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-white/60 transition-transform duration-500 group-hover:scale-x-100" />
+                  )}
                 </Link>
               );
             })}
@@ -100,13 +102,13 @@ export function DivisionNav({
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="hidden min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full border border-white/25 px-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors hover:bg-white/10 md:inline-flex"
+              className="hidden min-h-[42px] cursor-pointer items-center gap-1.5 border border-white/25 px-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors hover:bg-white/10 md:inline-flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> C.NET Group
             </Link>
             <Link
               href={`${base}/contact`}
-              className="hidden min-h-[40px] cursor-pointer items-center rounded-full px-5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-transform hover:-translate-y-0.5 sm:inline-flex"
+              className="hidden min-h-[42px] cursor-pointer items-center px-5 text-[11px] font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-90 sm:inline-flex"
               style={{ backgroundColor: accent2, color: onAccent2 }}
             >
               {ctaLabel}
@@ -116,7 +118,7 @@ export function DivisionNav({
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white lg:hidden"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center border border-white/25 text-white lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
