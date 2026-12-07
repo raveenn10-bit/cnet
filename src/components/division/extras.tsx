@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { grad, hl } from "@/config/palette";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen, Check, Eye, MessageCircle, Quote, Target } from "lucide-react";
 import type { BusinessDivision } from "@/config/businesses";
@@ -14,10 +15,10 @@ export function FounderSection({ d, c }: { d: BusinessDivision; c: DivisionConte
     <section className="py-28">
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
-          <ImageReveal radius={0} className="relative aspect-[7/8] overflow-hidden rounded-none shadow-editorial">
+          <ImageReveal radius={24} className="relative aspect-[7/8] overflow-hidden rounded-[24px] shadow-editorial">
             <Image src={f.image} alt={`${f.name}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-top" />
           </ImageReveal>
-          <div className="absolute -bottom-6 -right-2 rounded-2xl px-5 py-3 text-white shadow-editorial sm:-right-6" style={{ backgroundColor: d.accentHex }}>
+          <div className="absolute -bottom-6 -right-2 rounded-2xl px-5 py-3 text-white shadow-editorial sm:-right-6" style={grad(d)}>
             <p className="text-[10px] uppercase tracking-[0.24em] text-white/70">Book a session</p>
             <a href={buildWhatsAppUrl(d.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="font-semibold">
               {COMPANY.whatsappDisplay}
@@ -74,7 +75,7 @@ export function FounderSection({ d, c }: { d: BusinessDivision; c: DivisionConte
 export function BenefitsSection({ d, c }: { d: BusinessDivision; c: DivisionContent }) {
   if (!c.benefits) return null;
   return (
-    <section className="py-24 text-white" style={{ backgroundColor: d.accentHex }}>
+    <section className="py-24 text-white" style={grad(d)}>
       <div className="container-x grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <div>
           <div style={{ ["--eyebrow" as string]: d.highlightHex }}>
@@ -91,7 +92,7 @@ export function BenefitsSection({ d, c }: { d: BusinessDivision; c: DivisionCont
           {c.benefits.map((b) => (
             <StaggerItem key={b}>
               <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={hl(d)}>
                   <Check className="h-4 w-4" />
                 </span>
                 <span className="text-sm font-medium">{b}</span>
@@ -111,7 +112,7 @@ export function VisionMission({ d, c }: { d: BusinessDivision; c: DivisionConten
       <Stagger className="container-x grid grid-cols-1 gap-5 md:grid-cols-2">
         {c.vision && (
           <StaggerItem>
-            <div className="h-full rounded-sm p-9 text-white" style={{ backgroundColor: d.accentHex }}>
+            <div className="h-full rounded-2xl p-9 text-white" style={grad(d)}>
               <Eye className="h-7 w-7" style={{ color: d.highlightHex }} />
               <h3 className="mt-6 font-heading text-3xl font-semibold">Our Vision</h3>
               <p className="mt-3 leading-relaxed text-white/80">{c.vision}</p>
@@ -120,7 +121,7 @@ export function VisionMission({ d, c }: { d: BusinessDivision; c: DivisionConten
         )}
         {c.mission && (
           <StaggerItem>
-            <div className="h-full rounded-sm bg-white p-9 shadow-editorial">
+            <div className="h-full rounded-2xl bg-white p-9 shadow-editorial">
               <Target className="h-7 w-7" style={{ color: d.accentHex }} />
               <h3 className="mt-6 font-heading text-3xl font-semibold" style={{ color: d.accentHex }}>Our Mission</h3>
               <p className="mt-3 leading-relaxed text-slate-600">{c.mission}</p>
@@ -156,7 +157,7 @@ export function BooksSection({ d, c }: { d: BusinessDivision; c: DivisionContent
             {c.books.map((b) => (
               <StaggerItem key={b.title}>
                 <article className="group">
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-editorial transition-transform duration-500 [transform:perspective(900px)_rotateY(-8deg)] group-hover:[transform:perspective(900px)_rotateY(0deg)_translateY(-6px)]" style={{ backgroundColor: d.accentHex }}>
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl shadow-editorial transition-transform duration-500 [transform:perspective(900px)_rotateY(-8deg)] group-hover:[transform:perspective(900px)_rotateY(0deg)_translateY(-6px)]" style={grad(d)}>
                     {b.cover ? (
                       <Image src={b.cover} alt={b.title} fill sizes="25vw" className="object-cover" />
                     ) : (
@@ -175,7 +176,7 @@ export function BooksSection({ d, c }: { d: BusinessDivision; c: DivisionContent
           </Stagger>
         ) : (
           <Reveal className="mt-14">
-            <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-none p-8 text-white sm:p-12 lg:grid-cols-12" style={{ backgroundColor: d.accentHex }}>
+            <div className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[24px] p-8 text-white sm:p-12 lg:grid-cols-12" style={grad(d)}>
               <div className="flex justify-center gap-4 lg:col-span-5" aria-hidden>
                 {[0, 1, 2].map((i) => (
                   <div
@@ -203,8 +204,8 @@ export function BooksSection({ d, c }: { d: BusinessDivision; c: DivisionContent
                     href={buildWhatsAppUrl(msg)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[50px] items-center gap-2 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
-                    style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}
+                    className="inline-flex min-h-[50px] rounded-full items-center gap-2 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
+                    style={hl(d)}
                   >
                     <MessageCircle className="h-4 w-4" /> Enquire on WhatsApp
                   </a>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { grad, hl } from "@/config/palette";
 import Image from "next/image";
 import { Info } from "lucide-react";
 import { getBusinessBySlug } from "@/config/businesses";
@@ -33,12 +34,12 @@ export default async function DivisionAbout({ params }: P) {
       <section className="py-28">
         <div className="container-x grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <div className="grid grid-cols-2 gap-4">
-            <ImageReveal radius={0} className="relative mt-16 aspect-[3/4] overflow-hidden rounded-none">
+            <ImageReveal radius={24} className="relative mt-16 aspect-[3/4] overflow-hidden rounded-[24px]">
               <Parallax className="absolute inset-0" speed={0.15}>
                 <Image src={d.gallery[1].src} alt={d.gallery[1].alt} fill sizes="25vw" className="object-cover" />
               </Parallax>
             </ImageReveal>
-            <ImageReveal radius={0} className="relative aspect-[3/4] overflow-hidden rounded-none">
+            <ImageReveal radius={24} className="relative aspect-[3/4] overflow-hidden rounded-[24px]">
               <Parallax className="absolute inset-0" speed={0.1}>
                 <Image src={d.gallery[2].src} alt={d.gallery[2].alt} fill sizes="25vw" className="object-cover" />
               </Parallax>
@@ -59,7 +60,7 @@ export default async function DivisionAbout({ params }: P) {
       <VisionMission d={d} c={c} />
       <FounderSection d={d} c={c} />
 
-      <section className="py-24 text-white" style={{ backgroundColor: d.accentHex }}>
+      <section className="py-24 text-white" style={grad(d)}>
         <div className="container-x">
           <div style={{ ["--eyebrow" as string]: d.highlightHex }}>
             <Eyebrow>Our Values</Eyebrow>
@@ -88,7 +89,7 @@ export default async function DivisionAbout({ params }: P) {
             <Stagger className="grid grid-cols-1 gap-10 lg:grid-cols-4">
               {c.process.map((p, i) => (
                 <StaggerItem key={p.title} className="relative pl-14 lg:pl-0 lg:pt-14">
-                  <span className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full font-heading text-lg text-white" style={{ backgroundColor: d.accentHex }}>
+                  <span className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center rounded-full font-heading text-lg text-white" style={grad(d)}>
                     {i + 1}
                   </span>
                   <h3 className="font-heading text-3xl font-semibold" style={{ color: d.accentHex }}>{p.title}</h3>
@@ -103,7 +104,7 @@ export default async function DivisionAbout({ params }: P) {
       <section className="pb-24">
         <div className="container-x">
           <Reveal>
-            <div className="flex flex-col gap-6 rounded-none bg-white p-8 shadow-editorial sm:flex-row sm:items-center sm:p-10">
+            <div className="flex flex-col gap-6 rounded-[24px] bg-white p-8 shadow-editorial sm:flex-row sm:items-center sm:p-10">
               <Image src={d.brandLogo} alt={`${d.name} logo`} width={240} height={160} className="h-24 w-auto rounded-xl bg-white object-contain" />
               <div className="flex-1">
                 <p className="font-heading text-2xl font-semibold" style={{ color: d.accentHex }}>Part of {COMPANY.legalName}</p>

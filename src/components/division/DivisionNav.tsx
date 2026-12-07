@@ -102,13 +102,13 @@ export function DivisionNav({
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="hidden min-h-[42px] cursor-pointer items-center gap-1.5 border border-white/25 px-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors hover:bg-white/10 md:inline-flex"
+              className="hidden min-h-[42px] rounded-full cursor-pointer items-center gap-1.5 border border-white/25 px-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 transition-colors hover:bg-white/10 md:inline-flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> C.NET Group
             </Link>
             <Link
               href={`${base}/contact`}
-              className="hidden min-h-[42px] cursor-pointer items-center px-5 text-[11px] font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-90 sm:inline-flex"
+              className="hidden min-h-[42px] rounded-full cursor-pointer items-center px-5 text-[11px] font-bold uppercase tracking-[0.2em] transition-opacity hover:opacity-90 sm:inline-flex"
               style={{ backgroundColor: accent2, color: onAccent2 }}
             >
               {ctaLabel}
@@ -118,7 +118,7 @@ export function DivisionNav({
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center border border-white/25 text-white lg:hidden"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 text-white lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

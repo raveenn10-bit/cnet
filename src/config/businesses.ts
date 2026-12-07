@@ -23,6 +23,12 @@ export interface BusinessDivision {
   /** Text colour on top of highlightHex */
   onHighlightHex: string;
   surfaceTint: string;
+  /** Two-tone gradient (dark → light) used for brand surfaces */
+  gradFrom: string;
+  gradTo: string;
+  /** Two-tone highlight gradient for buttons/accents */
+  hlFrom: string;
+  hlTo: string;
   iconName: "GraduationCap" | "HeartHandshake" | "Compass" | "HardHat";
   heroImage: string;
   logoPath: string;
@@ -62,9 +68,13 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     internalPath: "/businesses/charleston-british-campus",
     proposedSubdomain: "campus.cnet-holdings.com",
     externalUrl: "https://campus.cnet-holdings.com",
-    accentHex: "#071B35",
-    highlightHex: "#D4AF37",
+    accentHex: "#0A1F5C",
+    highlightHex: "#C9962B",
     onHighlightHex: "#071B35",
+    gradFrom: "#0A1F5C",
+    gradTo: "#1E4FB8",
+    hlFrom: "#C9962B",
+    hlTo: "#F3D27A",
     accentSecondaryHex: "#D4AF37",
     surfaceTint: "#F5F3EC",
     iconName: "GraduationCap",
@@ -134,11 +144,15 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     internalPath: "/businesses/future-mind-life-centre",
     proposedSubdomain: "www.futuremindlife.com",
     externalUrl: "https://health.cnet-holdings.com",
-    accentHex: "#0F766E",
-    highlightHex: "#7DD3FC",
-    onHighlightHex: "#053B37",
+    accentHex: "#0B5D3B",
+    highlightHex: "#7BE0A6",
+    onHighlightHex: "#0B3D27",
+    gradFrom: "#0B5D3B",
+    gradTo: "#2FB872",
+    hlFrom: "#7BE0A6",
+    hlTo: "#D3F7C4",
     accentSecondaryHex: "#38BDF8",
-    surfaceTint: "#F0F9F8",
+    surfaceTint: "#F1F8F3",
     iconName: "HeartHandshake",
     heroImage: "/images/wellness-hero-wide.webp",
     logoPath: "/brand/divisions/futuremind-icon.webp",
@@ -206,9 +220,13 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     internalPath: "/businesses/travel-lanka-tours",
     proposedSubdomain: "travel.cnet-holdings.com",
     externalUrl: "https://travel.cnet-holdings.com",
-    accentHex: "#0369A1",
-    highlightHex: "#6EE7B7",
-    onHighlightHex: "#063B5C",
+    accentHex: "#03558C",
+    highlightHex: "#F59E0B",
+    onHighlightHex: "#3A1E02",
+    gradFrom: "#03558C",
+    gradTo: "#0EA5A4",
+    hlFrom: "#F59E0B",
+    hlTo: "#FDBA74",
     accentSecondaryHex: "#059669",
     surfaceTint: "#F0F7FA",
     iconName: "Compass",
@@ -273,9 +291,13 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     internalPath: "/businesses/engineering-construction",
     proposedSubdomain: "engineering.cnet-holdings.com",
     externalUrl: "https://engineering.cnet-holdings.com",
-    accentHex: "#1E3A5F",
-    highlightHex: "#D4AF37",
-    onHighlightHex: "#0F1F33",
+    accentHex: "#10264A",
+    highlightHex: "#F7931E",
+    onHighlightHex: "#2A1500",
+    gradFrom: "#10264A",
+    gradTo: "#1F5FAF",
+    hlFrom: "#F7931E",
+    hlTo: "#FFC067",
     accentSecondaryHex: "#D4AF37",
     surfaceTint: "#F3F5F8",
     iconName: "HardHat",

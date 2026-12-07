@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { grad, hl } from "@/config/palette";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -48,7 +49,7 @@ export default async function DivisionHome({ params }: P) {
         intro={c.heroIntro}
       />
 
-      <section className="py-5 font-heading text-2xl italic sm:text-3xl" style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}>
+      <section className="py-5 font-heading text-2xl italic sm:text-3xl" style={hl(d)}>
         <Marquee items={c.marquee} />
       </section>
 
@@ -63,20 +64,20 @@ export default async function DivisionHome({ params }: P) {
               <Link
                 href={`${base}/about`}
                 className="mt-8 inline-flex min-h-[50px] cursor-pointer items-center gap-2 px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-transform hover:-translate-y-0.5"
-                style={{ backgroundColor: d.accentHex }}
+                style={grad(d)}
               >
                 Our Story <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Reveal>
           </div>
           <div className="relative lg:col-span-5">
-            <ImageReveal radius={0} className="relative aspect-[4/5] overflow-hidden rounded-none shadow-editorial">
+            <ImageReveal radius={24} className="relative aspect-[4/5] overflow-hidden rounded-[24px] shadow-editorial">
               <Parallax className="absolute inset-0" speed={0.12}>
                 <Image src={d.coverImage} alt={d.coverAlt} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
               </Parallax>
             </ImageReveal>
-            <Reveal delay={0.4} direction="left" className="absolute -bottom-8 -left-4 w-52 rounded-sm p-6 text-white shadow-editorial sm:-left-10" >
-              <div className="absolute inset-0 rounded-sm" style={{ backgroundColor: d.accentHex }} />
+            <Reveal delay={0.4} direction="left" className="absolute -bottom-8 -left-4 w-52 rounded-2xl p-6 text-white shadow-editorial sm:-left-10" >
+              <div className="absolute inset-0 rounded-2xl" style={grad(d)} />
               <p className="relative font-heading text-6xl" style={{ color: d.highlightHex }}>
                 <Counter to={d.services.length} />
               </p>
@@ -89,7 +90,7 @@ export default async function DivisionHome({ params }: P) {
       <FounderSection d={d} c={c} />
 
       {/* PILLARS */}
-      <section className="py-24 text-white" style={{ backgroundColor: d.accentHex }}>
+      <section className="py-24 text-white" style={grad(d)}>
         <div className="container-x">
           <div style={{ ["--eyebrow" as string]: d.highlightHex }}>
             <Eyebrow>Why Choose Us</Eyebrow>
@@ -98,7 +99,7 @@ export default async function DivisionHome({ params }: P) {
           <Stagger className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {c.pillars.map((p, i) => (
               <StaggerItem key={p.title}>
-                <div className="group h-full rounded-sm border border-white/15 bg-white/[0.04] p-7 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-white/[0.09]">
+                <div className="group h-full rounded-2xl border border-white/15 bg-white/[0.04] p-7 backdrop-blur transition-all duration-500 hover:-translate-y-2 hover:bg-white/[0.09]">
                   <span className="font-heading text-5xl" style={{ color: d.highlightHex }}>0{i + 1}</span>
                   <h3 className="mt-6 font-heading text-2xl font-semibold">{p.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-white/70">{p.text}</p>
@@ -165,9 +166,9 @@ export default async function DivisionHome({ params }: P) {
           <Stagger className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {c.process.map((p, i) => (
               <StaggerItem key={p.title}>
-                <div className="relative h-full overflow-hidden rounded-sm bg-white p-7 shadow-editorial">
+                <div className="relative h-full overflow-hidden rounded-2xl bg-white p-7 shadow-editorial">
                   <span className="absolute -right-3 -top-6 font-heading text-[7rem] leading-none opacity-[0.07]" style={{ color: d.accentHex }}>{i + 1}</span>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold text-white" style={{ backgroundColor: d.accentHex }}>{i + 1}</span>
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-semibold text-white" style={grad(d)}>{i + 1}</span>
                   <h3 className="mt-6 font-heading text-2xl font-semibold" style={{ color: d.accentHex }}>{p.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">{p.text}</p>
                 </div>

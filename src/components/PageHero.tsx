@@ -36,7 +36,6 @@ export function PageHero({
         <Image src={image} alt="" fill priority sizes="100vw" className="kenburns object-cover" />
         <div className={`absolute inset-0 bg-gradient-to-tr ${overlay}`} />
         <div className="vignette absolute inset-0" />
-        <div className="orb pointer-events-none absolute -right-24 top-1/4 h-96 w-96 rounded-full bg-azure/30" />
       </motion.div>
 
       <div className="container-x relative w-full">

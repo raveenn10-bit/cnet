@@ -12,8 +12,6 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-white">
       <div className="bg-shine absolute inset-x-0 top-0 h-[2px]" />
-      <div className="orb pointer-events-none absolute -left-40 top-0 h-96 w-96 rounded-full bg-azure/25" />
-      <div className="orb pointer-events-none absolute -right-20 bottom-20 h-80 w-80 rounded-full bg-champagne/15" />
 
       <div className="container-x relative border-b border-white/10 py-20">
         <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">

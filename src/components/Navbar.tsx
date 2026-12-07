@@ -84,7 +84,7 @@ export function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
-              className="flex h-11 w-11 cursor-pointer items-center justify-center border border-white/20 text-white lg:hidden"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

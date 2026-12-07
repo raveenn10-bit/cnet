@@ -36,7 +36,7 @@ export default function AboutPage() {
       {/* OVERVIEW */}
       <section className="bg-ivory py-28">
         <div className="container-x grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
-          <ImageReveal radius={0} className="relative aspect-[5/4] overflow-hidden rounded-none shadow-editorial">
+          <ImageReveal radius={24} className="relative aspect-[5/4] overflow-hidden rounded-[24px] shadow-editorial">
             <Parallax className="absolute inset-0" speed={0.1}>
               <Image src="/images/global-connectivity.webp" alt="International business hub skyline" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
             </Parallax>
@@ -53,7 +53,7 @@ export default function AboutPage() {
             </Reveal>
             <Stagger className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <StaggerItem>
-                <div className="h-full rounded-sm bg-navy p-7 text-white">
+                <div className="h-full rounded-2xl bg-navy p-7 text-white">
                   <Eye className="h-6 w-6 text-gold" />
                   <h3 className="mt-5 font-heading text-2xl">Vision</h3>
                   <p className="mt-2 text-sm leading-relaxed text-white/70">
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 </div>
               </StaggerItem>
               <StaggerItem>
-                <div className="h-full rounded-sm border border-navy/10 bg-white p-7">
+                <div className="h-full rounded-2xl border border-navy/10 bg-white p-7">
                   <Target className="h-6 w-6 text-gold-muted" />
                   <h3 className="mt-5 font-heading text-2xl text-navy">Mission</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -92,10 +92,10 @@ export default function AboutPage() {
       <section id="leadership" className="bg-ivory py-28">
         <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
           <div className="relative lg:col-span-5">
-            <ImageReveal radius={0} className="relative aspect-[4/5] overflow-hidden rounded-none shadow-editorial">
+            <ImageReveal radius={24} className="relative aspect-[4/5] overflow-hidden rounded-[24px] shadow-editorial">
               <Image src={COMPANY.ceo.portraitPath} alt={`${COMPANY.ceo.name}, ${COMPANY.ceo.title}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-top" />
             </ImageReveal>
-            <div className="absolute -right-3 -top-3 -z-0 h-full w-full rounded-none border border-gold/50" aria-hidden />
+            <div className="absolute -right-3 -top-3 -z-0 h-full w-full rounded-[24px] border border-gold/50" aria-hidden />
           </div>
           <div className="lg:col-span-7">
             <Eyebrow>Executive Leadership</Eyebrow>
@@ -134,9 +134,9 @@ export default function AboutPage() {
               <StaggerItem key={d.id}>
                 <Link
                   href={getBusinessHref(d)}
-                  className="group relative flex h-full cursor-pointer items-center gap-6 overflow-hidden rounded-sm border border-navy/10 bg-ivory p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/60 hover:shadow-editorial"
+                  className="group relative flex h-full cursor-pointer items-center gap-6 overflow-hidden rounded-2xl border border-navy/10 bg-ivory p-6 transition-all duration-500 hover:-translate-y-1 hover:border-gold/60 hover:shadow-editorial"
                 >
-                  <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-sm">
+                  <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl">
                     <Image src={d.coverImage} alt="" fill sizes="96px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
                   </span>
                   <span className="flex-1">

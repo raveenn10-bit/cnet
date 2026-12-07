@@ -109,10 +109,9 @@ export default function HomePage() {
 
       {/* 04 — LEADERSHIP */}
       <section className="relative overflow-hidden bg-ink py-28 text-white">
-        <div className="orb pointer-events-none absolute -right-32 top-0 h-[30rem] w-[30rem] rounded-full bg-azure/25" />
         <div className="container-x relative grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
           <div className="relative lg:col-span-5">
-            <ImageReveal radius={0} className="relative aspect-square overflow-hidden">
+            <ImageReveal radius={24} className="relative aspect-square overflow-hidden rounded-[24px]">
               <Parallax className="absolute inset-0" speed={0.08}>
                 <Image src={COMPANY.ceo.portraitPath} alt={`${COMPANY.ceo.name}, ${COMPANY.ceo.title}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
               </Parallax>
@@ -174,13 +173,13 @@ export default function HomePage() {
           <Image src="/images/journey-dream.webp" alt="" fill sizes="100vw" className="object-cover opacity-50" />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/40" />
         </div>
-        <div className="container-x relative grid grid-cols-1 gap-px py-28 md:grid-cols-2">
+        <div className="container-x relative grid grid-cols-1 gap-5 py-28 md:grid-cols-2">
           {[
             { t: "For Clients", h: "Find the right C.NET company for you.", c: "Explore Companies", href: "/businesses" },
             { t: "For Partners & Investors", h: "Grow with a diversified international group.", c: "Start a Conversation", href: "/contact" },
           ].map((x, i) => (
             <Reveal key={x.t} delay={i * 0.15}>
-              <Link href={x.href} className="border-shine group flex h-full flex-col justify-between gap-16 bg-ink/50 p-8 backdrop-blur-md transition-colors hover:bg-ink/70 sm:p-12">
+              <Link href={x.href} className="border-shine group flex h-full flex-col justify-between gap-16 rounded-[24px] bg-ink/50 p-8 backdrop-blur-md transition-colors hover:bg-ink/70 sm:p-12">
                 <span className="label-idx text-champagne">{x.t}</span>
                 <div>
                   <p className="font-heading text-4xl font-medium leading-tight sm:text-5xl">{x.h}</p>

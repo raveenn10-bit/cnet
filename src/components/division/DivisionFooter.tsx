@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { grad, hl } from "@/config/palette";
 import Image from "next/image";
 import { ArrowUpRight, Mail, Phone, MapPin, Facebook } from "lucide-react";
 import { COMPANY } from "@/config/company";
@@ -12,15 +13,14 @@ export function DivisionFooter({ d }: { d: BusinessDivision }) {
   const others = BUSINESS_DIVISIONS.filter((b) => b.slug !== d.slug);
   const ct = getDivisionContact(d);
   return (
-    <footer className="relative overflow-hidden text-white" style={{ backgroundColor: d.accentHex }}>
-      <div className="orb pointer-events-none absolute -right-24 top-0 h-96 w-96 rounded-full opacity-30" style={{ backgroundColor: d.highlightHex }} />
+    <footer className="relative overflow-hidden text-white" style={grad(d)}>
       <div className="container-x relative flex flex-col justify-between gap-10 border-b border-white/15 py-20 lg:flex-row lg:items-end">
         <SplitText as="h2" text={c.ctaTitle} className="font-heading font-medium leading-[1] max-w-3xl text-5xl sm:text-6xl lg:text-7xl" />
         <Reveal delay={0.3}>
           <Link
             href={`${base}/contact`}
-            className="inline-flex min-h-[52px] cursor-pointer items-center gap-3 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
-            style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}
+            className="inline-flex min-h-[52px] rounded-full cursor-pointer items-center gap-3 px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"
+            style={hl(d)}
           >
             {c.ctaLabel} <ArrowUpRight className="h-4 w-4" />
           </Link>

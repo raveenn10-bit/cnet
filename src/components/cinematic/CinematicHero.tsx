@@ -56,8 +56,6 @@ export function CinematicHero() {
         <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/30 to-transparent" />
         <div className="vignette absolute inset-0" />
         {/* blue / orange light leaks */}
-        <div className="orb pointer-events-none absolute -left-32 top-1/4 h-[28rem] w-[28rem] rounded-full bg-azure/35" />
-        <div className="orb pointer-events-none absolute -right-20 bottom-10 h-[24rem] w-[24rem] rounded-full bg-champagne/25" style={{ animationDelay: "3s" }} />
       </motion.div>
 
       {/* grid lines */}

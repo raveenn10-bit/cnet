@@ -1,7 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { MessageCircle, X, ArrowUpRight } from "lucide-react";
+import { X, ArrowUpRight } from "lucide-react";
+
+/** Official WhatsApp glyph */
+export function WhatsAppLogo({ className = "h-7 w-7" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className} aria-hidden fill="currentColor">
+      <path d="M16.004 3C9.38 3 3.99 8.39 3.99 15.016c0 2.12.553 4.19 1.604 6.016L3.89 28.6l7.776-1.664a12.01 12.01 0 0 0 4.336.81h.004C22.628 27.746 28.02 22.354 28.02 15.73 28.02 9.104 22.63 3 16.004 3Zm0 22.62h-.003a9.98 9.98 0 0 1-5.09-1.393l-.365-.217-4.614.987.98-4.496-.238-.38a9.94 9.94 0 0 1-1.53-5.304c0-5.502 4.477-9.98 9.983-9.98 5.503 0 9.982 4.478 9.982 9.98 0 5.505-4.479 10.803-9.105 10.803Zm5.474-7.472c-.3-.15-1.774-.875-2.05-.975-.275-.1-.475-.15-.675.15-.2.3-.774.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.267-.467-2.413-1.49-.892-.795-1.494-1.777-1.669-2.077-.175-.3-.019-.462.131-.612.135-.134.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.675-1.625-.925-2.225-.243-.585-.49-.506-.675-.515l-.575-.01a1.1 1.1 0 0 0-.8.375c-.275.3-1.05 1.025-1.05 2.5s1.075 2.9 1.225 3.1c.15.2 2.116 3.232 5.127 4.532.716.31 1.275.495 1.711.633.719.229 1.373.196 1.89.119.577-.086 1.774-.725 2.024-1.425.25-.7.25-1.3.175-1.425-.075-.125-.275-.2-.575-.35Z"/>
+    </svg>
+  );
+}
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
 import { BUSINESS_DIVISIONS } from "@/config/businesses";
 
@@ -12,10 +21,10 @@ export function WhatsAppWidget() {
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {open && (
         <div className="mb-3 w-80 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
-          <div className="flex items-center justify-between bg-navy px-5 py-4 text-white">
+          <div className="flex items-center justify-between bg-gradient-to-r from-[#075E54] to-[#128C7E] px-5 py-4 text-white">
             <div>
               <p className="font-heading text-sm font-semibold">WhatsApp Enquiries</p>
-              <p className="text-[11px] text-gold">{COMPANY.whatsappDisplay}</p>
+              <p className="text-[11px] text-[#25D366]">{COMPANY.whatsappDisplay}</p>
             </div>
             <button
               type="button"
@@ -55,11 +64,10 @@ export function WhatsAppWidget() {
       <button
         type="button"
         onClick={() => setOpen((p) => !p)}
-        aria-label="Open WhatsApp division enquiries"
-        className="flex h-14 items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-600 px-5 text-xs font-semibold uppercase tracking-wider text-white shadow-xl transition-transform hover:scale-105 hover:bg-emerald-700"
+        aria-label="Chat with us on WhatsApp"
+        className="wa-pulse relative isolate flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.7)] transition-transform duration-300 hover:scale-110"
       >
-        <MessageCircle className="h-5 w-5" />
-        <span className="hidden sm:inline">WhatsApp</span>
+        {open ? <X className="h-6 w-6" /> : <WhatsAppLogo className="h-8 w-8" />}
       </button>
     </div>
   );

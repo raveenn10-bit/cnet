@@ -26,7 +26,7 @@ export function PortfolioPanels() {
               layout
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className="group relative cursor-pointer overflow-hidden bg-ink text-white"
+              className="group relative cursor-pointer overflow-hidden rounded-[24px] bg-ink text-white"
               animate={{ flexGrow: open ? 5 : 1 }}
               transition={{ duration: 0.9, ease: EASE }}
               style={{ flexBasis: 0 }}
@@ -34,7 +34,7 @@ export function PortfolioPanels() {
               <Image src={b.coverImage} alt={b.coverAlt} fill sizes="60vw" className="object-cover transition-transform duration-[1.6s] group-hover:scale-105" />
               {b.coverVideo && open && <LoopVideo id={b.coverVideo} />}
               <div className={`absolute inset-0 transition-colors duration-700 ${open ? "bg-gradient-to-t from-ink via-ink/70 to-ink/10" : "bg-ink/70"}`} />
-              <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: open ? "var(--bo-grad)" : "transparent", backgroundSize: "250% 100%", animation: "bo-flow 6s linear infinite" }} />
+              <div className="hidden" style={{ background: open ? "var(--bo-grad)" : "transparent", backgroundSize: "250% 100%", animation: "bo-flow 6s linear infinite" }} />
 
               {/* collapsed label */}
               <div className={`absolute inset-0 flex flex-col items-center justify-between py-8 transition-opacity duration-500 ${open ? "opacity-0" : "opacity-100"}`}>
@@ -68,7 +68,7 @@ export function PortfolioPanels() {
                     <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75">{b.shortDescription}</p>
                     <div className="mt-6 flex flex-wrap gap-2">
                       {b.services.slice(0, 4).map((s) => (
-                        <span key={s} className="border border-white/15 px-3 py-1.5 text-[11px] text-white/75">{s}</span>
+                        <span key={s} className="rounded-full border border-white/15 px-3 py-1.5 text-[11px] text-white/75">{s}</span>
                       ))}
                     </div>
                     <Link href={getBusinessHref(b)} className="cta-primary mt-8">
@@ -85,11 +85,11 @@ export function PortfolioPanels() {
       {/* Mobile / tablet stack */}
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:hidden">
         {BUSINESS_DIVISIONS.map((b) => (
-          <Link key={b.slug} href={getBusinessHref(b)} className="group relative block aspect-[4/5] overflow-hidden bg-ink text-white">
+          <Link key={b.slug} href={getBusinessHref(b)} className="group relative block aspect-[4/5] overflow-hidden rounded-[24px] bg-ink text-white">
             <Image src={b.coverImage} alt={b.coverAlt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1.4s] group-hover:scale-105" />
             {b.coverVideo && <LoopVideo id={b.coverVideo} />}
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-            <div className="bg-shine absolute inset-x-0 top-0 h-[3px]" />
+            
             <div className="absolute inset-x-0 bottom-0 p-6">
               <div className="flex items-center gap-3">
                 <span className="relative h-11 w-11 overflow-hidden rounded-lg bg-white">

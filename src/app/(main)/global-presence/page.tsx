@@ -31,7 +31,7 @@ export default function GlobalPresencePage() {
           <Stagger className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             {COMPANY.locations.map((loc, i) => (
               <StaggerItem key={loc.id}>
-                <div className="group relative h-full overflow-hidden rounded-sm border border-navy/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-editorial">
+                <div className="group relative h-full overflow-hidden rounded-2xl border border-navy/10 bg-white p-7 transition-all duration-500 hover:-translate-y-2 hover:bg-navy hover:shadow-editorial">
                   <span className="font-heading text-6xl text-navy/10 transition-colors group-hover:text-white/10">0{i + 1}</span>
                   <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-muted group-hover:text-gold">
                     {loc.regionLabel}

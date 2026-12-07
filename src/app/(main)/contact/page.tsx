@@ -27,8 +27,8 @@ export default function ContactPage() {
         <div className="container-x grid grid-cols-1 gap-8 lg:grid-cols-12">
           <Stagger className="space-y-4 lg:col-span-4">
             <StaggerItem>
-              <a href={`mailto:${COMPANY.email}`} className="group flex cursor-pointer items-start gap-4 rounded-sm bg-navy p-6 text-white shadow-editorial transition-transform hover:-translate-y-1">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-sm bg-gold text-navy"><Mail className="h-5 w-5" /></span>
+              <a href={`mailto:${COMPANY.email}`} className="group flex cursor-pointer items-start gap-4 rounded-2xl bg-navy p-6 text-white shadow-editorial transition-transform hover:-translate-y-1">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold text-navy"><Mail className="h-5 w-5" /></span>
                 <span>
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">Email</span>
                   <span className="mt-1 block break-all text-sm">{COMPANY.email}</span>
@@ -36,7 +36,7 @@ export default function ContactPage() {
               </a>
             </StaggerItem>
             <StaggerItem>
-              <div className="rounded-sm border border-navy/10 bg-white p-6 shadow-editorial">
+              <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-editorial">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted">Phone</span>
                 <ul className="mt-3 space-y-3 text-sm text-navy">
                   {COMPANY.phones.map((p) => (
@@ -50,7 +50,7 @@ export default function ContactPage() {
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="rounded-sm border border-navy/10 bg-white p-6 shadow-editorial">
+              <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-editorial">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted">Offices</span>
                 <ul className="mt-3 space-y-3 text-sm text-slate-700">
                   {COMPANY.offices.map((o) => (
@@ -64,7 +64,7 @@ export default function ContactPage() {
                 href={buildWhatsAppUrl("Hello C.NET Holdings, I would like to make an enquiry.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[56px] cursor-pointer items-center justify-center gap-2 rounded-sm bg-[#1F9D55] px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-1"
+                className="flex min-h-[56px] cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1F9D55] px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-1"
               >
                 <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
               </a>

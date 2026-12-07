@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { grad, hl } from "@/config/palette";
 import { Mail, Phone, MapPin, MessageCircle, Facebook } from "lucide-react";
 import { getBusinessBySlug, getDivisionContact } from "@/config/businesses";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
@@ -38,10 +39,10 @@ export default async function DivisionContact({ params }: P) {
                 href={buildWhatsAppUrl(d.whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex cursor-pointer items-center gap-4 rounded-sm p-6 text-white shadow-editorial transition-transform hover:-translate-y-1"
-                style={{ backgroundColor: d.accentHex }}
+                className="flex cursor-pointer items-center gap-4 rounded-2xl p-6 text-white shadow-editorial transition-transform hover:-translate-y-1"
+                style={grad(d)}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl" style={hl(d)}>
                   <MessageCircle className="h-5 w-5" />
                 </span>
                 <span>
@@ -51,7 +52,7 @@ export default async function DivisionContact({ params }: P) {
               </a>
             </StaggerItem>
             <StaggerItem>
-              <div className="space-y-4 rounded-sm bg-white p-6 text-sm shadow-editorial">
+              <div className="space-y-4 rounded-2xl bg-white p-6 text-sm shadow-editorial">
                 <a href={`mailto:${ct.email}`} className="flex items-start gap-3 break-all text-slate-700 hover:underline">
                   <Mail className="mt-0.5 h-4 w-4 shrink-0" style={{ color: d.accentHex }} /> {ct.email}
                 </a>
@@ -73,7 +74,7 @@ export default async function DivisionContact({ params }: P) {
               </div>
             </StaggerItem>
             <StaggerItem>
-              <div className="rounded-sm p-6 text-sm" style={{ backgroundColor: `${d.accentHex}0D`, color: d.accentHex }}>
+              <div className="rounded-2xl p-6 text-sm" style={{ backgroundColor: `${d.accentHex}0D`, color: d.accentHex }}>
                 <p className="font-heading text-xl font-semibold">{c.ctaTitle}</p>
                 <p className="mt-2 text-slate-600">Our team typically responds within one business day.</p>
               </div>

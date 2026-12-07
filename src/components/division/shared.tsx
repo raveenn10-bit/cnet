@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { grad, hl } from "@/config/palette";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
@@ -39,7 +40,7 @@ export function DivisionHero({
   return (
     <section
       className={`relative flex items-end overflow-hidden pb-14 pt-36 text-white sm:pb-16 ${full ? "min-h-[100svh]" : "min-h-[82vh]"}`}
-      style={{ backgroundColor: d.accentHex }}
+      style={grad(d)}
     >
       <LetterboxMedia>
         <Image src={image ?? d.heroImage} alt="" fill priority sizes="100vw" className="kenburns object-cover" />
@@ -47,7 +48,6 @@ export function DivisionHero({
         <div className="absolute inset-0" style={{ background: `linear-gradient(20deg, ${d.accentHex} 8%, ${d.accentHex}D9 35%, ${d.accentHex}40 75%, ${d.accentHex}26 100%)` }} />
         <div className="vignette absolute inset-0" />
       </LetterboxMedia>
-      <div className="orb pointer-events-none absolute right-[6%] top-[16%] h-80 w-80 rounded-full opacity-30" style={{ backgroundColor: d.highlightHex }} />
 
       <div className="container-x relative w-full">
         <FadeIn delay={0.5}>
@@ -71,8 +71,8 @@ export function DivisionHero({
             <FadeIn delay={1} className="flex flex-wrap gap-3">
               <Link
                 href={`${d.internalPath}/services`}
-                className="inline-flex min-h-[54px] cursor-pointer items-center gap-3 px-7 text-[11px] font-bold uppercase tracking-[0.24em] transition-all duration-300 hover:gap-5"
-                style={{ backgroundColor: d.highlightHex, color: d.onHighlightHex }}
+                className="inline-flex min-h-[54px] rounded-full cursor-pointer items-center gap-3 px-7 text-[11px] font-bold uppercase tracking-[0.24em] transition-all duration-300 hover:gap-5"
+                style={hl(d)}
               >
                 Our Services <ArrowUpRight className="h-4 w-4" />
               </Link>

@@ -48,7 +48,7 @@ export function Principles() {
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
       <div className="hidden lg:col-span-6 lg:block">
-        <div className="sticky top-28 aspect-[4/5] overflow-hidden bg-ink">
+        <div className="sticky top-28 aspect-[4/5] overflow-hidden rounded-[24px] bg-ink">
           <AnimatePresence mode="popLayout">
             <motion.div
               key={active}

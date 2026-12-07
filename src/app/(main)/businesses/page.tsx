@@ -31,7 +31,7 @@ export default function BusinessesPage() {
             return (
               <article key={b.slug} className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
                 <div className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-                  <ImageReveal radius={0} className="relative aspect-[16/11] overflow-hidden rounded-none shadow-editorial">
+                  <ImageReveal radius={24} className="relative aspect-[16/11] overflow-hidden rounded-[24px] shadow-editorial">
                     <Parallax className="absolute inset-0" speed={0.12}>
                       <Image src={b.coverImage} alt={b.coverAlt} fill sizes="(min-width:1024px) 58vw, 100vw" className="object-cover" />
                     </Parallax>
@@ -42,7 +42,7 @@ export default function BusinessesPage() {
                 </div>
                 <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
                   <Reveal>
-                    <span className="flex h-16 w-16 items-center justify-center rounded-sm p-2 shadow-md" style={{ backgroundColor: b.logoBg }}>
+                    <span className="flex h-16 w-16 items-center justify-center rounded-2xl p-2 shadow-md" style={{ backgroundColor: b.logoBg }}>
                       <Image src={b.logoPath} alt={`${b.name} logo`} width={56} height={56} className="h-full w-full object-contain" />
                     </span>
                   </Reveal>
