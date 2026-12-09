@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, MapPin, Building2, Globe2 } from "lucide-react";
+import { BlobPortrait } from "@/components/BlobPortrait";
 import { COMPANY } from "@/config/company";
 import { BUSINESS_DIVISIONS } from "@/config/businesses";
 import { CinematicHero } from "@/components/cinematic/CinematicHero";
 import { ScrubText } from "@/components/cinematic/ScrubText";
 import { PortfolioPanels } from "@/components/cinematic/PortfolioPanels";
 import { Principles } from "@/components/cinematic/Principles";
-import { Counter, ImageReveal, Marquee, Parallax, Reveal, SplitText, Stagger, StaggerItem } from "@/components/motion";
+import { Counter, Marquee, Reveal, SplitText, Stagger, StaggerItem } from "@/components/motion";
 
 function SectionLabel({ n, children, dark = false }: { n: string; children: React.ReactNode; dark?: boolean }) {
   return (
@@ -108,33 +109,45 @@ export default function HomePage() {
       </section>
 
       {/* 04 — LEADERSHIP */}
-      <section className="relative overflow-hidden bg-ink py-28 text-white">
+      <section className="bg-bo6 relative overflow-hidden py-24 text-white sm:py-28">
         <div className="container-x relative grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-          <div className="relative lg:col-span-5">
-            <ImageReveal radius={24} className="relative aspect-square overflow-hidden rounded-[24px]">
-              <Parallax className="absolute inset-0" speed={0.08}>
-                <Image src={COMPANY.ceo.portraitPath} alt={`${COMPANY.ceo.name}, ${COMPANY.ceo.title}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
-              </Parallax>
-            </ImageReveal>
-            <div className="bg-shine absolute -bottom-3 left-6 right-6 h-[3px]" />
-          </div>
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <SectionLabel n="04" dark>Leadership</SectionLabel>
-            <SplitText as="h2" className="mt-6 font-heading text-5xl font-medium leading-none sm:text-7xl" text={COMPANY.ceo.name} />
+            <Reveal>
+              <span className="mt-6 inline-block rounded-full bg-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] backdrop-blur">
+                Founder &amp; {COMPANY.ceo.title}
+              </span>
+            </Reveal>
+            <SplitText as="h2" className="mt-5 font-heading text-[2.4rem] font-bold leading-[1.05] sm:text-6xl" text={COMPANY.ceo.name} />
             <Reveal delay={0.15}>
-              <p className="mt-4 label-idx text-champagne">{COMPANY.ceo.title}</p>
-              <p className="mt-8 max-w-xl text-base leading-relaxed text-white/70">
-                {COMPANY.ceo.name} leads C.NET Holdings across education, psychology and wellness, travel and
-                engineering. A Consultant Psychiatrist &amp; Counsellor, life coach and NLP trainer, he founded the
-                group to connect people with opportunity — in Sri Lanka and across its international network.
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+                Committed to connecting people with opportunity. {COMPANY.ceo.name} leads C.NET Holdings across
+                education, psychology and wellness, travel and engineering — and, as a Consultant Psychiatrist &amp;
+                Counsellor, life coach and NLP trainer, personally guides clients in Sri Lanka, the UK, Canada and Australia.
               </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <Link href="/about#leadership" className="cta-outline">
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Link href="/about#leadership" className="inline-flex min-h-[52px] items-center gap-3 rounded-full bg-white px-7 text-[11px] font-bold uppercase tracking-[0.22em] text-azure-deep transition-all hover:gap-5">
                   Read Profile <ArrowUpRight className="h-4 w-4" />
+                </Link>
+                <Link href="/businesses/future-mind-life-centre" className="cta-outline">
+                  Book a Session
                 </Link>
               </div>
             </Reveal>
           </div>
+          <Reveal direction="left" className="lg:col-span-6">
+            <BlobPortrait
+              src={COMPANY.ceo.portraitPath}
+              alt={`${COMPANY.ceo.name}, ${COMPANY.ceo.title}`}
+              blobFront="linear-gradient(135deg, #FFB347, #F7931E 55%, #E8590C)"
+              blobBack="linear-gradient(135deg, #0B3D91, #1565C0 60%, #2E8BEA)"
+              accent="#F7931E"
+              stats={[
+                { icon: Building2, value: "4", label: "Companies" },
+                { icon: Globe2, value: "4", label: "Countries" },
+              ]}
+            />
+          </Reveal>
         </div>
       </section>
 

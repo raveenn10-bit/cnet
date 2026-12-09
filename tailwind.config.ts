@@ -31,8 +31,8 @@ const config: Config = {
         charcoal: "#101828",
       },
       fontFamily: {
-        heading: ["\"Cormorant Garamond\"", "Georgia", "serif"],
-        sans: ["\"Montserrat Variable\"", "Montserrat", "system-ui", "sans-serif"],
+        heading: ["var(--font-display)", "Poppins", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "Poppins", "system-ui", "sans-serif"],
       },
       boxShadow: {
         editorial: "0 20px 50px -20px rgba(7, 27, 53, 0.14)",

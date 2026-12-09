@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { grad, hl } from "@/config/palette";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Check, Eye, MessageCircle, Quote, Target } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, Eye, Globe2, HeartHandshake, MessageCircle, Quote, Target } from "lucide-react";
+import { BlobPortrait } from "../BlobPortrait";
 import type { BusinessDivision } from "@/config/businesses";
 import type { DivisionContent } from "@/config/divisionContent";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
@@ -15,15 +16,17 @@ export function FounderSection({ d, c }: { d: BusinessDivision; c: DivisionConte
     <section className="py-28">
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
-          <ImageReveal radius={24} className="relative aspect-[7/8] overflow-hidden rounded-[24px] shadow-editorial">
-            <Image src={f.image} alt={`${f.name}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover object-top" />
-          </ImageReveal>
-          <div className="absolute -bottom-6 -right-2 rounded-2xl px-5 py-3 text-white shadow-editorial sm:-right-6" style={grad(d)}>
-            <p className="text-[10px] uppercase tracking-[0.24em] text-white/70">Book a session</p>
-            <a href={buildWhatsAppUrl(d.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="font-semibold">
-              {COMPANY.whatsappDisplay}
-            </a>
-          </div>
+          <BlobPortrait
+            src={f.image}
+            alt={f.name}
+            blobFront={`linear-gradient(135deg, ${d.hlTo}, ${d.hlFrom})`}
+            blobBack={`linear-gradient(135deg, ${d.gradFrom}, ${d.gradTo})`}
+            accent={d.gradFrom}
+            stats={[
+              { icon: Globe2, value: "4", label: "Countries served" },
+              { icon: HeartHandshake, value: "1:1", label: "Private sessions" },
+            ]}
+          />
         </div>
         <div className="lg:col-span-7">
           <Eyebrow>Meet the Founder</Eyebrow>

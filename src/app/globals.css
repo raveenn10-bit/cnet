@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-display: "Poppins";
+    --font-body: "Poppins";
+  }
   html {
     background-color: #F8FAFC;
     color: #101828;
@@ -191,3 +195,26 @@
   animation: wa-pulse 2.2s cubic-bezier(0.22,1,0.36,1) infinite; z-index: -1;
 }
 .wa-pulse::after { animation-delay: 1.1s; }
+
+/* Per-site typography: each site has its own display face */
+.site-charleston { --font-display: "Cormorant Garamond"; --font-body: "Poppins"; }
+.site-futuremind { --font-display: "Poppins"; --font-body: "Poppins"; }
+.site-travel { --font-display: "Oswald"; --font-body: "Poppins"; }
+.site-travel h1, .site-travel h2 { text-transform: uppercase; letter-spacing: 0.005em; }
+.site-engineering { --font-display: "Oswald"; --font-body: "Montserrat Variable"; }
+.site-engineering h1, .site-engineering h2 { text-transform: uppercase; }
+/* Poppins headlines read heavier: tighten for clean look */
+:where(h1,h2) { font-weight: 600; }
+.site-charleston :where(h1,h2) { font-weight: 500; }
+
+/* Blue ×3 + Orange ×3 side-by-side brand gradient */
+.bg-bo6 {
+  background-image: linear-gradient(100deg, #0B3D91 0%, #1565C0 22%, #2E8BEA 42%, #FFB347 58%, #F7931E 78%, #E8590C 100%);
+}
+.blob-a { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
+.blob-b { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
+.dots { background-image: radial-gradient(currentColor 1.6px, transparent 1.6px); background-size: 22px 22px; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+
+@media (max-width: 1023px) { .bg-bo6 { background-image: linear-gradient(170deg, #0B3D91 0%, #1565C0 25%, #2E8BEA 45%, #FFB347 62%, #F7931E 80%, #E8590C 100%); } }

@@ -22,8 +22,10 @@ export default async function DivisionLayout({
   const d = getBusinessBySlug(slug);
   if (!d) notFound();
   const c = DIVISION_CONTENT[d.slug];
+  const siteClass = { "charleston-british-campus": "site-charleston", "future-mind-life-centre": "site-futuremind", "travel-lanka-tours": "site-travel", "engineering-construction": "site-engineering" }[d.slug];
   return (
     <div
+      className={siteClass}
       style={
         {
           "--accent": d.accentHex,
