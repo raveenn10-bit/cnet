@@ -47,7 +47,7 @@ export function BookCarousel({ books, accent, highlight }: { books: Book[]; acce
 
   return (
     <div
-      className="relative overflow-hidden rounded-[28px] py-10"
+      className="relative overflow-hidden rounded-[28px] py-6"
       style={{
         backgroundColor: "#06102A",
         backgroundImage: `repeating-linear-gradient(90deg, rgba(120,170,255,0.10) 0 1px, transparent 1px 7px), radial-gradient(ellipse at 50% 0%, ${accent}66, transparent 60%), radial-gradient(ellipse at 50% 110%, ${accent}55, transparent 55%)`,
@@ -60,7 +60,7 @@ export function BookCarousel({ books, accent, highlight }: { books: Book[]; acce
     >
       <div
         ref={track}
-        className="flex gap-8 overflow-x-auto px-10 pb-56 pt-6 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex items-center gap-10 overflow-x-auto px-12 py-14 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ perspective: "1200px" }}
         onTouchStart={() => (paused.current = true)}
         onTouchEnd={() => window.setTimeout(() => (paused.current = false), 2500)}
@@ -78,7 +78,7 @@ export function BookCarousel({ books, accent, highlight }: { books: Book[]; acce
                 className="relative aspect-[5/7] cursor-pointer transition-all duration-500 ease-out [transform-style:preserve-3d]"
                 style={{
                   transform: isActive
-                    ? "translateY(-10px) scale(1.14) rotateY(0deg)"
+                    ? "translateY(-6px) scale(1.28) rotateY(0deg)"
                     : "rotateY(-18deg) scale(1)",
                   zIndex: isActive ? 20 : 1,
                 }}
@@ -93,8 +93,8 @@ export function BookCarousel({ books, accent, highlight }: { books: Book[]; acce
                 </div>
               </div>
               <div
-                className={`absolute left-1/2 top-full z-30 mt-6 w-[220px] -translate-x-1/2 rounded-2xl bg-white p-4 text-center shadow-2xl transition-all duration-400 ${
-                  isActive ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0"
+                className={`absolute bottom-[-18%] left-1/2 z-30 w-[230px] -translate-x-1/2 rounded-2xl bg-white/95 p-4 text-center shadow-2xl backdrop-blur transition-all duration-400 ${
+                  isActive ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
                 }`}
               >
                 <p className="text-sm font-bold leading-snug" style={{ color: accent }}>{b.title}</p>
@@ -110,6 +110,16 @@ export function BookCarousel({ books, accent, highlight }: { books: Book[]; acce
                 )}
                 {b.desc && <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{b.desc}</p>}
                 {b.price && <p className="mt-2 text-sm font-bold text-slate-900">{b.price}</p>}
+                <a
+                  href={`https://wa.me/94760069669?text=${encodeURIComponent(`Hello Charleston British Academy, I would like to order: ${b.title} (${b.subtitle ?? ""})`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition hover:brightness-110"
+                >
+                  <svg viewBox="0 0 32 32" className="h-3.5 w-3.5" fill="currentColor" aria-hidden><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L3.9 28.6l7.8-1.7c1.4.6 2.9.9 4.3.9 6.6 0 12-5.4 12-12S22.6 3 16 3Zm5.5 15.1c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.5.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg>
+                  Order on WhatsApp
+                </a>
               </div>
             </div>
           );
