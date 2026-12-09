@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { getBusinessBySlug } from "@/config/businesses";
-import { BooksSection } from "@/components/division/extras";
+import { BooksSection, UnitsSection } from "@/components/division/extras";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
 import { Eyebrow, ImageReveal, Reveal, SplitText, Stagger, StaggerItem } from "@/components/motion";
 
@@ -102,6 +102,7 @@ export default async function DivisionServices({ params }: P) {
           </ImageReveal>
         </div>
       </section>
+      <UnitsSection d={d} c={c} />
       <BooksSection d={d} c={c} />
     </>
   );

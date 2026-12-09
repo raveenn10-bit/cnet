@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getBusinessBySlug } from "@/config/businesses";
 import { COMPANY } from "@/config/company";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
-import { BenefitsSection, BooksSection, FounderSection, VisionMission } from "@/components/division/extras";
+import { BenefitsSection, BooksSection, FounderSection, UnitsSection, VisionMission } from "@/components/division/extras";
 import { HorizontalGallery } from "@/components/division/HorizontalGallery";
 import {
   Counter,
@@ -87,6 +87,7 @@ export default async function DivisionHome({ params }: P) {
         </div>
       </section>
 
+      <UnitsSection d={d} c={c} />
       <FounderSection d={d} c={c} />
 
       {/* PILLARS */}

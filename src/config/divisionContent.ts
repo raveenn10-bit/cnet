@@ -30,7 +30,10 @@ export interface DivisionContent {
     subtitle?: string;
     cover?: string;
     price?: string;
+    tags?: string[];
+    desc?: string;
   }[];
+  units?: { name: string; tagline: string; points: string[]; anchor?: string }[];
 }
 
 export const DIVISION_CONTENT: Record<BusinessSlug, DivisionContent> = {
@@ -71,7 +74,43 @@ export const DIVISION_CONTENT: Record<BusinessSlug, DivisionContent> = {
       "Teacher training": "Professional development programmes for current and aspiring educators.",
       "Child and age care training": "Practical training for careers in child care and elder care.",
     },
-    books: [],
+    books: [
+      { title: "Edexcel IGCSE Biology", subtitle: "Topic Questions · Whole Syllabus Coverage", cover: "/books/igcse-biology.webp", tags: ["IGCSE", "Edexcel"], desc: "Exam-style questions that build understanding and improve exam technique." },
+      { title: "Edexcel IGCSE Maths", subtitle: "Topic Questions · Whole Syllabus Coverage", cover: "/books/igcse-maths.webp", tags: ["IGCSE", "Edexcel"], desc: "Algebra, geometry, trigonometry and statistics — every topic, exam style." },
+      { title: "Primary Checkpoint Mathematics", subtitle: "Modules Book · Grade 6", cover: "/books/checkpoint-maths-g6.webp", tags: ["Cambridge", "Grade 6"], desc: "Number skills, algebra, geometry, measurement and data handling." },
+      { title: "Primary Checkpoint Science", subtitle: "Modules Book · Grade 6", cover: "/books/checkpoint-science-g6.webp", tags: ["Cambridge", "Grade 6"], desc: "Biology, chemistry, physics, earth & space and working scientifically." },
+      { title: "Secondary Checkpoint English", subtitle: "Pass Papers Book · Grades 7, 8, 9", cover: "/books/checkpoint-english-pp.webp", tags: ["Cambridge", "20 Module Papers"], desc: "Lower secondary English past-paper practice with 20 module papers." },
+      { title: "Primary Checkpoint Science", subtitle: "Pass Papers Book · Grades 3, 4, 5, 6", cover: "/books/checkpoint-science-pp.webp", tags: ["Cambridge", "50 Module Papers"], desc: "Primary science past-paper practice with 50 module papers." },
+    ],
+    units: [
+      {
+        name: "Charleston British Online School",
+        tagline: "Grade 1 – 10 · Edexcel & Cambridge",
+        points: ["All subjects online", "London O/L exam preparation", "IGCSE & GCSE pathways"],
+        anchor: "online-school",
+      },
+      {
+        name: "Charleston British Academy",
+        tagline: "Individual & group classes · Grade 1 – 10",
+        points: [
+          "Maths, Science, English, ICT, French",
+          "Biology, Chemistry, Physics",
+          "Geography, Commerce, Economics",
+          "SAT, Primary & Secondary Checkpoint, IGCSE, GCSE",
+        ],
+        anchor: "academy",
+      },
+      {
+        name: "Charleston Book Store",
+        tagline: "Study books & past papers",
+        points: [
+          "IGCSE & GCSE topical question books — whole syllabus",
+          "Past papers books",
+          "Primary & Secondary Checkpoint English, Science, Maths module books",
+        ],
+        anchor: "book-store",
+      },
+    ],
     ctaTitle: "Begin your academic journey.",
     ctaLabel: "Enquire about programmes",
   },
