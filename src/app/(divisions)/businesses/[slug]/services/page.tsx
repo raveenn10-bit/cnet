@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { getBusinessBySlug } from "@/config/businesses";
 import { BooksSection, UnitsSection } from "@/components/division/extras";
+import { Admissions } from "@/components/division/Admissions";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
 import { Eyebrow, ImageReveal, Reveal, SplitText, Stagger, StaggerItem } from "@/components/motion";
 
@@ -103,6 +104,7 @@ export default async function DivisionServices({ params }: P) {
         </div>
       </section>
       <UnitsSection d={d} c={c} />
+      {d.slug === "charleston-british-campus" && <Admissions />}
       <BooksSection d={d} c={c} />
     </>
   );

@@ -7,6 +7,7 @@ import { getBusinessBySlug } from "@/config/businesses";
 import { COMPANY } from "@/config/company";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
 import { BenefitsSection, BooksSection, FounderSection, UnitsSection, VisionMission } from "@/components/division/extras";
+import { Admissions } from "@/components/division/Admissions";
 import { HorizontalGallery } from "@/components/division/HorizontalGallery";
 import {
   Counter,
@@ -88,6 +89,7 @@ export default async function DivisionHome({ params }: P) {
       </section>
 
       <UnitsSection d={d} c={c} />
+      {d.slug === "charleston-british-campus" && <Admissions />}
       <FounderSection d={d} c={c} />
 
       {/* PILLARS */}

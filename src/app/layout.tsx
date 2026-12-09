@@ -13,6 +13,8 @@ import "@fontsource/poppins/700.css";
 import "@fontsource/poppins/400-italic.css";
 import "@fontsource/poppins/600-italic.css";
 import "@fontsource/oswald/500.css";
+import "@fontsource/caveat/600.css";
+import "@fontsource/caveat/700.css";
 import "@fontsource/oswald/600.css";
 import "@fontsource/oswald/700.css";
 import "./globals.css";
