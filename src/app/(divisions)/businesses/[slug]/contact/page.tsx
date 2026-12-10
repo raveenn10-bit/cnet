@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { grad, hl } from "@/config/palette";
 import { Mail, Phone, MapPin, MessageCircle, Facebook } from "lucide-react";
-import { getBusinessBySlug, getDivisionContact } from "@/config/businesses";
-import { COMPANY, buildWhatsAppUrl } from "@/config/company";
+import { BOOKING_FORM_SLUGS, divisionWhatsAppUrl, getBusinessBySlug, getDivisionContact } from "@/config/businesses";
+import { BookingForm } from "@/components/division/BookingForm";
+import { COMPANY } from "@/config/company";
 import { ContactForm } from "@/components/ContactForm";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
@@ -36,7 +37,7 @@ export default async function DivisionContact({ params }: P) {
           <Stagger className="space-y-4 lg:col-span-4">
             <StaggerItem>
               <a
-                href={buildWhatsAppUrl(d.whatsappMessage)}
+                href={divisionWhatsAppUrl(d)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex cursor-pointer items-center gap-4 rounded-2xl p-6 text-white shadow-editorial transition-transform hover:-translate-y-1"
@@ -47,7 +48,7 @@ export default async function DivisionContact({ params }: P) {
                 </span>
                 <span>
                   <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">WhatsApp</span>
-                  <span className="mt-1 block text-sm font-semibold">{COMPANY.whatsappDisplay}</span>
+                  <span className="mt-1 block text-sm font-semibold">{d.whatsappDisplay}</span>
                 </span>
               </a>
             </StaggerItem>
@@ -81,7 +82,7 @@ export default async function DivisionContact({ params }: P) {
             </StaggerItem>
           </Stagger>
           <Reveal delay={0.15} className="lg:col-span-8">
-            <ContactForm defaultDivision={d.name} />
+            {BOOKING_FORM_SLUGS.includes(d.slug) ? <BookingForm d={d} /> : <ContactForm defaultDivision={d.name} />}
           </Reveal>
         </div>
       </section>

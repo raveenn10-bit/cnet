@@ -11,27 +11,47 @@ export function WhatsAppLogo({ className = "h-7 w-7" }: { className?: string }) 
     </svg>
   );
 }
+import { usePathname } from "next/navigation";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
-import { BUSINESS_DIVISIONS } from "@/config/businesses";
+import { BUSINESS_DIVISIONS, divisionWhatsAppUrl } from "@/config/businesses";
 
 export function WhatsAppWidget() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname() ?? "/";
+  const division = BUSINESS_DIVISIONS.find((d) => pathname.startsWith(d.internalPath));
+
+  const fab =
+    "wa-pulse relative isolate flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.7)] transition-transform duration-300 hover:scale-110";
+
+  /* Division sites: one tap straight to that company's WhatsApp */
+  if (division) {
+    return (
+      <div className="fixed bottom-5 right-5 z-[85] flex items-center gap-3 sm:bottom-6 sm:right-6">
+        <a
+          href={divisionWhatsAppUrl(division)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#075E54] shadow-xl sm:block"
+        >
+          Chat on WhatsApp · {division.whatsappDisplay}
+        </a>
+        <a href={divisionWhatsAppUrl(division)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${division.name}`} className={fab}>
+          <WhatsAppLogo className="h-8 w-8" />
+        </a>
+      </div>
+    );
+  }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+    <div className="fixed bottom-5 right-5 z-[85] flex flex-col items-end sm:bottom-6 sm:right-6">
       {open && (
-        <div className="mb-3 w-80 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
+        <div className="mb-3 w-80 max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl">
           <div className="flex items-center justify-between bg-gradient-to-r from-[#075E54] to-[#128C7E] px-5 py-4 text-white">
             <div>
               <p className="font-heading text-sm font-semibold">WhatsApp Enquiries</p>
-              <p className="text-[11px] text-[#25D366]">{COMPANY.whatsappDisplay}</p>
+              <p className="text-[11px] text-[#25D366]">Choose a company to chat with</p>
             </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close WhatsApp menu"
-              className="text-white/70 hover:text-white"
-            >
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close WhatsApp menu" className="text-white/70 hover:text-white">
               <X className="h-4 w-4" />
             </button>
           </div>
@@ -42,18 +62,24 @@ export function WhatsAppWidget() {
               rel="noopener noreferrer"
               className="flex items-center justify-between px-3 py-2.5 text-xs font-medium text-navy hover:bg-slate-50"
             >
-              <span>C.NET Holdings (Corporate)</span>
+              <span>
+                C.NET Holdings (Corporate)
+                <span className="block text-[10px] text-slate-400">{COMPANY.whatsappDisplay}</span>
+              </span>
               <ArrowUpRight className="h-3.5 w-3.5 text-emerald-700" />
             </a>
             {BUSINESS_DIVISIONS.map((div) => (
               <a
                 key={div.id}
-                href={buildWhatsAppUrl(div.whatsappMessage)}
+                href={divisionWhatsAppUrl(div)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-between px-3 py-2.5 text-xs font-medium text-navy hover:bg-slate-50"
               >
-                <span>{div.name}</span>
+                <span>
+                  {div.name}
+                  <span className="block text-[10px] text-slate-400">{div.whatsappDisplay}</span>
+                </span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-emerald-700" />
               </a>
             ))}
@@ -61,12 +87,7 @@ export function WhatsAppWidget() {
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => setOpen((p) => !p)}
-        aria-label="Chat with us on WhatsApp"
-        className="wa-pulse relative isolate flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.7)] transition-transform duration-300 hover:scale-110"
-      >
+      <button type="button" onClick={() => setOpen((p) => !p)} aria-label="Chat with us on WhatsApp" className={fab}>
         {open ? <X className="h-6 w-6" /> : <WhatsAppLogo className="h-8 w-8" />}
       </button>
     </div>

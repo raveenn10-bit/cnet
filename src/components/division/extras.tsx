@@ -5,8 +5,9 @@ import { ArrowUpRight, BookOpen, Check, Eye, Globe2, HeartHandshake, MessageCirc
 import { BlobPortrait } from "../BlobPortrait";
 import { BookCarousel } from "./BookCarousel";
 import type { BusinessDivision } from "@/config/businesses";
+import { divisionWhatsAppUrl } from "@/config/businesses";
 import type { DivisionContent } from "@/config/divisionContent";
-import { COMPANY, buildWhatsAppUrl } from "@/config/company";
+import { COMPANY } from "@/config/company";
 import { Eyebrow, ImageReveal, Reveal, SplitText, Stagger, StaggerItem } from "../motion";
 
 /** Founder / lead practitioner profile (Future Mind). */
@@ -159,7 +160,7 @@ export function BooksSection({ d, c }: { d: BusinessDivision; c: DivisionContent
         </Reveal>
         <Reveal className="mt-8 flex flex-wrap items-center gap-3">
           <a
-            href={buildWhatsAppUrl(msg)}
+            href={divisionWhatsAppUrl(d, msg)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[50px] items-center gap-2 rounded-full px-7 text-xs font-semibold uppercase tracking-[0.2em] transition-transform hover:-translate-y-0.5"

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, MapPin, Building2, Globe2 } from "lucide-react";
 import { BlobPortrait } from "@/components/BlobPortrait";
 import { COMPANY } from "@/config/company";
-import { BUSINESS_DIVISIONS } from "@/config/businesses";
+import { BUSINESS_DIVISIONS, getBusinessHref } from "@/config/businesses";
 import { CinematicHero } from "@/components/cinematic/CinematicHero";
 import { ScrubText } from "@/components/cinematic/ScrubText";
 import { PortfolioPanels } from "@/components/cinematic/PortfolioPanels";
@@ -26,6 +26,38 @@ export default function HomePage() {
   return (
     <>
       <CinematicHero />
+
+      {/* COMPANY LOGO BUTTONS */}
+      <section className="relative bg-ink py-14 text-white sm:py-16">
+        <div className="bg-shine absolute inset-x-0 top-0 h-[2px]" />
+        <div className="container-x">
+          <Reveal direction="none" className="mb-8 flex flex-col items-center gap-2 text-center">
+            <span className="label-idx text-champagne">Our Companies</span>
+            <p className="font-heading text-3xl font-medium sm:text-4xl">Step into any of our companies</p>
+          </Reveal>
+          <Stagger className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {BUSINESS_DIVISIONS.map((b) => (
+              <StaggerItem key={b.slug}>
+                <Link
+                  href={getBusinessHref(b)}
+                  aria-label={`Visit ${b.name}`}
+                  className="border-shine group flex h-full flex-col items-center justify-between gap-4 rounded-[22px] bg-white p-4 text-ink shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_-20px_rgba(247,147,30,0.45)] sm:p-6"
+                >
+                  <span className="relative block aspect-[16/9] w-full">
+                    <Image src={b.brandLogo} alt={b.name} fill sizes="(min-width:1024px) 22vw, 45vw" className="object-contain transition-transform duration-500 group-hover:scale-105" />
+                  </span>
+                  <span
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-all group-hover:gap-3 sm:text-[11px]"
+                    style={{ backgroundImage: `linear-gradient(120deg, ${b.gradFrom}, ${b.gradTo})` }}
+                  >
+                    Visit Site <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </Link>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
 
       {/* 01 — STATEMENT */}
       <section className="relative bg-ivory py-28 sm:py-40">

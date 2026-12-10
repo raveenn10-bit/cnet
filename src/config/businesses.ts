@@ -43,6 +43,9 @@ export interface BusinessDivision {
   services: string[];
   complianceNote: string;
   whatsappMessage: string;
+  /** WhatsApp number (digits only, intl format) for this division */
+  whatsappNumber: string;
+  whatsappDisplay: string;
   /** Division-specific contact details (fall back to group details when absent) */
   email?: string;
   phone?: { display: string; href: string };
@@ -57,6 +60,8 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "campus",
     number: "01",
     slug: "charleston-british-campus",
+    whatsappNumber: "94760069669",
+    whatsappDisplay: "+94 76 006 9669",
     email: "charlestonbritishcollege@gmail.com",
     phone: { display: "+94 76 006 9669", href: "tel:+94760069669" },
     name: "Charleston British Campus",
@@ -133,6 +138,8 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "wellness",
     number: "02",
     slug: "future-mind-life-centre",
+    whatsappNumber: "94712669669",
+    whatsappDisplay: "+94 71 266 9669",
     email: "chaanwickramasinghe@gmail.com",
     phone: { display: "+94 71 266 9669", href: "tel:+94712669669" },
     name: "Future Mind Life Centre",
@@ -210,6 +217,8 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "travel",
     number: "03",
     slug: "travel-lanka-tours",
+    whatsappNumber: "94712669669",
+    whatsappDisplay: "+94 71 266 9669",
     facebookUrl: "https://www.facebook.com/travellankaholidays",
     name: "Travel Lanka Tours",
     industry: "Travel, Tourism & Hospitality",
@@ -282,6 +291,8 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     id: "engineering",
     number: "04",
     slug: "engineering-construction",
+    whatsappNumber: "94712669669",
+    whatsappDisplay: "+94 71 266 9669",
     name: "C.NET Engineering & Construction Homes",
     industry: "Engineering & Infrastructure",
     shortDescription:
@@ -373,3 +384,11 @@ export function getDivisionContact(d: BusinessDivision) {
 export function getEmailForDivisionName(name: string) {
   return BUSINESS_DIVISIONS.find((b) => b.name === name)?.email ?? COMPANY.email;
 }
+
+/** WhatsApp link for a division's own number. */
+export function divisionWhatsAppUrl(d: BusinessDivision, message = d.whatsappMessage): string {
+  return `https://wa.me/${d.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+/** Divisions that show a booking / inquiry form instead of the generic contact form. */
+export const BOOKING_FORM_SLUGS: BusinessSlug[] = ["future-mind-life-centre", "travel-lanka-tours", "charleston-british-campus"];
