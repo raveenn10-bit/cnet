@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight, ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BUSINESS_DIVISIONS, getBusinessHref } from "@/config/businesses";
 import { COMPANY } from "@/config/company";
@@ -60,10 +60,10 @@ export function Navbar() {
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
             {MAIN_NAV.map((l) => (
+              <div key={l.href} className="group/dd relative">
               <Link
-                key={l.href}
                 href={l.href}
-                className="group relative cursor-pointer px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-white"
+                className="group relative flex cursor-pointer items-center gap-1 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 transition-colors hover:text-white"
               >
                 <span className="relative">{l.label}</span>
                 {isActive(l.href) ? (
@@ -71,7 +71,27 @@ export function Navbar() {
                 ) : (
                   <span className="absolute inset-x-4 -bottom-0.5 h-px origin-left scale-x-0 bg-white/60 transition-transform duration-500 group-hover:scale-x-100" />
                 )}
+                {l.href === "/businesses" && <ChevronDown className="relative h-3 w-3 transition-transform group-hover/dd:rotate-180" />}
               </Link>
+              {l.href === "/businesses" && (
+                <div className="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-4 opacity-0 transition-all duration-300 group-hover/dd:visible group-hover/dd:opacity-100">
+                  <div className="grid grid-cols-2 gap-2 rounded-3xl border border-white/10 bg-ink/95 p-3 shadow-2xl backdrop-blur-xl">
+                    {BUSINESS_DIVISIONS.map((b) => (
+                      <Link key={b.slug} href={getBusinessHref(b)} className="group/item flex items-center gap-3 rounded-2xl p-3 transition-colors hover:bg-white/[0.07]">
+                        <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-white p-1">
+                          <Image src={b.brandLogo} alt="" fill sizes="64px" className="object-contain p-1" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-semibold text-white">{b.name}</span>
+                          <span className="block truncate text-[11px] text-white/50">{b.industry}</span>
+                        </span>
+                        <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-white/40 transition group-hover/item:text-white" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+              </div>
             ))}
           </nav>
 
