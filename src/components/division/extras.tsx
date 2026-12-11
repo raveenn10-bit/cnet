@@ -32,7 +32,7 @@ export function FounderSection({ d, c }: { d: BusinessDivision; c: DivisionConte
         </div>
         <div className="lg:col-span-7">
           <Eyebrow>Meet the Founder</Eyebrow>
-          <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-5xl sm:text-6xl" text={f.name} />
+          <SplitText as="h2" className="font-heading font-medium leading-[1] mt-6 text-[2.4rem] sm:text-6xl" text={f.name} />
           <Reveal delay={0.1}>
             <div className="mt-5 flex flex-wrap gap-2">
               {f.roles.map((r) => (

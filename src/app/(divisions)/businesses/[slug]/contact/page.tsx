@@ -6,7 +6,7 @@ import { BookingForm } from "@/components/division/BookingForm";
 import { COMPANY } from "@/config/company";
 import { ContactForm } from "@/components/ContactForm";
 import { Accent, DivisionHero, loadDivision } from "@/components/division/shared";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Stagger, StaggerItem } from "@/components/motion";
 
 type P = { params: Promise<{ slug: string }> };
 
@@ -32,7 +32,7 @@ export default async function DivisionContact({ params }: P) {
         actions={false}
       />
 
-      <section className="relative z-10 -mt-16 pb-28">
+      <section className="relative z-10 pb-28 pt-8 lg:-mt-16 lg:pt-0">
         <div className="container-x grid grid-cols-1 gap-8 lg:grid-cols-12">
           <Stagger className="space-y-4 lg:col-span-4">
             <StaggerItem>
@@ -81,9 +81,9 @@ export default async function DivisionContact({ params }: P) {
               </div>
             </StaggerItem>
           </Stagger>
-          <Reveal delay={0.15} className="lg:col-span-8">
+          <div className="order-first lg:order-none lg:col-span-8">
             {BOOKING_FORM_SLUGS.includes(d.slug) ? <BookingForm d={d} /> : <ContactForm defaultDivision={d.name} />}
-          </Reveal>
+          </div>
         </div>
       </section>
     </>

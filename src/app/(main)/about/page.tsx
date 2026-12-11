@@ -99,7 +99,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-7">
             <Eyebrow>Executive Leadership</Eyebrow>
-            <SplitText as="h2" className="mt-6 font-heading font-medium leading-[1] text-5xl text-navy sm:text-6xl" text={COMPANY.ceo.name} />
+            <SplitText as="h2" className="mt-6 font-heading font-medium leading-[1] text-[2.4rem] text-navy sm:text-6xl" text={COMPANY.ceo.name} />
             <Reveal delay={0.2}>
               <p className="mt-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold-muted">
                 {COMPANY.ceo.title} · {COMPANY.legalName}

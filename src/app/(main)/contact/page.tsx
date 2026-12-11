@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
-import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Stagger, StaggerItem } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -70,9 +70,9 @@ export default function ContactPage() {
               </a>
             </StaggerItem>
           </Stagger>
-          <Reveal delay={0.15} className="lg:col-span-8">
+          <div className="lg:col-span-8">
             <ContactForm />
-          </Reveal>
+          </div>
         </div>
       </section>
     </>
