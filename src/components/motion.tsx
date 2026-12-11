@@ -159,7 +159,7 @@ export function SplitText({
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <Reveal direction="none" duration={0.6} className={className}>
-      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--eyebrow,#D9620A)]">
+      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--eyebrow,#9A7B3F)]">
         <motion.span
           className="h-px bg-current"
           initial={{ width: 0 }}
@@ -214,15 +214,26 @@ export function ImageReveal({ children, className, radius = 28 }: { children: Re
 
 export function Counter({ to, suffix = "", className }: { to: number; suffix?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { amount: 0.6 });
-  const [val, setVal] = useState(0);
+  const inView = useInView(ref, { amount: 0.6, once: true });
+  // Server render / no-JS shows the real value; the count-up only runs client-side for counters still off-screen.
+  const [val, setVal] = useState(to);
+  const armed = useRef(false);
   useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, { duration: 1.8, ease: EASE, onUpdate: (v) => setVal(Math.round(v)) });
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top > window.innerHeight) {
+      armed.current = true;
+      setVal(0);
+    }
+  }, []);
+  useEffect(() => {
+    if (!inView || !armed.current) return;
+    const c = animate(0, to, { duration: 1.6, ease: EASE, onUpdate: (v) => setVal(Math.round(v)) });
     return () => c.stop();
   }, [inView, to]);
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={className} aria-label={`${to}${suffix}`}>
       {val}
       {suffix}
     </span>

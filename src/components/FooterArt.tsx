@@ -28,17 +28,17 @@ export function FooterArt() {
           <stop offset="1" stopColor="#2E8BEA" />
         </linearGradient>
         <linearGradient id="fa-orange" x1="0" x2="1">
-          <stop offset="0" stopColor="#FFB347" />
-          <stop offset="0.5" stopColor="#F7931E" />
-          <stop offset="1" stopColor="#E8590C" />
+          <stop offset="0" stopColor="#E6D3A3" />
+          <stop offset="0.5" stopColor="#C9A961" />
+          <stop offset="1" stopColor="#9A7B3F" />
         </linearGradient>
         <linearGradient id="fa-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0A1A3A" stopOpacity="0.55" />
           <stop offset="1" stopColor="#050B1E" />
         </linearGradient>
         <linearGradient id="fa-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffffff" stopOpacity="1" />
-          <stop offset="0.45" stopColor="#ffffff" stopOpacity="0" />
+          <stop offset="0" stopColor="#F7F3EA" stopOpacity="1" />
+          <stop offset="0.45" stopColor="#F7F3EA" stopOpacity="0" />
         </linearGradient>
         <pattern id="fa-win" width="10" height="14" patternUnits="userSpaceOnUse">
           <rect x="3" y="4" width="3" height="5" fill="#FFD08A" opacity="0.55" />
@@ -69,14 +69,14 @@ export function FooterArt() {
 
       {/* connection arcs between hubs */}
       <g fill="none" strokeDasharray="4 7" strokeWidth="1.6">
-        <path d="M200 200 Q 520 40 830 100" stroke="#F7931E" opacity="0.8" />
+        <path d="M200 200 Q 520 40 830 100" stroke="#C9A961" opacity="0.8" />
         <path d="M830 100 Q 1060 10 1290 310" stroke="#2E8BEA" opacity="0.8" />
-        <path d="M318 160 Q 700 -10 1115 150" stroke="#FFB347" opacity="0.6" />
+        <path d="M318 160 Q 700 -10 1115 150" stroke="#E6D3A3" opacity="0.6" />
       </g>
       {[[200, 200], [830, 100], [1290, 310], [318, 160], [1115, 150]].map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="10" fill={i % 2 ? "#2E8BEA" : "#F7931E"} opacity="0.25" />
-          <circle cx={x} cy={y} r="4" fill={i % 2 ? "#2E8BEA" : "#F7931E"} />
+          <circle cx={x} cy={y} r="10" fill={i % 2 ? "#2E8BEA" : "#C9A961"} opacity="0.25" />
+          <circle cx={x} cy={y} r="4" fill={i % 2 ? "#2E8BEA" : "#C9A961"} />
         </g>
       ))}
 

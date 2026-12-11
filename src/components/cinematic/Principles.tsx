@@ -31,7 +31,7 @@ const ITEMS = [
 function Mark() {
   return (
     <span className="relative inline-block h-6 w-6 shrink-0" aria-hidden>
-      <span className="absolute left-0 top-0 h-[70%] w-[70%] rounded-[3px] bg-[#F7931E]" />
+      <span className="absolute left-0 top-0 h-[70%] w-[70%] rounded-[3px] bg-[#C9A961]" />
       <span className="absolute bottom-0 right-0 h-[75%] w-[75%] rounded-[3px] bg-[#1565C0] mix-blend-multiply" />
     </span>
   );

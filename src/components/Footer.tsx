@@ -32,7 +32,7 @@ function Social({ href, label, children }: { href: string; label: string; childr
       href={href}
       aria-label={label}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-ink text-ink transition-all duration-300 hover:-translate-y-1 hover:border-[#F7931E] hover:bg-[#F7931E] hover:text-white"
+      className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-ink text-ink transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A961] hover:bg-[#C9A961] hover:text-white"
     >
       {children}
     </a>
@@ -42,7 +42,7 @@ function Social({ href, label, children }: { href: string; label: string; childr
 function LinkCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
   return (
     <div className="text-center sm:text-left">
-      <h3 className="font-serif text-lg italic text-[#E8590C]">{title}</h3>
+      <h3 className="font-serif text-lg italic text-[#9A7B3F]">{title}</h3>
       <ul className="mt-4 space-y-2.5 text-sm text-ink/75">
         {links.map((l) => (
           <li key={l.href + l.label}>
@@ -60,7 +60,7 @@ export function Footer() {
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.offices[0])}`;
 
   return (
-    <footer className="relative overflow-hidden bg-white text-ink">
+    <footer className="relative overflow-hidden bg-ivory text-ink">
       <div className="bg-shine h-[3px] w-full" />
 
       {/* Brand + contact, centred */}
@@ -72,7 +72,7 @@ export function Footer() {
         <div className="mx-auto mt-6 max-w-xl space-y-1.5 text-sm leading-relaxed text-ink/75">
           {COMPANY.offices.map((o) => (
             <p key={o} className="flex items-center justify-center gap-2">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F7931E]" /> {o}
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C9A961]" /> {o}
             </p>
           ))}
           <p>
@@ -105,7 +105,7 @@ export function Footer() {
             key={b.slug}
             href={getBusinessHref(b)}
             aria-label={b.name}
-            className="group relative flex h-20 items-center justify-center rounded-2xl border border-ink/10 bg-white px-4 shadow-[0_12px_30px_-20px_rgba(5,11,30,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F7931E]/50"
+            className="group relative flex h-20 items-center justify-center rounded-2xl border border-ink/10 bg-white px-4 shadow-[0_12px_30px_-20px_rgba(6,14,34,0.45)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C9A961]/50"
           >
             <span className="relative block h-full w-full">
               <Image src={b.brandLogo} alt={b.name} fill sizes="(min-width:640px) 22vw, 45vw" className="object-contain py-2" />
@@ -151,7 +151,7 @@ export function Footer() {
         <div className="container-x flex flex-col items-center gap-4 py-5 text-center text-xs md:flex-row md:justify-between md:text-left">
           <p>
             © {year} {COMPANY.legalName} All rights reserved. ·{" "}
-            <a href={COMPANY.developerCredit.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#F7931E]">
+            <a href={COMPANY.developerCredit.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#C9A961]">
               {COMPANY.developerCredit.label}
             </a>
           </p>

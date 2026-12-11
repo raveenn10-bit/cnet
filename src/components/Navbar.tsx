@@ -74,20 +74,34 @@ export function Navbar() {
                 {l.href === "/businesses" && <ChevronDown className="relative h-3 w-3 transition-transform group-hover/dd:rotate-180" />}
               </Link>
               {l.href === "/businesses" && (
-                <div className="invisible absolute left-1/2 top-full w-[560px] -translate-x-1/2 pt-4 opacity-0 transition-all duration-300 group-hover/dd:visible group-hover/dd:opacity-100">
-                  <div className="grid grid-cols-2 gap-2 rounded-3xl border border-white/10 bg-ink/95 p-3 shadow-2xl backdrop-blur-xl">
-                    {BUSINESS_DIVISIONS.map((b) => (
-                      <Link key={b.slug} href={getBusinessHref(b)} className="group/item flex items-center gap-3 rounded-2xl p-3 transition-colors hover:bg-white/[0.07]">
-                        <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-xl bg-white p-1">
-                          <Image src={b.brandLogo} alt="" fill sizes="64px" className="object-contain p-1" />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="block text-sm font-semibold text-white">{b.name}</span>
-                          <span className="block truncate text-[11px] text-white/50">{b.industry}</span>
-                        </span>
-                        <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-white/40 transition group-hover/item:text-white" />
+                <div className="invisible fixed inset-x-0 top-[68px] pt-3 opacity-0 transition-all duration-300 group-hover/dd:visible group-hover/dd:opacity-100 group-focus-within/dd:visible group-focus-within/dd:opacity-100">
+                  <div className="mx-auto grid max-w-6xl grid-cols-12 gap-6 rounded-[28px] border border-white/10 bg-ink/95 p-6 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+                    <div className="col-span-3 flex flex-col justify-between border-r border-white/10 pr-6">
+                      <div>
+                        <p className="label-idx text-champagne">Our Companies</p>
+                        <p className="mt-4 font-heading text-xl font-semibold leading-snug text-white">Four specialist businesses, one group standard.</p>
+                      </div>
+                      <Link href="/businesses" className="mt-6 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-champagne hover:gap-3">
+                        View all <ArrowUpRight className="h-3.5 w-3.5" />
                       </Link>
-                    ))}
+                    </div>
+                    <div className="col-span-9 grid grid-cols-4 gap-4">
+                      {BUSINESS_DIVISIONS.map((b) => (
+                        <Link key={b.slug} href={getBusinessHref(b)} className="group/item block">
+                          <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl">
+                            <Image src={b.coverImage} alt="" fill sizes="220px" className="object-cover transition-transform duration-700 group-hover/item:scale-105" />
+                            <span className="absolute inset-0 bg-gradient-to-t from-ink/80 to-transparent" />
+                            <span className="absolute bottom-2 left-2 rounded-lg bg-white p-1">
+                              <span className="relative block h-7 w-14">
+                                <Image src={b.brandLogo} alt="" fill sizes="56px" className="object-contain" />
+                              </span>
+                            </span>
+                          </span>
+                          <span className="mt-3 block text-sm font-semibold leading-snug text-white group-hover/item:text-champagne">{b.name}</span>
+                          <span className="mt-1 block text-[11px] leading-snug text-white/50">{b.industry}</span>
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               )}

@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --font-display: "Cormorant Garamond";
-    --font-body: "Montserrat Variable";
+    --font-display: "Manrope Variable";
+    --font-body: "Inter Variable";
   }
   html {
     background-color: #F8FAFC;
@@ -19,11 +19,11 @@
     scroll-behavior: auto !important;
   }
   ::selection {
-    background: #F7931E;
-    color: #040B1D;
+    background: #C9A961;
+    color: #060E22;
   }
   :focus-visible {
-    outline: 2px solid #2E8BEA;
+    outline: 2px solid #C9A961;
     outline-offset: 3px;
   }
 
@@ -44,7 +44,7 @@
     @apply font-heading font-semibold leading-[0.98] tracking-[-0.02em];
   }
   .btn-gold {
-    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(247,147,30,0.65)];
+    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(201,169,97,0.55)];
   }
   .btn-ghost {
     @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all duration-300 hover:border-gold hover:bg-white/10 hover:text-gold;
@@ -115,11 +115,11 @@
 .cta-primary {
   border-radius: 9999px;
   display: inline-flex; align-items: center; gap: 0.9rem; min-height: 54px;
-  padding: 0 1.75rem; background: #F7931E; color: #050C18;
+  padding: 0 1.75rem; background: #C9A961; color: #060E22;
   font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
   transition: background 0.4s, gap 0.4s, transform 0.4s; cursor: pointer;
 }
-.cta-primary:hover { background: #FFB347; gap: 1.4rem; }
+.cta-primary:hover { background: #E6D3A3; gap: 1.4rem; }
 .cta-outline {
   border-radius: 9999px;
   display: inline-flex; align-items: center; gap: 0.9rem; min-height: 54px;
@@ -127,12 +127,12 @@
   font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
   transition: border-color 0.4s, background 0.4s, gap 0.4s; cursor: pointer;
 }
-.cta-outline:hover { border-color: #F7931E; background: rgba(247,147,30,0.08); gap: 1.4rem; }
+.cta-outline:hover { border-color: #C9A961; background: rgba(201,169,97,0.08); gap: 1.4rem; }
 .cta-outline-dark { color: #050C18; border-color: rgba(5,12,24,0.3); }
-.cta-outline-dark:hover { border-color: #D9620A; background: rgba(247,147,30,0.1); }
+.cta-outline-dark:hover { border-color: #9A7B3F; background: rgba(201,169,97,0.1); }
 
 .label-idx {
-  font-family: "Poppins", system-ui, sans-serif;
+  font-family: "Manrope Variable", system-ui, sans-serif;
   font-size: 10.5px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600;
 }
 .hairline { height: 1px; background: currentColor; opacity: 0.15; }
@@ -142,7 +142,7 @@
 
 /* ============ Blue × Orange shine palette ============ */
 :root {
-  --bo-grad: linear-gradient(110deg, #1565C0 0%, #2E8BEA 22%, #7EC8FF 34%, #FF8A1F 52%, #F7931E 66%, #FFB347 76%, #2E8BEA 90%, #1565C0 100%);
+  --bo-grad: linear-gradient(110deg, #9A7B3F 0%, #C9A961 25%, #F1E3BC 45%, #C9A961 60%, #8C6F37 80%, #C9A961 100%);
 }
 @keyframes bo-flow { to { background-position: 250% 50%; } }
 @keyframes bo-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
@@ -154,7 +154,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: bo-flow 6s linear infinite;
+  animation: bo-flow 14s linear infinite;
 }
 .bg-shine {
   background: var(--bo-grad);
@@ -175,17 +175,7 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
 }
-.cta-primary {
-  background: linear-gradient(110deg, #F7931E, #FF6A00 40%, #FFB347 60%, #F7931E) !important;
-  background-size: 250% 100% !important;
-  animation: bo-flow 5s linear infinite;
-  color: #040B1D;
-}
-.btn-gold {
-  background: linear-gradient(110deg, #F7931E, #FF6A00 40%, #FFB347 60%, #F7931E) !important;
-  background-size: 250% 100% !important;
-  animation: bo-flow 5s linear infinite;
-}
+
 .glow-blue { box-shadow: 0 30px 80px -30px rgba(21,101,192,0.7); }
 .glow-orange { box-shadow: 0 30px 80px -30px rgba(247,147,30,0.6); }
 
@@ -198,11 +188,11 @@
 .wa-pulse::after { animation-delay: 1.1s; }
 
 /* Per-site typography: each site has its own display face */
-.site-charleston { --font-display: "Cormorant Garamond"; --font-body: "Poppins"; }
-.site-futuremind { --font-display: "Poppins"; --font-body: "Montserrat Variable"; }
-.site-travel { --font-display: "Oswald"; --font-body: "Poppins"; }
+.site-charleston { --font-display: "Cormorant Garamond"; --font-body: "Inter Variable"; }
+.site-futuremind { --font-display: "Manrope Variable"; --font-body: "Inter Variable"; }
+.site-travel { --font-display: "Oswald"; --font-body: "Inter Variable"; }
 .site-travel h1, .site-travel h2 { text-transform: uppercase; letter-spacing: 0.005em; }
-.site-engineering { --font-display: "Oswald"; --font-body: "Montserrat Variable"; }
+.site-engineering { --font-display: "Manrope Variable"; --font-body: "Inter Variable"; }
 .site-engineering h1, .site-engineering h2 { text-transform: uppercase; }
 /* Poppins headlines read heavier: tighten for clean look */
 :where(h1,h2) { font-weight: 600; }
@@ -210,7 +200,7 @@
 
 /* Blue ×3 + Orange ×3 side-by-side brand gradient */
 .bg-bo6 {
-  background-image: linear-gradient(100deg, #0B3D91 0%, #1565C0 22%, #2E8BEA 42%, #FFB347 58%, #F7931E 78%, #E8590C 100%);
+  background-image: linear-gradient(115deg, #060E22 0%, #0C1B3A 55%, #13284F 100%);
 }
 .blob-a { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
 .blob-b { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }
@@ -218,7 +208,7 @@
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .floaty { animation: floaty 5s ease-in-out infinite; }
 
-@media (max-width: 1023px) { .bg-bo6 { background-image: linear-gradient(170deg, #0B3D91 0%, #1565C0 25%, #2E8BEA 45%, #FFB347 62%, #F7931E 80%, #E8590C 100%); } }
+
 
 /* Guard against any stray horizontal scroll on small screens */
 html,
@@ -226,6 +216,28 @@ body {
   overflow-x: clip;
 }
 
-/* Main group site typography: serif display headings, tighter tracking, buttons in Poppins */
-:where(h1, h2) { letter-spacing: -0.01em; }
-.cta-primary, .cta-outline, nav a, button { font-family: "Poppins", system-ui, sans-serif; }
+/* Typography: Manrope display, Inter text */
+:where(h1, h2) { letter-spacing: -0.03em; font-weight: 600; }
+.site-charleston :where(h1, h2) { letter-spacing: -0.005em; }
+.site-engineering :where(h1, h2) { font-weight: 300; letter-spacing: 0.02em; }
+.site-futuremind :where(h1, h2) { font-weight: 500; letter-spacing: -0.02em; }
+.cta-primary, .cta-outline, nav a { font-family: "Manrope Variable", system-ui, sans-serif; }
+body { font-feature-settings: "ss01", "cv11"; }
+
+/* ===== Subsidiary identities ===== */
+/* Engineering: architectural — blueprint grid, upright accents, wide light caps */
+.site-engineering .italic { font-style: normal; }
+.site-engineering .division-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 85%); mask-image: linear-gradient(180deg, #000 0%, transparent 85%);
+}
+.site-engineering .division-hero > .container-x { z-index: 2; }
+/* Future Mind: calm healthcare — softer weight and line-height */
+.site-futuremind h1 { font-weight: 400; }
+.site-futuremind :where(h2, h3) { line-height: 1.12; }
+/* Charleston: British academic — serif display, restrained letterforms */
+.site-charleston .label-idx, .site-charleston nav a { letter-spacing: 0.24em; }
+/* Travel: cinematic condensed display */
+.site-travel h1 { letter-spacing: 0.01em; }

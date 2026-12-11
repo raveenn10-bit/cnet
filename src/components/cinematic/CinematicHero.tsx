@@ -39,7 +39,7 @@ const SLIDES: Slide[] = [
     video: "https://assets.mixkit.co/videos/41541/41541-720.mp4",
     cta: { label: "Our Portfolio", href: "/businesses" },
     cta2: { label: "Partner With Us", href: "/contact" },
-    accent: "#F7931E",
+    accent: "#C9A961",
   },
   ...BUSINESS_DIVISIONS.map((b) => ({
     key: b.slug,

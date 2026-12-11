@@ -39,7 +39,7 @@ export function DivisionHero({
 }) {
   return (
     <section
-      className={`relative flex items-end overflow-hidden pb-14 pt-36 text-white sm:pb-16 ${full ? "min-h-[100svh]" : "min-h-[82vh]"}`}
+      className={`division-hero relative flex items-end overflow-hidden pb-14 pt-36 text-white sm:pb-16 ${full ? "min-h-[100svh]" : "min-h-[82vh]"}`}
       style={grad(d)}
     >
       <LetterboxMedia>

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Mail, Phone, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
+import { BUSINESS_DIVISIONS, divisionWhatsAppUrl, getDivisionContact } from "@/config/businesses";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
-import { Stagger, StaggerItem } from "@/components/motion";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -18,60 +20,77 @@ export default function ContactPage() {
       <PageHero
         index="05"
         eyebrow="Enquiries & Partnerships"
-        lines={["Let's start", <span key="c" className="italic text-gold-gradient">a conversation.</span>]}
+        lines={["Let's start", <span key="c" className="text-gold-gradient">a conversation.</span>]}
         intro="Reach our corporate office, or connect directly with any of our four business divisions. We respond to every enquiry personally."
         image="/images/corporate-1.webp"
       />
 
-      <section className="relative z-10 -mt-16 pb-28">
+      <section className="relative z-10 bg-ivory pb-24 pt-14 lg:-mt-16 lg:pt-0">
         <div className="container-x grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <Stagger className="space-y-4 lg:col-span-4">
-            <StaggerItem>
-              <a href={`mailto:${COMPANY.email}`} className="group flex cursor-pointer items-start gap-4 rounded-2xl bg-navy p-6 text-white shadow-editorial transition-transform hover:-translate-y-1">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold text-navy"><Mail className="h-5 w-5" /></span>
-                <span>
-                  <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-gold">Email</span>
-                  <span className="mt-1 block break-all text-sm">{COMPANY.email}</span>
-                </span>
-              </a>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-editorial">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted">Phone</span>
-                <ul className="mt-3 space-y-3 text-sm text-navy">
-                  {COMPANY.phones.map((p) => (
-                    <li key={p.href}>
-                      <a href={p.href} className="flex items-center gap-3 hover:text-gold-muted">
-                        <Phone className="h-4 w-4 text-gold-muted" /> {p.display}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="rounded-2xl border border-navy/10 bg-white p-6 shadow-editorial">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted">Offices</span>
-                <ul className="mt-3 space-y-3 text-sm text-slate-700">
-                  {COMPANY.offices.map((o) => (
-                    <li key={o} className="flex items-start gap-3"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-muted" /> {o}</li>
-                  ))}
-                </ul>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
+          <aside className="order-last lg:order-none lg:col-span-4">
+            <div className="rounded-[24px] bg-ink p-7 text-white shadow-editorial">
+              <p className="label-idx text-champagne">Corporate Office</p>
+              <ul className="mt-6 space-y-4 text-sm">
+                {COMPANY.offices.map((o) => (
+                  <li key={o} className="flex items-start gap-3 text-white/80"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-champagne" /> {o}</li>
+                ))}
+                {COMPANY.phones.map((p) => (
+                  <li key={p.href}>
+                    <a href={p.href} className="flex items-center gap-3 text-white/80 hover:text-champagne"><Phone className="h-4 w-4 text-champagne" /> {p.display}</a>
+                  </li>
+                ))}
+                <li>
+                  <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-3 break-all text-white/80 hover:text-champagne"><Mail className="mt-0.5 h-4 w-4 shrink-0 text-champagne" /> {COMPANY.email}</a>
+                </li>
+              </ul>
               <a
                 href={buildWhatsAppUrl("Hello C.NET Holdings, I would like to make an enquiry.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[56px] cursor-pointer items-center justify-center gap-2 rounded-2xl bg-[#1F9D55] px-6 text-sm font-semibold text-white transition-transform hover:-translate-y-1"
+                className="mt-7 flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#1F9D55] px-6 text-sm font-semibold text-white transition hover:bg-[#178a49]"
               >
                 <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
               </a>
-            </StaggerItem>
-          </Stagger>
+            </div>
+          </aside>
           <div className="lg:col-span-8">
             <ContactForm />
+          </div>
+        </div>
+
+        {/* Company directory */}
+        <div className="container-x mt-20">
+          <p className="label-idx text-champagne-dark">Company Directory</p>
+          <h2 className="mt-4 font-heading text-3xl font-semibold text-ink sm:text-4xl">Contact a company directly</h2>
+          <div className="mt-10 divide-y divide-ink/10 border-y border-ink/10">
+            {BUSINESS_DIVISIONS.map((d) => {
+              const ct = getDivisionContact(d);
+              return (
+                <div key={d.slug} className="grid grid-cols-1 items-center gap-5 py-6 md:grid-cols-12">
+                  <div className="flex items-center gap-4 md:col-span-5">
+                    <span className="relative h-12 w-20 shrink-0 rounded-xl border border-ink/10 bg-white">
+                      <Image src={d.brandLogo} alt="" fill sizes="80px" className="object-contain p-1" />
+                    </span>
+                    <span>
+                      <span className="block font-heading text-base font-semibold text-ink">{d.name}</span>
+                      <span className="block text-xs text-ink/55">{d.industry}</span>
+                    </span>
+                  </div>
+                  <div className="space-y-1 text-sm text-ink/70 md:col-span-4">
+                    <a href={ct.phones[0].href} className="flex items-center gap-2 hover:text-ink"><Phone className="h-3.5 w-3.5 text-champagne-dark" /> {ct.phones[0].display}</a>
+                    <a href={`mailto:${ct.email}`} className="flex items-center gap-2 break-all hover:text-ink"><Mail className="h-3.5 w-3.5 text-champagne-dark" /> {ct.email}</a>
+                  </div>
+                  <div className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
+                    <a href={divisionWhatsAppUrl(d)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${d.name}`} className="inline-flex h-10 items-center gap-2 rounded-full bg-[#1F9D55] px-4 text-xs font-semibold text-white">
+                      <MessageCircle className="h-4 w-4" /> WhatsApp
+                    </a>
+                    <Link href={`${d.internalPath}/contact`} className="inline-flex h-10 items-center gap-1.5 rounded-full border border-ink/20 px-4 text-xs font-semibold text-ink hover:border-champagne-dark">
+                      Enquire <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
