@@ -28,7 +28,7 @@ export function CinematicHero() {
   ];
 
   return (
-    <section ref={ref} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-ink text-white">
+    <section ref={ref} className="relative min-h-[100svh] overflow-hidden bg-ink text-white lg:h-[100svh] lg:min-h-[640px]">
       {/* Letterbox reveal */}
       <motion.div
         className="absolute inset-0"
@@ -74,7 +74,7 @@ export function CinematicHero() {
         </div>
       </div>
 
-      <motion.div style={reduce ? undefined : { opacity: fade }} className="relative flex h-full flex-col justify-end">
+      <motion.div style={reduce ? undefined : { opacity: fade }} className="relative flex min-h-[100svh] flex-col justify-end pt-28 lg:h-full lg:min-h-0 lg:pt-0">
         <div className="container-x pb-10 sm:pb-14">
           <motion.p
             className="label-idx flex items-center gap-4 text-champagne"
@@ -86,7 +86,7 @@ export function CinematicHero() {
             A Diversified International Holding Company
           </motion.p>
 
-          <h1 className="mt-7 font-heading text-[2.9rem] font-medium leading-[0.95] tracking-[-0.02em] sm:text-7xl lg:text-[7.4rem]">
+          <h1 className="mt-7 font-heading text-[2.55rem] font-medium leading-[0.95] tracking-[-0.02em] sm:text-7xl lg:text-[7.4rem]">
             {lines.map((l, i) => (
               <span key={i} className="block overflow-hidden pb-[0.08em]">
                 <motion.span
