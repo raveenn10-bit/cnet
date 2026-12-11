@@ -49,7 +49,7 @@ export function BookCarousel({ books, accent, highlight }: { books: Book[]; acce
     <div
       className="relative overflow-hidden rounded-[28px] py-6"
       style={{
-        backgroundColor: "#06102A",
+        backgroundColor: "#10243D",
         backgroundImage: `repeating-linear-gradient(90deg, rgba(120,170,255,0.10) 0 1px, transparent 1px 7px), radial-gradient(ellipse at 50% 0%, ${accent}66, transparent 60%), radial-gradient(ellipse at 50% 110%, ${accent}55, transparent 55%)`,
       }}
       onMouseEnter={() => (paused.current = true)}

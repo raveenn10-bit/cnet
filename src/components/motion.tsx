@@ -159,7 +159,7 @@ export function SplitText({
 export function Eyebrow({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
     <Reveal direction="none" duration={0.6} className={className}>
-      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--eyebrow,#9A7B3F)]">
+      <span className="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-[var(--eyebrow,#C25A00)]">
         <motion.span
           className="h-px bg-current"
           initial={{ width: 0 }}

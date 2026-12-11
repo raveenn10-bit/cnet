@@ -23,25 +23,25 @@ export function FooterArt() {
     <svg viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" className="block h-[260px] w-full sm:h-[360px] lg:h-[440px]" aria-hidden>
       <defs>
         <linearGradient id="fa-blue" x1="0" x2="1">
-          <stop offset="0" stopColor="#0B3D91" />
-          <stop offset="0.55" stopColor="#1565C0" />
-          <stop offset="1" stopColor="#2E8BEA" />
+          <stop offset="0" stopColor="#071D49" />
+          <stop offset="0.55" stopColor="#0057B8" />
+          <stop offset="1" stopColor="#3A86D9" />
         </linearGradient>
         <linearGradient id="fa-orange" x1="0" x2="1">
-          <stop offset="0" stopColor="#E6D3A3" />
-          <stop offset="0.5" stopColor="#C9A961" />
-          <stop offset="1" stopColor="#9A7B3F" />
+          <stop offset="0" stopColor="#FFAB40" />
+          <stop offset="0.5" stopColor="#FF7900" />
+          <stop offset="1" stopColor="#C25A00" />
         </linearGradient>
         <linearGradient id="fa-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#0A1A3A" stopOpacity="0.55" />
-          <stop offset="1" stopColor="#050B1E" />
+          <stop offset="0" stopColor="#0A2A66" stopOpacity="0.55" />
+          <stop offset="1" stopColor="#071D49" />
         </linearGradient>
         <linearGradient id="fa-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#F7F3EA" stopOpacity="1" />
-          <stop offset="0.45" stopColor="#F7F3EA" stopOpacity="0" />
+          <stop offset="0" stopColor="#F2F6FC" stopOpacity="1" />
+          <stop offset="0.45" stopColor="#F2F6FC" stopOpacity="0" />
         </linearGradient>
         <pattern id="fa-win" width="10" height="14" patternUnits="userSpaceOnUse">
-          <rect x="3" y="4" width="3" height="5" fill="#FFD08A" opacity="0.55" />
+          <rect x="3" y="4" width="3" height="5" fill="#FFAB40" opacity="0.55" />
         </pattern>
       </defs>
 
@@ -53,7 +53,7 @@ export function FooterArt() {
       {/* far skyline (lighter, for depth) */}
       <g opacity="0.35">
         {far.map(([x, w, h], i) => (
-          <rect key={i} x={x} y={460 - h} width={w} height={h} rx="2" fill="#1565C0" />
+          <rect key={i} x={x} y={460 - h} width={w} height={h} rx="2" fill="#0057B8" />
         ))}
       </g>
       {/* near skyline */}
@@ -62,26 +62,26 @@ export function FooterArt() {
           <g key={i}>
             <rect x={x} y={460 - h} width={w} height={h} rx="2" fill="url(#fa-sky)" />
             <rect x={x} y={460 - h} width={w} height={h} fill="url(#fa-win)" opacity={i % 3 === 0 ? 0.8 : 0.35} />
-            {i % 4 === 1 && <rect x={x + w / 2 - 1} y={460 - h - 16} width="2" height="16" fill="#0A1A3A" />}
+            {i % 4 === 1 && <rect x={x + w / 2 - 1} y={460 - h - 16} width="2" height="16" fill="#0A2A66" />}
           </g>
         ))}
       </g>
 
       {/* connection arcs between hubs */}
       <g fill="none" strokeDasharray="4 7" strokeWidth="1.6">
-        <path d="M200 200 Q 520 40 830 100" stroke="#C9A961" opacity="0.8" />
-        <path d="M830 100 Q 1060 10 1290 310" stroke="#2E8BEA" opacity="0.8" />
-        <path d="M318 160 Q 700 -10 1115 150" stroke="#E6D3A3" opacity="0.6" />
+        <path d="M200 200 Q 520 40 830 100" stroke="#FF7900" opacity="0.8" />
+        <path d="M830 100 Q 1060 10 1290 310" stroke="#3A86D9" opacity="0.8" />
+        <path d="M318 160 Q 700 -10 1115 150" stroke="#FFAB40" opacity="0.6" />
       </g>
       {[[200, 200], [830, 100], [1290, 310], [318, 160], [1115, 150]].map(([x, y], i) => (
         <g key={i}>
-          <circle cx={x} cy={y} r="10" fill={i % 2 ? "#2E8BEA" : "#C9A961"} opacity="0.25" />
-          <circle cx={x} cy={y} r="4" fill={i % 2 ? "#2E8BEA" : "#C9A961"} />
+          <circle cx={x} cy={y} r="10" fill={i % 2 ? "#3A86D9" : "#FF7900"} opacity="0.25" />
+          <circle cx={x} cy={y} r="4" fill={i % 2 ? "#3A86D9" : "#FF7900"} />
         </g>
       ))}
 
       {/* plane */}
-      <path d="M1000 60 l26 6 l10 -10 l4 2 l-6 12 l18 4 l-2 4 l-18 -2 l-6 12 l-4 0 l2 -14 l-24 -6 z" fill="#0B3D91" opacity="0.8" />
+      <path d="M1000 60 l26 6 l10 -10 l4 2 l-6 12 l18 4 l-2 4 l-18 -2 l-6 12 l-4 0 l2 -14 l-24 -6 z" fill="#071D49" opacity="0.8" />
 
       {/* fade into the white footer above */}
       <rect x="0" y="0" width="1440" height="460" fill="url(#fa-fade)" />

@@ -6,23 +6,23 @@ import { AnimatePresence, motion } from "framer-motion";
 import { BadgeCheck, BookOpenCheck, Calculator, FlaskConical, Globe2, GraduationCap, Laptop, Users, X } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "../motion";
 
-const NAVY = "#0A1F5C";
-const GOLD = "#C9962B";
-const PINK = "#E6337A";
+const NAVY = "#10243D";
+const GOLD = "#C5A46D";
+const PINK = "#78283B";
 const hand = { fontFamily: '"Caveat", cursive' } as const;
 const serif = { fontFamily: '"Cormorant Garamond", Georgia, serif' } as const;
 
 const PROGRAMMES = [
   {
     icon: GraduationCap,
-    color: "#1E4FB8",
+    color: "#78283B",
     title: "Grade 1 – O/L Classes",
     sub: "Edexcel & Cambridge",
     items: ["Maths", "Science", "English", "ICT", "Biology", "Geography"],
   },
   {
     icon: FlaskConical,
-    color: "#2E9B57",
+    color: "#10243D",
     title: "IGCSE / 9-1 Sciences",
     sub: "2027 / 2028 O/L",
     items: ["Biology", "Chemistry", "Physics", "Individual or small group"],
@@ -57,10 +57,10 @@ export function Admissions() {
   const wa = `https://wa.me/94760069669?text=${encodeURIComponent("Hello Charleston British Academy, I would like to join a class / book the free trial class.")}`;
 
   return (
-    <section id="admissions" className="relative overflow-hidden py-28" style={{ background: "linear-gradient(180deg, #FFFBF2 0%, #F4F7FF 100%)" }}>
+    <section id="admissions" className="relative overflow-hidden py-28" style={{ background: "linear-gradient(180deg, #F8F5EF 0%, #FFFFFF 100%)" }}>
       {/* soft brush strokes */}
-      <div className="pointer-events-none absolute -left-24 top-20 h-40 w-96 -rotate-6 rounded-full opacity-40" style={{ background: "#FFE27A" }} aria-hidden />
-      <div className="pointer-events-none absolute -right-24 bottom-32 h-36 w-96 rotate-6 rounded-full opacity-25" style={{ background: "#FF9EC4" }} aria-hidden />
+      <div className="pointer-events-none absolute -left-24 top-20 h-40 w-96 -rotate-6 rounded-full opacity-40" style={{ background: "#D9C196" }} aria-hidden />
+      <div className="pointer-events-none absolute -right-24 bottom-32 h-36 w-96 rotate-6 rounded-full opacity-25" style={{ background: "#C5A46D" }} aria-hidden />
 
       <div className="container-x relative">
         {/* Header */}
@@ -78,7 +78,7 @@ export function Admissions() {
             </Reveal>
           </div>
           <Reveal className="lg:col-span-4 lg:text-right">
-            <span className="inline-block -rotate-3 rounded-2xl px-6 py-3 text-4xl font-bold shadow-lg" style={{ ...hand, background: "#FFD43B", color: NAVY }}>
+            <span className="inline-block -rotate-3 rounded-2xl px-6 py-3 text-4xl font-bold shadow-lg" style={{ ...hand, background: "#C5A46D", color: NAVY }}>
               Admission FREE!
             </span>
           </Reveal>
@@ -89,7 +89,7 @@ export function Admissions() {
           {HIGHLIGHTS.map((h) => (
             <StaggerItem key={h}>
               <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium shadow-sm" style={{ color: NAVY }}>
-                <BadgeCheck className="h-4 w-4" style={{ color: "#2E9B57" }} /> {h}
+                <BadgeCheck className="h-4 w-4" style={{ color: "#10243D" }} /> {h}
               </span>
             </StaggerItem>
           ))}
@@ -98,21 +98,21 @@ export function Admissions() {
         {/* Teacher + programmes */}
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
-            <div className="relative h-full overflow-hidden rounded-[28px] text-white shadow-[0_30px_60px_-25px_rgba(10,31,92,0.6)]" style={{ background: `linear-gradient(160deg, ${NAVY}, #1E4FB8)` }}>
+            <div className="relative h-full overflow-hidden rounded-[28px] text-white shadow-[0_30px_60px_-25px_rgba(10,31,92,0.6)]" style={{ background: `linear-gradient(160deg, ${NAVY}, #78283B)` }}>
               <div className="grid grid-cols-1 sm:grid-cols-5">
                 <div className="relative min-h-[360px] sm:col-span-2 sm:min-h-[320px]">
                   <Image src="/charleston/teacher-thirisha.webp" alt="Thirisha Wickramasinghe" fill sizes="220px" className="object-cover object-top" />
                 </div>
                 <div className="flex flex-col justify-between p-6 sm:col-span-3 sm:p-7">
                   <div>
-                    <p className="text-2xl" style={{ ...hand, color: "#FFD43B" }}>Meet your teacher</p>
+                    <p className="text-2xl" style={{ ...hand, color: "#C5A46D" }}>Meet your teacher</p>
                     <h3 className="mt-1 text-3xl font-semibold leading-tight" style={serif}>Thirisha Wickramasinghe</h3>
                     <p className="mt-2 text-xs text-white/70">IGCSE Biology &amp; Maths · Grade 1 – 10 · Edexcel &amp; Cambridge</p>
                   </div>
                   <ul className="mt-5 space-y-2 text-[13px] text-white/90">
                     {["Diploma in Teaching", "Diploma in Early Childhood Education", "Bachelor's Degree in Biology", "IGCSE Teacher Training Certificate"].map((q) => (
                       <li key={q} className="flex items-start gap-2">
-                        <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD43B]" /> {q}
+                        <BookOpenCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#C5A46D]" /> {q}
                       </li>
                     ))}
                   </ul>
@@ -152,12 +152,12 @@ export function Admissions() {
 
         {/* Trust strip */}
         <Reveal className="mt-6">
-          <div className="flex flex-col items-center justify-between gap-4 rounded-[24px] px-6 py-5 text-white sm:flex-row" style={{ background: `linear-gradient(90deg, ${NAVY}, #1E4FB8)` }}>
+          <div className="flex flex-col items-center justify-between gap-4 rounded-[24px] px-6 py-5 text-white sm:flex-row" style={{ background: `linear-gradient(90deg, ${NAVY}, #78283B)` }}>
             <p className="flex items-center gap-3 text-sm font-medium">
-              <Globe2 className="h-5 w-5 text-[#FFD43B]" /> Trusted by A* / A–9 achievers in Saudi Arabia, UAE, United Kingdom &amp; Sri Lanka
+              <Globe2 className="h-5 w-5 text-[#C5A46D]" /> Trusted by A* / A–9 achievers in Saudi Arabia, UAE, United Kingdom &amp; Sri Lanka
             </p>
             <p className="flex items-center gap-3 text-sm font-medium">
-              <Users className="h-5 w-5 text-[#FFD43B]" /> Female teacher from a leading international school, Colombo
+              <Users className="h-5 w-5 text-[#C5A46D]" /> Female teacher from a leading international school, Colombo
             </p>
           </div>
         </Reveal>

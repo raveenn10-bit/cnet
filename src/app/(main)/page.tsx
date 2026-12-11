@@ -91,7 +91,7 @@ export default function HomePage() {
           <Reveal className="lg:col-span-5">
             <div className="relative mx-auto max-w-sm lg:max-w-none">
               <div className="absolute -bottom-4 -right-4 h-full w-full rounded-[28px] border border-champagne/70" aria-hidden />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-gradient-to-b from-[#13284F] to-ink">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-gradient-to-b from-[#0057B8] to-ink">
                 <Image
                   src={COMPANY.ceo.portraitPath}
                   alt={`${COMPANY.ceo.name}, ${COMPANY.ceo.title}`}

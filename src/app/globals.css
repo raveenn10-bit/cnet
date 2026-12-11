@@ -8,8 +8,8 @@
     --font-body: "Inter Variable";
   }
   html {
-    background-color: #F8FAFC;
-    color: #101828;
+    background-color: #F2F6FC;
+    color: #071D49;
   }
   html.lenis,
   html.lenis body {
@@ -19,11 +19,11 @@
     scroll-behavior: auto !important;
   }
   ::selection {
-    background: #C9A961;
-    color: #060E22;
+    background: #FF7900;
+    color: #071D49;
   }
   :focus-visible {
-    outline: 2px solid #C9A961;
+    outline: 2px solid #FF7900;
     outline-offset: 3px;
   }
 
@@ -44,7 +44,7 @@
     @apply font-heading font-semibold leading-[0.98] tracking-[-0.02em];
   }
   .btn-gold {
-    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(201,169,97,0.55)];
+    @apply relative inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 text-xs font-semibold uppercase tracking-[0.2em] text-navy transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(255,121,0,0.55)];
   }
   .btn-ghost {
     @apply inline-flex min-h-[48px] cursor-pointer items-center justify-center gap-2 rounded-full border border-white/30 px-7 text-xs font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-md transition-all duration-300 hover:border-gold hover:bg-white/10 hover:text-gold;
@@ -61,7 +61,7 @@
 }
 
 .gold-hairline {
-  background: linear-gradient(90deg, #F7931E 0%, #1565C0 100%);
+  background: linear-gradient(90deg, #F7931E 0%, #0057B8 100%);
 }
 
 
@@ -115,11 +115,11 @@
 .cta-primary {
   border-radius: 9999px;
   display: inline-flex; align-items: center; gap: 0.9rem; min-height: 54px;
-  padding: 0 1.75rem; background: #C9A961; color: #060E22;
+  padding: 0 1.75rem; background: #FF7900; color: #071D49;
   font-size: 11px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
   transition: background 0.4s, gap 0.4s, transform 0.4s; cursor: pointer;
 }
-.cta-primary:hover { background: #E6D3A3; gap: 1.4rem; }
+.cta-primary:hover { background: #FFAB40; gap: 1.4rem; }
 .cta-outline {
   border-radius: 9999px;
   display: inline-flex; align-items: center; gap: 0.9rem; min-height: 54px;
@@ -127,9 +127,9 @@
   font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
   transition: border-color 0.4s, background 0.4s, gap 0.4s; cursor: pointer;
 }
-.cta-outline:hover { border-color: #C9A961; background: rgba(201,169,97,0.08); gap: 1.4rem; }
-.cta-outline-dark { color: #050C18; border-color: rgba(5,12,24,0.3); }
-.cta-outline-dark:hover { border-color: #9A7B3F; background: rgba(201,169,97,0.1); }
+.cta-outline:hover { border-color: #FF7900; background: rgba(255,121,0,0.08); gap: 1.4rem; }
+.cta-outline-dark { color: #071D49; border-color: rgba(5,12,24,0.3); }
+.cta-outline-dark:hover { border-color: #C25A00; background: rgba(255,121,0,0.1); }
 
 .label-idx {
   font-family: "Manrope Variable", system-ui, sans-serif;
@@ -142,7 +142,7 @@
 
 /* ============ Blue × Orange shine palette ============ */
 :root {
-  --bo-grad: linear-gradient(110deg, #9A7B3F 0%, #C9A961 25%, #F1E3BC 45%, #C9A961 60%, #8C6F37 80%, #C9A961 100%);
+  --bo-grad: linear-gradient(110deg, #0057B8 0%, #3A86D9 25%, #FF7900 55%, #FFAB40 72%, #0057B8 100%);
 }
 @keyframes bo-flow { to { background-position: 250% 50%; } }
 @keyframes bo-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
@@ -200,7 +200,7 @@
 
 /* Blue ×3 + Orange ×3 side-by-side brand gradient */
 .bg-bo6 {
-  background-image: linear-gradient(115deg, #060E22 0%, #0C1B3A 55%, #13284F 100%);
+  background-image: linear-gradient(115deg, #071D49 0%, #0A2A66 55%, #0057B8 100%);
 }
 .blob-a { border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%; }
 .blob-b { border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%; }

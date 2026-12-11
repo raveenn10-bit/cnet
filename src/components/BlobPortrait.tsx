@@ -10,7 +10,7 @@ export function BlobPortrait({
   blobFront,
   blobBack,
   stats,
-  accent = "#C9A961",
+  accent = "#FF7900",
 }: {
   src: string;
   alt: string;
