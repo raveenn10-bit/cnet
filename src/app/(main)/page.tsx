@@ -27,30 +27,46 @@ export default function HomePage() {
     <>
       <CinematicHero />
 
-      {/* COMPANY LOGO BUTTONS */}
-      <section className="relative bg-ink py-14 text-white sm:py-16">
+      {/* COMPANY CARDS (logo buttons) */}
+      <section className="relative bg-ink py-16 text-white sm:py-20">
         <div className="bg-shine absolute inset-x-0 top-0 h-[2px]" />
         <div className="container-x">
-          <Reveal direction="none" className="mb-8 flex flex-col items-center gap-2 text-center">
-            <span className="label-idx text-champagne">Our Companies</span>
-            <p className="font-heading text-3xl font-medium sm:text-4xl">Step into any of our companies</p>
+          <Reveal direction="none" className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span className="label-idx text-champagne">Our Companies</span>
+              <p className="mt-3 font-heading text-3xl font-medium sm:text-5xl">Purpose-led businesses</p>
+            </div>
+            <Link href="/businesses" className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-champagne hover:gap-3">
+              View all companies <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </Reveal>
-          <Stagger className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {BUSINESS_DIVISIONS.map((b) => (
               <StaggerItem key={b.slug}>
                 <Link
                   href={getBusinessHref(b)}
                   aria-label={`Visit ${b.name}`}
-                  className="border-shine group flex h-full flex-col items-center justify-between gap-4 rounded-[22px] bg-white p-4 text-ink shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_-20px_rgba(247,147,30,0.45)] sm:p-6"
+                  className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white text-ink shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)] transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_30px_60px_-20px_rgba(247,147,30,0.45)]"
                 >
-                  <span className="relative block aspect-[16/9] w-full">
-                    <Image src={b.brandLogo} alt={b.name} fill sizes="(min-width:1024px) 22vw, 45vw" className="object-contain transition-transform duration-500 group-hover:scale-105" />
+                  <span className="relative block aspect-[16/10] overflow-hidden">
+                    <Image src={b.coverImage} alt={b.coverAlt} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                    <span className="absolute bottom-3 left-3 rounded-xl bg-white p-1.5 shadow-lg">
+                      <span className="relative block h-12 w-24">
+                        <Image src={b.brandLogo} alt="" fill sizes="96px" className="object-contain" />
+                      </span>
+                    </span>
                   </span>
-                  <span
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-all group-hover:gap-3 sm:text-[11px]"
-                    style={{ backgroundImage: `linear-gradient(120deg, ${b.gradFrom}, ${b.gradTo})` }}
-                  >
-                    Visit Site <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span className="flex flex-1 flex-col p-5">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: b.accentHex }}>{b.industry}</span>
+                    <span className="mt-2 font-heading text-xl font-semibold leading-tight">{b.name}</span>
+                    <span className="mb-5 mt-2 line-clamp-2 text-sm text-slate-500">{b.shortDescription}</span>
+                    <span
+                      className="mt-auto inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white transition-all group-hover:gap-3"
+                      style={{ backgroundImage: `linear-gradient(120deg, ${b.gradFrom}, ${b.gradTo})` }}
+                    >
+                      Visit Site <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
                   </span>
                 </Link>
               </StaggerItem>

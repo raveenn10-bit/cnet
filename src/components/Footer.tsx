@@ -4,6 +4,7 @@ import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { COMPANY } from "@/config/company";
 import { BUSINESS_DIVISIONS, getBusinessHref } from "@/config/businesses";
 import { BrandLogo } from "./BrandLogo";
+import { BackToTop } from "./BackToTop";
 import { MAIN_NAV } from "@/config/nav";
 import { Reveal, SplitText } from "./motion";
 
@@ -87,7 +88,8 @@ export function Footer() {
         <p>
           © {year} {COMPANY.legalName} All rights reserved.
         </p>
-        <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap items-center gap-5">
+          <BackToTop />
           <Link href="/privacy-policy" className="hover:text-gold">Privacy Policy</Link>
           <Link href="/terms-and-conditions" className="hover:text-gold">Terms</Link>
           <a href={COMPANY.developerCredit.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
