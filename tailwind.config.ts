@@ -33,6 +33,8 @@ const config: Config = {
       fontFamily: {
         heading: ["var(--font-display)", "Poppins", "system-ui", "sans-serif"],
         sans: ["var(--font-body)", "Poppins", "system-ui", "sans-serif"],
+        serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+        ui: ["Poppins", "system-ui", "sans-serif"],
       },
       boxShadow: {
         editorial: "0 20px 50px -20px rgba(7, 27, 53, 0.14)",

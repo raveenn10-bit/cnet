@@ -1,176 +1,160 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Mail, Phone, MapPin, ArrowUpRight, Facebook } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, ArrowUpRight } from "lucide-react";
 import { COMPANY, buildWhatsAppUrl } from "@/config/company";
 import { BUSINESS_DIVISIONS, getBusinessHref } from "@/config/businesses";
 import { BrandLogo } from "./BrandLogo";
 import { BackToTop } from "./BackToTop";
 import { WhatsAppLogo } from "./WhatsAppWidget";
+import { FooterArt } from "./FooterArt";
 
 const GROUP_LINKS = [
-  { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Leadership", href: "/about#leadership" },
-  { label: "Global Presence", href: "/global-presence" },
-];
-
-const QUICK_LINKS = [
   { label: "Our Companies", href: "/businesses" },
-  { label: "Book a Session", href: "/businesses/future-mind-life-centre/contact" },
-  { label: "Plan a Trip", href: "/businesses/travel-lanka-tours/contact" },
-  { label: "Course Inquiries", href: "/businesses/charleston-british-campus/contact" },
+  { label: "Global Presence", href: "/global-presence" },
   { label: "Contact Us", href: "/contact" },
 ];
 
-function Col({ title, children }: { title: string; children: React.ReactNode }) {
+const QUICK_LINKS = [
+  { label: "Book a Session", href: "/businesses/future-mind-life-centre/contact" },
+  { label: "Plan a Trip", href: "/businesses/travel-lanka-tours/contact" },
+  { label: "Course Inquiries", href: "/businesses/charleston-british-campus/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+];
+
+function Social({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
+  const external = href.startsWith("http");
   return (
-    <div>
-      <h3 className="text-[11px] font-bold uppercase tracking-[0.26em] text-gold">{title}</h3>
-      <span className="bg-shine mt-3 block h-[2px] w-8" />
-      <div className="mt-6">{children}</div>
+    <a
+      href={href}
+      aria-label={label}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="flex h-12 w-12 items-center justify-center rounded-full border-[1.5px] border-ink text-ink transition-all duration-300 hover:-translate-y-1 hover:border-[#F7931E] hover:bg-[#F7931E] hover:text-white"
+    >
+      {children}
+    </a>
+  );
+}
+
+function LinkCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
+  return (
+    <div className="text-center sm:text-left">
+      <h3 className="font-serif text-lg italic text-[#E8590C]">{title}</h3>
+      <ul className="mt-4 space-y-2.5 text-sm text-ink/75">
+        {links.map((l) => (
+          <li key={l.href + l.label}>
+            <Link href={l.href} className="transition-colors hover:text-[#1565C0]">{l.label}</Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const socials = BUSINESS_DIVISIONS.filter((b) => b.facebookUrl);
+  const facebook = BUSINESS_DIVISIONS.find((b) => b.facebookUrl)?.facebookUrl;
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.offices[0])}`;
 
   return (
-    <footer className="relative overflow-hidden bg-ink text-white">
-      <div className="bg-shine absolute inset-x-0 top-0 h-[2px]" />
+    <footer className="relative overflow-hidden bg-white text-ink">
+      <div className="bg-shine h-[3px] w-full" />
 
-      {/* Company logos strip */}
-      <div className="border-b border-white/10">
-        <div className="container-x py-10">
-          <p className="text-center text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">The C.NET Group of Companies</p>
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {BUSINESS_DIVISIONS.map((b) => (
-              <Link
-                key={b.slug}
-                href={getBusinessHref(b)}
-                aria-label={b.name}
-                className="group flex h-20 items-center justify-center rounded-2xl bg-white px-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(247,147,30,0.6)] sm:h-24"
-              >
-                <span className="relative block h-full w-full">
-                  <Image src={b.brandLogo} alt={b.name} fill sizes="(min-width:640px) 22vw, 45vw" className="object-contain py-2 transition-transform duration-300 group-hover:scale-105" />
-                </span>
-              </Link>
+      {/* Brand + contact, centred */}
+      <div className="container-x pt-16 text-center">
+        <Link href="/" aria-label="C.NET Holdings Home" className="inline-block scale-125">
+          <BrandLogo variant="dark" />
+        </Link>
+        <p className="mx-auto mt-8 max-w-md font-serif text-xl italic text-ink/70">{COMPANY.brandMessage}</p>
+        <div className="mx-auto mt-6 max-w-xl space-y-1.5 text-sm leading-relaxed text-ink/75">
+          {COMPANY.offices.map((o) => (
+            <p key={o} className="flex items-center justify-center gap-2">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#F7931E]" /> {o}
+            </p>
+          ))}
+          <p>
+            Tel:{" "}
+            {COMPANY.phones.slice(0, 2).map((p, i) => (
+              <React.Fragment key={p.href}>
+                {i > 0 && " / "}
+                <a href={p.href} className="hover:text-[#1565C0]">{p.display}</a>
+              </React.Fragment>
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Main columns */}
-      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-12 py-16 lg:grid-cols-12">
-        <div className="col-span-2 lg:col-span-4">
-          <BrandLogo variant="light" />
-          <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
-            {COMPANY.brandMessage} A diversified international group in education, wellness, travel, engineering and
-            construction.
           </p>
-          <div className="mt-6 space-y-3 text-sm text-white/75">
-            {COMPANY.offices.map((o) => (
-              <p key={o} className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {o}
-              </p>
-            ))}
-            <a href={COMPANY.phones[0].href} className="flex items-center gap-3 hover:text-gold">
-              <Phone className="h-4 w-4 shrink-0 text-gold" /> {COMPANY.phones[0].display}
-            </a>
-            <a href={`mailto:${COMPANY.email}`} className="flex items-start gap-3 break-all hover:text-gold">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" /> {COMPANY.email}
-            </a>
-          </div>
-        </div>
-
-        <div className="lg:col-span-2">
-          <Col title="The Group">
-            <ul className="space-y-3 text-sm text-white/70">
-              {GROUP_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="transition-colors hover:text-gold">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </Col>
-        </div>
-
-        <div className="order-last col-span-2 lg:order-none lg:col-span-3">
-          <Col title="Our Companies">
-            <ul className="space-y-3 text-sm text-white/70">
-              {BUSINESS_DIVISIONS.map((b) => (
-                <li key={b.slug}>
-                  <Link href={getBusinessHref(b)} className="group inline-flex items-center gap-1.5 hover:text-gold">
-                    {b.name}
-                    <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Col>
-        </div>
-
-        <div className="lg:col-span-3">
-          <Col title="Quick Links">
-            <ul className="space-y-3 text-sm text-white/70">
-              {QUICK_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} className="transition-colors hover:text-gold">{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </Col>
+          <p>
+            Email:{" "}
+            <a href={`mailto:${COMPANY.email}`} className="break-all hover:text-[#1565C0]">{COMPANY.email}</a>
+          </p>
         </div>
       </div>
 
-      {/* Connect band */}
-      <div className="border-y border-white/10 bg-white/[0.03]">
-        <div className="container-x flex flex-col items-start justify-between gap-6 py-8 md:flex-row md:items-center">
-          <div>
-            <p className="font-heading text-2xl font-medium sm:text-3xl">Let&apos;s build a better tomorrow, together.</p>
-            <p className="mt-1 text-sm text-white/55">Speak to our team about any of our companies.</p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={buildWhatsAppUrl("Hello C.NET Holdings, I would like to make an enquiry.")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#25D366] px-6 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:-translate-y-0.5"
-            >
-              <WhatsAppLogo className="h-5 w-5" /> WhatsApp Us
-            </a>
-            <Link href="/contact" className="cta-primary !min-h-[48px]">
-              Contact Us <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            {socials.map((b) => (
-              <a
-                key={b.slug}
-                href={b.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${b.name} on Facebook`}
-                className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-gold hover:text-gold"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-            ))}
-          </div>
-        </div>
+      {/* Link columns */}
+      <div className="container-x mx-auto mt-12 grid max-w-4xl grid-cols-1 gap-10 sm:grid-cols-3">
+        <LinkCol title="The Group" links={GROUP_LINKS} />
+        <LinkCol title="Our Companies" links={BUSINESS_DIVISIONS.map((b) => ({ label: b.name, href: getBusinessHref(b) }))} />
+        <LinkCol title="Quick Links" links={QUICK_LINKS} />
       </div>
 
-      {/* Legal bar */}
-      <div className="container-x flex flex-col gap-4 py-6 text-xs text-white/50 md:flex-row md:items-center md:justify-between">
-        <p>
-          © {year} {COMPANY.legalName} All rights reserved.
-        </p>
-        <div className="flex flex-wrap items-center gap-5">
-          <Link href="/privacy-policy" className="hover:text-gold">Privacy Policy</Link>
-          <Link href="/terms-and-conditions" className="hover:text-gold">Terms &amp; Conditions</Link>
-          <a href={COMPANY.developerCredit.url} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
-            {COMPANY.developerCredit.label}
-          </a>
+      {/* Company logos */}
+      <div className="container-x mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4">
+        {BUSINESS_DIVISIONS.map((b) => (
+          <Link
+            key={b.slug}
+            href={getBusinessHref(b)}
+            aria-label={b.name}
+            className="group relative flex h-20 items-center justify-center rounded-2xl border border-ink/10 bg-white px-4 shadow-[0_12px_30px_-20px_rgba(5,11,30,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-[#F7931E]/50"
+          >
+            <span className="relative block h-full w-full">
+              <Image src={b.brandLogo} alt={b.name} fill sizes="(min-width:640px) 22vw, 45vw" className="object-contain py-2" />
+            </span>
+          </Link>
+        ))}
+      </div>
+
+      {/* Round social icons */}
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-3 px-6">
+        <Social href={buildWhatsAppUrl("Hello C.NET Holdings, I would like to make an enquiry.")} label="WhatsApp">
+          <WhatsAppLogo className="h-6 w-6" />
+        </Social>
+        {facebook && (
+          <Social href={facebook} label="Facebook">
+            <Facebook className="h-5 w-5" />
+          </Social>
+        )}
+        <Social href={`mailto:${COMPANY.email}`} label="Email">
+          <Mail className="h-5 w-5" />
+        </Social>
+        <Social href={COMPANY.phones[0].href} label="Call">
+          <Phone className="h-5 w-5" />
+        </Social>
+        <Social href={mapUrl} label="Find us on Google Maps">
+          <MapPin className="h-5 w-5" />
+        </Social>
+      </div>
+
+      {/* Artwork background */}
+      <div className="relative mt-4">
+        <FooterArt />
+        <Link
+          href="/contact"
+          className="absolute left-1/2 top-[16%] inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[10px] font-bold uppercase tracking-[0.22em] text-white shadow-xl transition hover:gap-3 hover:bg-[#1565C0]"
+        >
+          Start a Conversation <ArrowUpRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      {/* Bottom bar */}
+      <div className="bg-[#050B1E] text-white/65">
+        <div className="container-x flex flex-col items-center gap-4 py-5 text-center text-xs md:flex-row md:justify-between md:text-left">
+          <p>
+            © {year} {COMPANY.legalName} All rights reserved. ·{" "}
+            <a href={COMPANY.developerCredit.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#F7931E]">
+              {COMPANY.developerCredit.label}
+            </a>
+          </p>
           <BackToTop />
         </div>
       </div>

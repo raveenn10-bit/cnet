@@ -141,7 +141,7 @@ export function CinematicHero() {
                 <span className="h-px w-12" style={{ background: t.accent }} />
                 {t.eyebrow}
               </p>
-              <HeadingTag n={n} className="mt-6 max-w-5xl font-heading text-[2.4rem] font-medium leading-[0.98] tracking-[-0.02em] sm:text-6xl lg:text-[5.6rem]">
+              <HeadingTag n={n} className="mt-6 max-w-5xl font-heading text-[2.6rem] font-semibold leading-[1] tracking-[-0.01em] sm:text-[3.6rem] lg:text-[4.9rem]">
                 {t.title}
               </HeadingTag>
               <div className="mt-8 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">

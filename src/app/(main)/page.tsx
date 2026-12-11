@@ -83,7 +83,7 @@ export default function HomePage() {
           </div>
           <div className="lg:col-span-9">
             <ScrubText
-              className="font-heading text-[2.1rem] font-medium leading-[1.12] text-ink sm:text-5xl lg:text-[3.6rem]"
+              className="font-heading text-[2.1rem] font-medium leading-[1.12] text-ink sm:text-5xl lg:text-[3.1rem]"
               text="C.NET Holdings is a family of specialist companies united by one promise — to be your *trusted *partner *for *a *better *tomorrow. We educate, heal, connect and build, with international standards and a long-term view."
             />
             <Reveal delay={0.1} className="mt-14 flex flex-wrap items-center gap-6">
@@ -107,7 +107,7 @@ export default function HomePage() {
             { n: 4, s: "", l: "Industries served" },
           ].map((x, i) => (
             <StaggerItem key={x.l} className={`py-6 pr-4 ${i > 0 ? "lg:border-l lg:border-white/10 lg:pl-8" : ""} ${i % 2 === 1 ? "border-l border-white/10 pl-6 lg:pl-8" : ""}`}>
-              <p className="font-heading text-6xl font-medium sm:text-8xl">
+              <p className="font-heading text-6xl font-medium sm:text-7xl">
                 <Counter to={x.n} suffix={x.s} className="text-shine" />
               </p>
               <p className="mt-3 label-idx text-white/55">{x.l}</p>
@@ -124,7 +124,7 @@ export default function HomePage() {
               <SectionLabel n="02" dark>Our Portfolio</SectionLabel>
               <SplitText
                 as="h2"
-                className="mt-6 max-w-3xl font-heading text-5xl font-medium leading-[1] sm:text-6xl lg:text-7xl"
+                className="mt-6 max-w-3xl font-heading text-5xl font-medium leading-[1] sm:text-6xl lg:text-[4rem]"
                 text="Four companies. One standard."
               />
             </div>
@@ -141,20 +141,8 @@ export default function HomePage() {
         <Marquee items={["Education", "Psychology & Wellness", "Travel & Hospitality", "Engineering & Construction", "Connect · Innovate · Grow"]} />
       </section>
 
-      {/* 03 — PRINCIPLES */}
-      <section className="bg-ivory py-28">
-        <div className="container-x">
-          <SectionLabel n="03">How We Operate</SectionLabel>
-          <SplitText
-            as="h2"
-            className="mt-6 max-w-3xl font-heading text-5xl font-medium leading-[1] text-ink sm:text-6xl lg:text-7xl"
-            text="Principles that guide every company."
-          />
-          <div className="mt-16">
-            <Principles />
-          </div>
-        </div>
-      </section>
+      {/* 03 — PRINCIPLES (LOLC-style glass panels) */}
+      <Principles />
 
       {/* 04 — LEADERSHIP */}
       <section className="bg-bo6 relative overflow-hidden py-24 text-white sm:py-28">

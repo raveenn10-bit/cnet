@@ -4,8 +4,8 @@
 
 @layer base {
   :root {
-    --font-display: "Poppins";
-    --font-body: "Poppins";
+    --font-display: "Cormorant Garamond";
+    --font-body: "Montserrat Variable";
   }
   html {
     background-color: #F8FAFC;
@@ -132,7 +132,8 @@
 .cta-outline-dark:hover { border-color: #D9620A; background: rgba(247,147,30,0.1); }
 
 .label-idx {
-  font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600;
+  font-family: "Poppins", system-ui, sans-serif;
+  font-size: 10.5px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 600;
 }
 .hairline { height: 1px; background: currentColor; opacity: 0.15; }
 .vignette {
@@ -198,7 +199,7 @@
 
 /* Per-site typography: each site has its own display face */
 .site-charleston { --font-display: "Cormorant Garamond"; --font-body: "Poppins"; }
-.site-futuremind { --font-display: "Poppins"; --font-body: "Poppins"; }
+.site-futuremind { --font-display: "Poppins"; --font-body: "Montserrat Variable"; }
 .site-travel { --font-display: "Oswald"; --font-body: "Poppins"; }
 .site-travel h1, .site-travel h2 { text-transform: uppercase; letter-spacing: 0.005em; }
 .site-engineering { --font-display: "Oswald"; --font-body: "Montserrat Variable"; }
@@ -224,3 +225,7 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* Main group site typography: serif display headings, tighter tracking, buttons in Poppins */
+:where(h1, h2) { letter-spacing: -0.01em; }
+.cta-primary, .cta-outline, nav a, button { font-family: "Poppins", system-ui, sans-serif; }
