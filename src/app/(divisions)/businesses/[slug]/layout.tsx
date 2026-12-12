@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { BUSINESS_DIVISIONS, getBusinessBySlug } from "@/config/businesses";
 import { DIVISION_CONTENT } from "@/config/divisionContent";
 import { DivisionNav } from "@/components/division/DivisionNav";
@@ -12,6 +13,23 @@ export function generateStaticParams() {
 }
 
 export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const b = `/icons/${slug}`;
+  return {
+    icons: {
+      icon: [
+        { url: `${b}.ico`, sizes: "any" },
+        { url: `${b}-48.png`, sizes: "48x48", type: "image/png" },
+        { url: `${b}-192.png`, sizes: "192x192", type: "image/png" },
+        { url: `${b}-512.png`, sizes: "512x512", type: "image/png" },
+      ],
+      shortcut: `${b}.ico`,
+      apple: { url: `${b}-apple.png`, sizes: "180x180" },
+    },
+  };
+}
 
 export default async function DivisionLayout({
   children,
