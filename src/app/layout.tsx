@@ -21,6 +21,7 @@ import "@fontsource/oswald/600.css";
 import "@fontsource/oswald/700.css";
 import "./globals.css";
 import { COMPANY } from "@/config/company";
+import { siteGraph } from "@/config/seo";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 
@@ -34,6 +35,25 @@ export const metadata: Metadata = {
   description:
     "C.NET HOLDINGS (PVT) LTD. — A diversified international business group connecting education, wellness, travel, engineering and construction across Colombo, London, UAE, and Toronto.",
   alternates: { canonical: "/" },
+  applicationName: "C.NET Holdings",
+  keywords: [
+    "C.NET Holdings", "CNET Holdings Sri Lanka", "holding company Sri Lanka", "Colombo business group",
+    "Charleston British Campus", "IGCSE classes Sri Lanka", "Edexcel Cambridge online classes",
+    "Future Mind Life Centre", "online counselling Sri Lanka", "Dr. Chaan Wickramasinghe",
+    "Travel Lanka Tours", "Sri Lanka tours", "C.NET Engineering & Construction Homes", "house construction Sri Lanka",
+  ],
+  authors: [{ name: COMPANY.legalName, url: COMPANY.domain }],
+  creator: COMPANY.legalName,
+  publisher: COMPANY.legalName,
+  category: "business",
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  twitter: {
+    card: "summary_large_image",
+    title: `${COMPANY.legalName} | Connect. Innovate. Grow.`,
+    description: "A diversified international holding company in education, wellness, travel and engineering — Colombo, Sri Lanka.",
+    images: ["/images/hero-desktop.webp"],
+  },
+  icons: { icon: COMPANY.logoPath, apple: COMPANY.logoPath },
   openGraph: {
     type: "website",
     url: COMPANY.domain,
@@ -51,29 +71,13 @@ export const metadata: Metadata = {
   },
 };
 
-const ORGANIZATION_LD = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: COMPANY.legalName,
-  url: COMPANY.domain,
-  email: COMPANY.email,
-  telephone: "+94712669669",
-  slogan: COMPANY.tagline,
-  areaServed: ["Sri Lanka", "United Kingdom", "United Arab Emirates", "Canada"],
-  founder: {
-    "@type": "Person",
-    name: COMPANY.ceo.name,
-    jobTitle: COMPANY.ceo.title,
-  },
-};
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-LK">
       <body className="min-h-screen bg-offwhite font-sans text-charcoal antialiased">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_LD) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph()) }}
         />
         <SmoothScroll />
         {children}

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaqSection } from "@/components/FaqSection";
 import { ArrowUpRight } from "lucide-react";
 import { COMPANY } from "@/config/company";
 import { BUSINESS_DIVISIONS } from "@/config/businesses";
@@ -132,6 +133,8 @@ export default function HomePage() {
 
       {/* 05 — GLOBAL PRESENCE (interactive map) */}
       <GlobalPresenceMap />
+
+      <FaqSection />
 
       {/* 06 — CTA */}
       <section className="relative overflow-hidden bg-ink text-white">

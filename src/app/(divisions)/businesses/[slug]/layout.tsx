@@ -4,6 +4,8 @@ import { DIVISION_CONTENT } from "@/config/divisionContent";
 import { DivisionNav } from "@/components/division/DivisionNav";
 import { DivisionFooter } from "@/components/division/DivisionFooter";
 import { ScrollProgress } from "@/components/motion";
+import { divisionLd } from "@/config/seo";
+import { COMPANY } from "@/config/company";
 
 export function generateStaticParams() {
   return BUSINESS_DIVISIONS.map((b) => ({ slug: b.slug }));
@@ -36,6 +38,25 @@ export default async function DivisionLayout({
         } as React.CSSProperties
       }
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              divisionLd(d),
+              {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                  { "@type": "ListItem", position: 1, name: "C.NET Holdings", item: COMPANY.domain },
+                  { "@type": "ListItem", position: 2, name: "Businesses", item: `${COMPANY.domain}/businesses` },
+                  { "@type": "ListItem", position: 3, name: d.name, item: `${COMPANY.domain}${d.internalPath}` },
+                ],
+              },
+            ],
+          }),
+        }}
+      />
       <ScrollProgress color={d.highlightHex} />
       <DivisionNav
         base={d.internalPath}

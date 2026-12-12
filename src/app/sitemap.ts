@@ -24,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [...staticRoutes, ...divisionRoutes].map((route) => ({
     url: `${COMPANY.domain}${route}`,
     lastModified: new Date(),
+    images: route === "" ? [`${COMPANY.domain}/images/hero-desktop.webp`] : undefined,
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : route.startsWith("/businesses") ? 0.9 : 0.7,
   }));
