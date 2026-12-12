@@ -53,7 +53,17 @@ export const metadata: Metadata = {
     description: "A diversified international holding company in education, wellness, travel and engineering — Colombo, Sri Lanka.",
     images: ["/images/hero-desktop.webp"],
   },
-  icons: { icon: COMPANY.logoPath, apple: COMPANY.logoPath },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     url: COMPANY.domain,
