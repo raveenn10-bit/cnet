@@ -11,7 +11,7 @@ import { FooterArt } from "./FooterArt";
 
 const GROUP_LINKS = [
   { label: "About Us", href: "/about" },
-  { label: "Leadership", href: "/about#leadership" },
+  { label: "Leadership", href: "/dr-chaan-wickramasinghe" },
   { label: "Our Companies", href: "/businesses" },
   { label: "Global Presence", href: "/global-presence" },
   { label: "Contact Us", href: "/contact" },

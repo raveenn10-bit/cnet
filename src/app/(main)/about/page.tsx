@@ -111,6 +111,7 @@ export default function AboutPage() {
                 Counsellor, life coach, NLP trainer and healer, he also leads Future Mind Life Centre, serving clients
                 in Sri Lanka, the UK, Canada and Australia.
               </p>
+              <Link href="/dr-chaan-wickramasinghe" className="mt-4 inline-block underline">Read Dr. Chaan Wickramasinghe&apos;s full profile</Link>
               <div className="mt-8 flex flex-wrap gap-6 text-sm text-navy">
                 <a href={`mailto:${COMPANY.email}`} className="inline-flex items-center gap-2 hover:text-gold-muted">
                   <Mail className="h-4 w-4 text-gold-muted" /> {COMPANY.email}

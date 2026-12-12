@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "",
     "/about",
+    "/dr-chaan-wickramasinghe",
     "/global-presence",
     "/businesses",
     "/contact",

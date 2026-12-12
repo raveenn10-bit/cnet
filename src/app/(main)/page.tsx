@@ -119,7 +119,7 @@ export default function HomePage() {
                 Lanka, the UK, Canada and Australia.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Link href="/about#leadership" className="cta-primary">
+                <Link href="/dr-chaan-wickramasinghe" className="cta-primary">
                   Read Profile <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link href="/businesses/future-mind-life-centre/contact" className="cta-outline cta-outline-dark">
