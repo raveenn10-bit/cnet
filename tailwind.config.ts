@@ -29,11 +29,13 @@ const config: Config = {
         azure: { DEFAULT: "#0057B8", light: "#3A86D9", deep: "#071D49" },
         ivory: "#F2F6FC",
         charcoal: "#071D49",
+        dr: { ink: "#0B2B33", teal: "#0F5C63", mint: "#E3F0EC", ivory: "#FAF7F2", line: "#E4E1DA", gold: "#C9A46A" },
       },
       fontFamily: {
         heading: ["var(--font-display)", "Manrope Variable", "system-ui", "sans-serif"],
         sans: ["var(--font-body)", "Inter Variable", "system-ui", "sans-serif"],
         serif: ['"Cormorant Garamond"', "Georgia", "serif"],
+        display: ['"Cormorant Garamond"', "Georgia", "serif"],
         ui: ["Manrope Variable", "system-ui", "sans-serif"],
       },
       boxShadow: {

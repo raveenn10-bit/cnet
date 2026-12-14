@@ -36,7 +36,7 @@ export function BusinessStack() {
                   >
                     {b.industry}
                   </p>
-                  <h3 className="display mt-3 text-4xl sm:text-5xl lg:text-6xl">{b.name}</h3>
+                  <h3 className="brand-name display mt-3 text-4xl sm:text-5xl lg:text-6xl">{b.name}</h3>
                   <p className="mt-5 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">{b.overview}</p>
                 </Reveal>
                 <ul className="mt-6 flex flex-wrap gap-2">

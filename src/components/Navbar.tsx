@@ -97,7 +97,7 @@ export function Navbar() {
                               </span>
                             </span>
                           </span>
-                          <span className="mt-3 block text-sm font-semibold leading-snug text-white group-hover/item:text-champagne">{b.name}</span>
+                          <span className="brand-name mt-3 block text-sm font-semibold leading-snug text-white group-hover/item:text-champagne">{b.name}</span>
                           <span className="mt-1 block text-[11px] leading-snug text-white/50">{b.industry}</span>
                         </Link>
                       ))}

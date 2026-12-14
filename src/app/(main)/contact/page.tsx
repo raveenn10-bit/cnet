@@ -72,7 +72,7 @@ export default function ContactPage() {
                       <Image src={d.brandLogo} alt="" fill sizes="80px" className="object-contain p-1" />
                     </span>
                     <span>
-                      <span className="block font-heading text-base font-semibold text-ink">{d.name}</span>
+                      <span className="brand-name block font-heading text-base font-semibold text-ink">{d.name}</span>
                       <span className="block text-xs text-ink/55">{d.industry}</span>
                     </span>
                   </div>

@@ -49,7 +49,7 @@ export default function BusinessesPage() {
                   <div className="mt-6">
                     <Eyebrow>{b.industry}</Eyebrow>
                   </div>
-                  <SplitText as="h2" className="mt-4 font-heading font-medium leading-[1] text-4xl text-navy sm:text-5xl" text={b.name} />
+                  <SplitText as="h2" className="brand-name mt-4 font-heading font-medium leading-[1] text-4xl text-navy sm:text-5xl" text={b.name} />
                   <Reveal delay={0.15}>
                     <p className="mt-5 text-base leading-relaxed text-slate-600">{b.overview}</p>
                   </Reveal>

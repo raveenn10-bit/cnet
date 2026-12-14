@@ -64,7 +64,7 @@ export function PortfolioPanels() {
                         {b.number} — {b.industry}
                       </span>
                     </div>
-                    <h3 className="mt-6 max-w-2xl font-heading text-5xl font-medium leading-none xl:text-6xl">{b.name}</h3>
+                    <h3 className="brand-name mt-6 max-w-2xl font-heading text-5xl font-medium leading-none xl:text-6xl">{b.name}</h3>
                     <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/75">{b.shortDescription}</p>
                     <div className="mt-6 flex flex-wrap gap-2">
                       {b.services.slice(0, 4).map((s) => (
@@ -97,7 +97,7 @@ export function PortfolioPanels() {
                 </span>
                 <span className="label-idx text-champagne">{b.number}</span>
               </div>
-              <h3 className="mt-4 font-heading text-4xl leading-none">{b.name}</h3>
+              <h3 className="brand-name mt-4 font-heading text-4xl leading-none">{b.name}</h3>
               <p className="mt-3 line-clamp-3 text-sm text-white/70">{b.shortDescription}</p>
               <span className="mt-5 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-champagne">
                 Explore <ArrowUpRight className="h-4 w-4" />

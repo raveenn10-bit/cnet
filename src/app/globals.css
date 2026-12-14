@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Brand name font — matches the C.NET logo lettering (Bookman-style bold italic) */
+@font-face {
+  font-family: "CNET Brand";
+  src: url("/fonts/brand-bonum-bolditalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --font-display: "Manrope Variable";
@@ -241,3 +250,28 @@ body { font-feature-settings: "ss01", "cv11"; }
 .site-charleston .label-idx, .site-charleston nav a { letter-spacing: 0.24em; }
 /* Travel: cinematic condensed display */
 .site-travel h1 { letter-spacing: 0.01em; }
+
+/* Every company / business name uses the logo-style bold italic */
+.brand-name, .brand-name * {
+  font-family: "CNET Brand", "Bookman Old Style", "Bookman", Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Dr. Chaan Wickramasinghe site ---------- */
+.dr-site { background: #FAF7F2; color: #0B2B33; }
+.dr-site :where(h1, h2, h3) { letter-spacing: -0.01em; }
+.dr-btn, .dr-btn-outline, .dr-btn-light, .dr-btn-ghost {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.4rem;
+  border-radius: 9999px; font-size: 14px; font-weight: 600; transition: all .25s ease; cursor: pointer;
+}
+.dr-btn { background: #0F5C63; color: #fff; }
+.dr-btn:hover { background: #0B2B33; transform: translateY(-1px); box-shadow: 0 14px 30px -14px rgba(15,92,99,.6); }
+.dr-btn-outline { border: 1px solid #0F5C63; color: #0F5C63; background: #fff; }
+.dr-btn-outline:hover { background: #E3F0EC; }
+.dr-btn-light { background: #fff; color: #0B2B33; }
+.dr-btn-light:hover { background: #E3F0EC; }
+.dr-btn-ghost { border: 1px solid rgba(255,255,255,.4); color: #fff; }
+.dr-btn-ghost:hover { background: rgba(255,255,255,.1); }
+.dr-site :focus-visible { outline: 3px solid #C9A46A; outline-offset: 3px; }

@@ -38,7 +38,7 @@ export function BusinessPortfolio() {
               </span>
               <span className="hidden min-w-0 sm:block">
                 <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne">{d.number}</span>
-                <span className="mt-0.5 block font-heading text-sm font-semibold leading-snug text-white lg:text-base">{d.name}</span>
+                <span className="brand-name mt-0.5 block font-heading text-sm font-semibold leading-snug text-white lg:text-base">{d.name}</span>
               </span>
               <span className="text-[11px] font-semibold leading-snug text-white sm:hidden">{d.name.replace("C.NET ", "")}</span>
               {on && <motion.span layoutId="pf-bar" className="absolute inset-y-3 left-0 w-[3px] rounded-full bg-champagne" />}
@@ -66,7 +66,7 @@ export function BusinessPortfolio() {
               </span>
             </div>
             <div className="flex flex-col p-7 sm:p-9">
-              <h3 className="font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl">{b.name}</h3>
+              <h3 className="brand-name font-heading text-2xl font-semibold leading-tight text-white sm:text-3xl">{b.name}</h3>
               <p className="mt-4 text-sm leading-relaxed text-white/70">{b.overview}</p>
               <ul className="mt-6 space-y-2.5">
                 {b.services.slice(0, 4).map((s) => (

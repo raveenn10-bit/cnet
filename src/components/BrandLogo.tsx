@@ -22,10 +22,10 @@ export function BrandLogo({ variant = "light", className = "" }: BrandLogoProps)
         />
       </span>
       <span className="flex flex-col leading-none">
-        <span className={`font-heading text-lg font-bold tracking-[0.14em] ${textPrimary}`}>
+        <span className={`brand-name text-xl ${textPrimary}`}>
           C.NET
         </span>
-        <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-gold">
+        <span className="brand-name mt-0.5 text-[11px] text-gold">
           HOLDINGS (PVT) LTD.
         </span>
       </span>

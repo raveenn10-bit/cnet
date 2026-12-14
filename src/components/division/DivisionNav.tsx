@@ -80,7 +80,7 @@ export function DivisionNav({
             <span className="flex h-10 w-10 items-center justify-center rounded-xl p-1 shadow-md" style={{ backgroundColor: logoBg }}>
               <Image src={logo} alt={`${name} logo`} width={36} height={36} className="h-full w-full object-contain" priority />
             </span>
-            <span className="max-w-[9rem] font-heading text-lg font-semibold leading-tight sm:max-w-none">{name}</span>
+            <span className="brand-name max-w-[9rem] font-heading text-lg font-semibold leading-tight sm:max-w-none">{name}</span>
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label={`${name} navigation`}>

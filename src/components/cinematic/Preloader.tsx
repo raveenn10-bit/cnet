@@ -66,7 +66,7 @@ export function Preloader() {
               className="flex flex-col items-center"
             >
               <Image src="/brand/cnet-logo-original.png" alt="" width={72} height={72} className="h-16 w-16 object-contain" priority />
-              <p className="mt-6 font-heading text-3xl tracking-[0.3em]">C.NET HOLDINGS</p>
+              <p className="brand-name mt-6 text-3xl">C.NET HOLDINGS</p>
               <p className="mt-2 text-[10px] uppercase tracking-[0.5em] text-champagne">Connect · Innovate · Grow</p>
             </motion.div>
             <div className="absolute bottom-10 left-6 right-6 flex items-end justify-between sm:left-10 sm:right-10">

@@ -32,7 +32,7 @@ export function DivisionFooter({ d }: { d: BusinessDivision }) {
           <span className="block w-56 overflow-hidden rounded-2xl bg-white p-2">
             <Image src={d.brandLogo} alt={`${d.name} logo`} width={448} height={299} className="h-auto w-full" />
           </span>
-          <p className="mt-5 font-heading text-2xl">{d.name}</p>
+          <p className="brand-name mt-5 font-heading text-2xl">{d.name}</p>
           <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/65">{d.shortDescription}</p>
           <p className="mt-4 text-xs text-white/50">A division of {COMPANY.legalName}</p>
         </div>

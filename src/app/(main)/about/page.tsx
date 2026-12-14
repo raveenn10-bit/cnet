@@ -144,7 +144,7 @@ export default function AboutPage() {
                     <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-muted">
                       {d.number} · {d.industry}
                     </span>
-                    <span className="mt-1 block font-heading text-2xl font-semibold text-navy">{d.name}</span>
+                    <span className="brand-name mt-1 block font-heading text-2xl font-semibold text-navy">{d.name}</span>
                   </span>
                   <ArrowUpRight className="h-5 w-5 text-navy transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </Link>
