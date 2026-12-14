@@ -39,7 +39,7 @@ const PROGRAMMES = [
     color: GOLD,
     title: "Online via Zoom",
     sub: "Local & international students",
-    items: ["Grade 1 – 8 online classes", "Flexible schedules", "New academic year intake"],
+    items: ["Grade 01 – 10 (London O/L)", "Edexcel & Cambridge", "Flexible schedules", "New academic year intake"],
   },
 ];
 
