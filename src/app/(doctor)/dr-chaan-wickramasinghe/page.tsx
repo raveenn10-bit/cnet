@@ -14,7 +14,7 @@ const DESC =
 export const metadata: Metadata = {
   title: { absolute: "Dr. Chaan Wickramasinghe | Consultant Psychiatrist & Counsellor, Colombo – Online Worldwide" },
   description: DESC,
-  keywords: ["Dr. Chaan Wickramasinghe", "Dr Chaan Wickramasinghe", "psychiatrist Colombo", "psychiatrist Sri Lanka", "counsellor Sri Lanka", "online counselling Sri Lanka", "Sinhala counselling online", "life coach Sri Lanka", "NLP trainer Sri Lanka"],
+  keywords: ["Dr. Chaan Wickramasinghe", "Dr Chaan Wickramasinghe", "psychiatrist Colombo", "psychiatrist Sri Lanka", "counsellor Sri Lanka", "online counselling Sri Lanka", "Sinhala counselling online", "life coach Sri Lanka", "NLP practitioner Sri Lanka"],
   alternates: { canonical: DOCTOR_BASE },
   openGraph: { type: "profile", url: URL, title: "Dr. Chaan Wickramasinghe – Consultant Psychiatrist & Counsellor", description: DESC, images: [DOCTOR.portrait] },
 };
@@ -127,7 +127,7 @@ export default function DrHome() {
               <DrEyebrow>Services</DrEyebrow>
               <Reveal><h2 className="mt-5 max-w-2xl font-display text-4xl font-medium leading-tight text-dr-ink md:text-6xl">Care that brings mind, body and life back into balance</h2></Reveal>
             </div>
-            <Link href={`${DOCTOR_BASE}/services`} className="flex items-center gap-2 font-semibold text-dr-teal hover:gap-3">All services <ArrowRight className="h-4 w-4" /></Link>
+            <Link href={`${DOCTOR_BASE}/services#all-services`} className="flex items-center gap-2 font-semibold text-dr-teal hover:gap-3">All services <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <Stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {SERVICES.map((s) => {

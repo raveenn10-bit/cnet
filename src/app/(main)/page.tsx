@@ -115,7 +115,7 @@ export default function HomePage() {
               </p>
               <p className="mt-7 max-w-xl text-base leading-relaxed text-ink/65">
                 {COMPANY.ceo.name} leads C.NET Holdings across education, psychology and wellness, travel and engineering.
-                As a Consultant Psychiatrist &amp; Counsellor, life coach and NLP trainer, he personally guides clients in Sri
+                As a Consultant Psychiatrist &amp; Counsellor, life coach and NLP practitioner, he personally guides clients in Sri
                 Lanka, the UK, Canada and Australia.
               </p>
               <div className="mt-9 flex flex-wrap gap-3">

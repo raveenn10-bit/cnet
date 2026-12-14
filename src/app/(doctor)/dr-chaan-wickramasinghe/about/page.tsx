@@ -9,7 +9,7 @@ import { DrCta, DrEyebrow, DrPageHero } from "@/components/doctor/ui";
 
 export const metadata: Metadata = {
   title: { absolute: "About Dr. Chaan Wickramasinghe | Consultant Psychiatrist & Counsellor" },
-  description: "Profile of Dr. Chaan Wickramasinghe – Consultant Psychiatrist & Counsellor, life coach and NLP trainer, leading Future Mind Life Centre and C.NET Holdings, Colombo.",
+  description: "Profile of Dr. Chaan Wickramasinghe – Consultant Psychiatrist & Counsellor, life coach and NLP practitioner, leading Future Mind Life Centre and C.NET Holdings, Colombo.",
   alternates: { canonical: `${DOCTOR_BASE}/about` },
 };
 
@@ -19,7 +19,7 @@ const SUPPORT = ["Stress, anxiety & depression", "Mood & emotional difficulties"
 export default function DrAbout() {
   return (
     <>
-      <DrPageHero eyebrow="About" title={<span className="brand-name">{DOCTOR.name}</span>} intro="Consultant Psychiatrist & Counsellor, life coach, NLP trainer and healer — helping people across Sri Lanka and around the world build healthier minds and happier lives." image="/images/wellness-hero-wide.webp" />
+      <DrPageHero eyebrow="About" title={<span className="brand-name">{DOCTOR.name}</span>} intro="Consultant Psychiatrist & Counsellor, life coach, NLP practitioner and healer — helping people across Sri Lanka and around the world build healthier minds and happier lives." image="/images/wellness-hero-wide.webp" />
 
       <section className="py-24">
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-10">

@@ -49,7 +49,7 @@ export const FAQS = [
   },
   {
     q: "Who leads C.NET Holdings?",
-    a: `${COMPANY.ceo.name} is the ${COMPANY.ceo.title} of C.NET Holdings (Pvt) Ltd. He is also a Consultant Psychiatrist & Counsellor, life coach and NLP trainer.`,
+    a: `${COMPANY.ceo.name} is the ${COMPANY.ceo.title} of C.NET Holdings (Pvt) Ltd. He is also a Consultant Psychiatrist & Counsellor, life coach and NLP practitioner.`,
   },
   {
     q: "How can I contact C.NET Holdings?",
@@ -119,11 +119,11 @@ export function siteGraph() {
         "@type": "Person",
         "@id": U("/#ceo"),
         name: COMPANY.ceo.name,
-        jobTitle: [COMPANY.ceo.title, "Consultant Psychiatrist & Counsellor", "Life Coach", "NLP Trainer"],
+        jobTitle: [COMPANY.ceo.title, "Consultant Psychiatrist & Counsellor", "Life Coach", "NLP Practitioner"],
         image: U(COMPANY.ceo.portraitPath),
         alternateName: ["Dr Chaan Wickramasinghe", "Chaan Wickramasinghe", "Dr. Chaan"],
         honorificPrefix: "Dr.",
-        description: "CEO / Managing Director of C.NET Holdings (Pvt) Ltd, Colombo, Sri Lanka; Consultant Psychiatrist & Counsellor, life coach and NLP trainer leading Future Mind Life Centre.",
+        description: "CEO / Managing Director of C.NET Holdings (Pvt) Ltd, Colombo, Sri Lanka; Consultant Psychiatrist & Counsellor, life coach and NLP practitioner leading Future Mind Life Centre.",
         knowsAbout: ["Psychiatry", "Counselling", "Life coaching", "Neuro-linguistic programming", "Business management"],
         worksFor: [{ "@id": U("/#org") }, { "@id": U("/businesses/future-mind-life-centre#org") }],
         workLocation: { "@type": "Place", address: { "@type": "PostalAddress", streetAddress: "Flower Road", addressLocality: "Colombo 7", addressCountry: "LK" } },

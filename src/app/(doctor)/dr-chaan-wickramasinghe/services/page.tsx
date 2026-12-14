@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarCheck, Check, Compass, Leaf, MessageCircleHeart, Stethoscope, Users, Video } from "lucide-react";
-import { DOCTOR_BASE, SERVICES } from "@/config/doctor";
+import { ALL_SERVICES, CONDITIONS, DOCTOR_BASE, SERVICES } from "@/config/doctor";
 import { Reveal } from "@/components/motion";
 import { DrCta, DrPageHero } from "@/components/doctor/ui";
 
@@ -40,6 +40,16 @@ export default function DrServices() {
               </Reveal>
             );
           })}
+          <Reveal>
+            <div id="all-services" className="scroll-mt-32 rounded-[28px] bg-dr-ink p-8 text-white md:p-12">
+              <h2 className="font-display text-3xl font-medium md:text-5xl">Complete list of services</h2>
+              <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                {ALL_SERVICES.map((x) => <li key={x} className="flex gap-3 text-white/85"><Check className="mt-1 h-4 w-4 shrink-0 text-dr-gold" />{x}</li>)}
+              </ul>
+              <h3 className="mt-12 text-sm font-semibold uppercase tracking-[0.18em] text-dr-gold">Conditions treated</h3>
+              <p className="mt-4 leading-relaxed text-white/80">{CONDITIONS.join(" · ")}</p>
+            </div>
+          </Reveal>
           <p className="pt-4 text-sm text-dr-ink/60">Outcomes differ from person to person. Your plan is agreed together after your first consultation.</p>
         </div>
       </section>

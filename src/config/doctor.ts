@@ -5,7 +5,7 @@ export const DOCTOR_BASE = "/dr-chaan-wickramasinghe" as const;
 export const DOCTOR = {
   name: "Dr. Chaan Wickramasinghe",
   title: "Consultant Psychiatrist & Counsellor",
-  roles: ["Consultant Psychiatrist & Counsellor", "Life Coach", "NLP Trainer", "Healer & Spiritual Mentor", "CEO / Managing Director, C.NET Holdings"],
+  roles: ["Consultant Psychiatrist & Counsellor", "Life Coach", "NLP Practitioner", "Healer & Spiritual Mentor", "CEO / Managing Director, C.NET Holdings"],
   tagline: "Compassionate mental health care for a balanced, meaningful life.",
   portrait: "/brand/ceo-portrait-dr-chaan.webp",
   clinicalPortrait: "/images/dr-chaan-wellness.webp",
@@ -29,16 +29,36 @@ export const waLink = (msg = "Hello Dr. Chaan, I would like to book a consultati
   `https://wa.me/${DOCTOR.whatsapp}?text=${encodeURIComponent(msg)}`;
 
 export const CONDITIONS = [
-  "Stress & anxiety",
-  "Depression & low mood",
-  "Emotional imbalance",
-  "Trauma & PTSD",
-  "Sleep difficulties",
-  "Behavioural problems",
-  "Relationship & family challenges",
-  "Life transitions",
-  "Confidence & self-esteem",
-  "Burnout & work pressure",
+  "Stress", "Anxiety", "Depression", "OCD", "PTSD", "Bipolar disorder", "Addiction", "Trauma",
+  "Food & eating problems", "Sleeping problems", "Thinking difficulties", "Talking & listening difficulties",
+  "Behavioural disorders", "Personality disorders", "Relationship & family challenges", "Burnout & work pressure",
+];
+
+/** Complete list of services offered by Dr. Chaan Wickramasinghe / Future Mind Life Centre */
+export const ALL_SERVICES = [
+  "Psychiatric medicine & psychological counselling",
+  "Life coaching",
+  "NLP practitioner",
+  "Business advising",
+  "Insurance advising",
+  "Nutrition advising",
+  "Spiritual event management",
+  "Bhavana & mental relaxation programmes",
+  "Special treatment planning",
+  "Child counselling",
+  "Couple counselling",
+  "Family counselling",
+  "Sports counselling",
+  "Individual counselling",
+  "Sex counselling",
+  "Autism & special needs child training",
+  "Yoga",
+  "Reiki",
+  "Aura healing",
+  "Healing & energy work",
+  "Quantum & Kundalini healing treatments",
+  "Meditation & mindfulness",
+  "Online counselling worldwide",
 ];
 
 export const SERVICES = [
@@ -61,7 +81,7 @@ export const SERVICES = [
     title: "Child, Couple & Family Counselling",
     icon: "Users",
     short: "Supportive sessions for children, couples and families at every stage of life.",
-    points: ["Couple and marital counselling", "Parenting guidance", "Child and adolescent support", "Support for children with special needs"],
+    points: ["Couple and marital counselling", "Parenting guidance", "Child and adolescent support", "Autism & special needs child training"],
   },
   {
     slug: "online",
@@ -75,14 +95,14 @@ export const SERVICES = [
     title: "Life Coaching & NLP",
     icon: "Compass",
     short: "Goal setting, confidence and Neuro-Linguistic Programming to replace limiting beliefs with lasting habits.",
-    points: ["Clarity and goal setting", "Confidence building", "Career and personal growth", "NLP training programmes"],
+    points: ["Clarity and goal setting", "Confidence building", "Career and personal growth", "NLP practitioner programmes"],
   },
   {
     slug: "holistic",
     title: "Holistic Healing & Mindfulness",
     icon: "Leaf",
     short: "Meditation, mindfulness and healing practices that bring body, mind and spirit into balance.",
-    points: ["Meditation and mindfulness", "Emotional release and inner peace", "Spiritual mentorship", "Yoga and sports therapy"],
+    points: ["Bhavana & mental relaxation", "Yoga, Reiki & Aura healing", "Quantum & Kundalini treatments", "Spiritual event management"],
   },
 ];
 

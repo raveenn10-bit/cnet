@@ -108,7 +108,7 @@ export default function AboutPage() {
                 {COMPANY.ceo.name} leads {COMPANY.shortName} across its diversified portfolio in education,
                 psychology and wellness, travel and hospitality, and engineering and construction — guiding the
                 group&apos;s growth across Sri Lanka, the United Kingdom, the UAE and Canada. A Consultant Psychiatrist &amp;
-                Counsellor, life coach, NLP trainer and healer, he also leads Future Mind Life Centre, serving clients
+                Counsellor, life coach, NLP practitioner and healer, he also leads Future Mind Life Centre, serving clients
                 in Sri Lanka, the UK, Canada and Australia.
               </p>
               <Link href="/dr-chaan-wickramasinghe" className="mt-4 inline-block underline">Read Dr. Chaan Wickramasinghe&apos;s full profile</Link>

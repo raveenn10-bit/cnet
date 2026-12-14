@@ -69,7 +69,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     shortDescription:
       "Academic pathways, international school tuition, language mastery, exam preparation, and overseas education consultations.",
     overview:
-      "Charleston British Campus connects learners with structured academic and professional development programmes, combining international curriculum tuition, flexible online schooling, and foreign education guidance.",
+      "Charleston British Campus provides quality Cambridge and Edexcel education, nurturing confident, knowledgeable, and creative students through dedicated teaching and a supportive learning environment.",
     internalPath: "/businesses/charleston-british-campus",
     proposedSubdomain: "campus.cnet-holdings.com",
     externalUrl: "https://campus.cnet-holdings.com",
@@ -147,7 +147,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     shortDescription:
       "Psychology counselling, psychiatric care, life coaching, NLP, healing and meditation with Dr. Chaan Wickramasinghe — online worldwide and in person in Sri Lanka.",
     overview:
-      "Future Mind Life Centre offers a holistic approach for a balanced and meaningful life — combining modern psychiatric and psychological care with life coaching, healing and spiritual wisdom, in a safe and confidential space.",
+      "Future Mind Life Centre – Building Stronger Minds, Brighter Futures! Professional psychology and mental wellness services focused on emotional well-being, personal growth and healthier relationships, through compassionate guidance, counselling and personalised care.",
     internalPath: "/businesses/future-mind-life-centre",
     proposedSubdomain: "www.futuremindlife.com",
     externalUrl: "https://health.cnet-holdings.com",
@@ -199,7 +199,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
       "Psychiatric and mental health care",
       "Online counselling for Sri Lankans overseas",
       "Life coaching",
-      "NLP training",
+      "NLP practitioner",
       "Healing and energy work",
       "Spiritual healing and mentorship",
       "Holistic healing",
@@ -207,6 +207,18 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
       "Child, couple and family counselling",
       "Yoga and sports therapy",
       "Support for children with special needs",
+      "Psychiatric medicine & psychological counselling",
+      "Treatment for mental health conditions",
+      "Special treatment planning",
+      "Individual, sports & sex counselling",
+      "Autism & special needs child training",
+      "Bhavana & mental relaxation programmes",
+      "Yoga, Reiki, Aura & healing",
+      "Quantum & Kundalini healing treatments",
+      "Spiritual event management",
+      "Nutrition advising",
+      "Business advising",
+      "Insurance advising",
     ],
     complianceNote:
       "Clinical qualifications, practitioner registrations, and service scope will be verified prior to public launch. Future Mind Life Centre does not guarantee medical outcomes; please do not submit sensitive medical records through general website forms.",
@@ -225,7 +237,7 @@ export const BUSINESS_DIVISIONS: BusinessDivision[] = [
     shortDescription:
       "Curated inbound and outbound tours, airfare enquiries, hotel reservations, event management, and outdoor adventures.",
     overview:
-      "Travel Lanka Tours crafts seamless Sri Lankan and international travel experiences—from cultural heritage journeys and coastal escapes to curated adventure tourism, transport logistics, and event coordination.",
+      "Discover Sri Lanka with Travel Lanka Tours! Explore breathtaking destinations, beautiful beaches, rich culture and unforgettable adventures, with personalised tours, comfortable transportation and reliable service.",
     internalPath: "/businesses/travel-lanka-tours",
     proposedSubdomain: "travel.cnet-holdings.com",
     externalUrl: "https://travel.cnet-holdings.com",
