@@ -1,3 +1,4 @@
+import { DivisionFaq } from "@/components/division/DivisionFaq";
 import type { Metadata } from "next";
 import { grad, hl } from "@/config/palette";
 import Image from "next/image";
@@ -186,6 +187,8 @@ export default async function DivisionHome({ params }: P) {
           </Reveal>
         </div>
       </section>
+
+      <DivisionFaq d={d} />
     </>
   );
 }
