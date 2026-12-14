@@ -29,7 +29,7 @@ const config: Config = {
         azure: { DEFAULT: "#0057B8", light: "#3A86D9", deep: "#071D49" },
         ivory: "#F2F6FC",
         charcoal: "#071D49",
-        dr: { ink: "#0B2B33", teal: "#0F5C63", mint: "#E3F0EC", ivory: "#FAF7F2", line: "#E4E1DA", gold: "#C9A46A" },
+        dr: { ink: "#071D49", teal: "#0F4C9C", mint: "#E6F0FC", ivory: "#F7FAFE", line: "#DCE5F2", gold: "#FF8A1F" },
       },
       fontFamily: {
         heading: ["var(--font-display)", "Manrope Variable", "system-ui", "sans-serif"],

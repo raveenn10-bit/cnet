@@ -35,7 +35,7 @@ export function DoctorNav() {
         </div>
       </div>
 
-      <div className={`border-b transition-all duration-500 ${scrolled ? "border-dr-line bg-white/95 shadow-[0_8px_30px_-18px_rgba(14,59,67,0.35)] backdrop-blur-md" : "border-transparent bg-dr-ivory/80 backdrop-blur-sm"}`}>
+      <div className={`border-b transition-all duration-500 ${scrolled ? "border-dr-line bg-white/95 shadow-[0_8px_30px_-18px_rgba(7,29,73,0.35)] backdrop-blur-md" : "border-transparent bg-dr-ivory/80 backdrop-blur-sm"}`}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5 lg:px-10">
           <Link href={DOCTOR_BASE} className="flex items-center gap-3" aria-label={`${DOCTOR.name} – home`}>
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-dr-teal text-white">

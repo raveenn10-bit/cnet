@@ -260,18 +260,18 @@ body { font-feature-settings: "ss01", "cv11"; }
 }
 
 /* ---------- Dr. Chaan Wickramasinghe site ---------- */
-.dr-site { background: #FAF7F2; color: #0B2B33; }
+.dr-site { background: #F7FAFE; color: #071D49; }
 .dr-site :where(h1, h2, h3) { letter-spacing: -0.01em; }
 .dr-btn, .dr-btn-outline, .dr-btn-light, .dr-btn-ghost {
   display: inline-flex; align-items: center; gap: .5rem; min-height: 48px; padding: 0 1.4rem;
   border-radius: 9999px; font-size: 14px; font-weight: 600; transition: all .25s ease; cursor: pointer;
 }
-.dr-btn { background: #0F5C63; color: #fff; }
-.dr-btn:hover { background: #0B2B33; transform: translateY(-1px); box-shadow: 0 14px 30px -14px rgba(15,92,99,.6); }
-.dr-btn-outline { border: 1px solid #0F5C63; color: #0F5C63; background: #fff; }
-.dr-btn-outline:hover { background: #E3F0EC; }
-.dr-btn-light { background: #fff; color: #0B2B33; }
-.dr-btn-light:hover { background: #E3F0EC; }
+.dr-btn { background: #0F4C9C; color: #fff; }
+.dr-btn:hover { background: #071D49; transform: translateY(-1px); box-shadow: 0 14px 30px -14px rgba(15,76,156,.6); }
+.dr-btn-outline { border: 1px solid #0F4C9C; color: #0F4C9C; background: #fff; }
+.dr-btn-outline:hover { background: #E6F0FC; }
+.dr-btn-light { background: #fff; color: #071D49; }
+.dr-btn-light:hover { background: #E6F0FC; }
 .dr-btn-ghost { border: 1px solid rgba(255,255,255,.4); color: #fff; }
 .dr-btn-ghost:hover { background: rgba(255,255,255,.1); }
-.dr-site :focus-visible { outline: 3px solid #C9A46A; outline-offset: 3px; }
+.dr-site :focus-visible { outline: 3px solid #FF8A1F; outline-offset: 3px; }

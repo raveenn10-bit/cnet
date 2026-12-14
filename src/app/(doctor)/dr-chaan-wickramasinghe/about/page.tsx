@@ -85,7 +85,7 @@ export default function DrAbout() {
           <DrEyebrow>Values in practice</DrEyebrow>
           <Stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {PRINCIPLES.map((p) => (
-              <StaggerItem key={p.title} className="rounded-3xl bg-white p-7 shadow-[0_20px_50px_-35px_rgba(11,43,51,0.4)]">
+              <StaggerItem key={p.title} className="rounded-3xl bg-white p-7 shadow-[0_20px_50px_-35px_rgba(7,29,73,0.4)]">
                 <h3 className="text-lg font-semibold text-dr-ink">{p.title}</h3>
                 <p className="mt-2 leading-relaxed text-dr-ink/70">{p.text}</p>
               </StaggerItem>

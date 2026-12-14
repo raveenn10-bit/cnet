@@ -136,7 +136,7 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -80 }}
             transition={{ duration: 0.9, ease: EASE }}
-            className="pointer-events-none absolute inset-x-0 bottom-[4vh] select-none text-center font-heading text-[26vw] italic leading-none text-transparent [-webkit-text-stroke:1px_rgba(212,175,55,0.16)] lg:text-[17vw]"
+            className="pointer-events-none absolute inset-x-0 bottom-[4vh] select-none text-center font-heading text-[26vw] italic leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,138,31,0.16)] lg:text-[17vw]"
           >
             {s.k}
           </motion.span>
@@ -224,7 +224,7 @@ export function Journey3D({ steps }: { steps: JourneyStep[] }) {
                 {[...Array(6)].map((_, i) => (
                   <span
                     key={i}
-                    className="absolute h-2 w-2 animate-pulse rounded-full bg-gold shadow-[0_0_12px_rgba(212,175,55,0.9)]"
+                    className="absolute h-2 w-2 animate-pulse rounded-full bg-gold shadow-[0_0_12px_rgba(255,138,31,0.9)]"
                     style={{
                       left: `${8 + i * 16}%`,
                       top: `${(i * 37) % 100}%`,

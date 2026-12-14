@@ -88,7 +88,7 @@ export default function DrHome() {
           </div>
 
           <FadeIn delay={0.2} className="relative mx-auto w-full max-w-[460px]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] rounded-tr-[120px] shadow-[0_40px_80px_-40px_rgba(11,43,51,0.55)]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[36px] rounded-tr-[120px] shadow-[0_40px_80px_-40px_rgba(7,29,73,0.55)]">
               <Image src={DOCTOR.portrait} alt={`${DOCTOR.name}, Consultant Psychiatrist & Counsellor`} fill priority sizes="(min-width:1024px) 460px, 90vw" className="object-cover object-[35%_center]" />
             </div>
             <div className="absolute -bottom-6 -left-4 rounded-2xl bg-white p-4 shadow-xl sm:-left-10">
@@ -134,7 +134,7 @@ export default function DrHome() {
               const Icon = ICONS[s.icon as keyof typeof ICONS];
               return (
                 <StaggerItem key={s.slug}>
-                  <Link href={`${DOCTOR_BASE}/services#${s.slug}`} className="group flex h-full flex-col rounded-3xl border border-dr-line bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-dr-teal/40 hover:shadow-[0_30px_60px_-35px_rgba(11,43,51,0.45)]">
+                  <Link href={`${DOCTOR_BASE}/services#${s.slug}`} className="group flex h-full flex-col rounded-3xl border border-dr-line bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-dr-teal/40 hover:shadow-[0_30px_60px_-35px_rgba(7,29,73,0.45)]">
                     <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-dr-mint text-dr-teal transition-colors group-hover:bg-dr-teal group-hover:text-white"><Icon className="h-5 w-5" /></span>
                     <h3 className="mt-6 text-xl font-semibold text-dr-ink">{s.title}</h3>
                     <p className="mt-3 flex-1 leading-relaxed text-dr-ink/70">{s.short}</p>
