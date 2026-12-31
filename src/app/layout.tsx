@@ -92,6 +92,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SmoothScroll />
         {children}
         <WhatsAppWidget />
+        {/* New Year 2027 fireworks: 1 Jan 2027, 00:00 to 18:00 only. */}
+        <script async src="/newyear-2027.js" data-tz="+05:30" data-colors="#ffd166,#ff8a2b,#3f8cff,#4cc9f0,#ffb066" />
       </body>
     </html>
   );
